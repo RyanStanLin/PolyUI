@@ -1,0 +1,139 @@
+{
+  "baselineCommit": "2591cb5",
+  "viewport": {
+    "width": 1440,
+    "height": 1100,
+    "deviceScaleFactor": 1
+  },
+  "themes": ["light", "dark"],
+  "measurements": [
+    {
+      "theme": "light",
+      "id": "primitives-all-primitives--buttons-and-icon-buttons",
+      "surfaces": 38,
+      "differences": []
+    },
+    {
+      "theme": "light",
+      "id": "primitives-all-primitives--capsules-and-progress",
+      "surfaces": 4,
+      "differences": [
+        {
+          "index": 1,
+          "before": {
+            "cls": "pk-squircle pk-capsule-bar__chrome",
+            "x": 63,
+            "y": 152,
+            "w": 122,
+            "h": 32,
+            "font": "",
+            "fontColor": "rgba(0, 5, 12, 0.863)"
+          },
+          "after": {
+            "cls": "pk-squircle pk-capsule-bar__chrome",
+            "x": 63,
+            "y": 152,
+            "w": 123,
+            "h": 32,
+            "font": "",
+            "fontColor": "rgba(0, 5, 12, 0.863)"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "primitives-all-primitives--outcomes-and-chips",
+      "surfaces": 14,
+      "differences": []
+    },
+    {
+      "theme": "light",
+      "id": "primitives-all-primitives--badges-and-indicators",
+      "surfaces": 15,
+      "differences": []
+    },
+    {
+      "theme": "light",
+      "id": "controls-all-controls--selection-controls",
+      "surfaces": 9,
+      "differences": []
+    },
+    {
+      "theme": "light",
+      "id": "controls-all-controls--text-and-numeric-inputs",
+      "surfaces": 8,
+      "differences": []
+    },
+    {
+      "theme": "light",
+      "id": "templates-polymarket-us-pages--home-hub",
+      "surfaces": 42,
+      "differences": []
+    },
+    {
+      "theme": "dark",
+      "id": "primitives-all-primitives--buttons-and-icon-buttons",
+      "surfaces": 38,
+      "differences": []
+    },
+    {
+      "theme": "dark",
+      "id": "primitives-all-primitives--capsules-and-progress",
+      "surfaces": 4,
+      "differences": [
+        {
+          "index": 1,
+          "before": {
+            "cls": "pk-squircle pk-capsule-bar__chrome",
+            "x": 63,
+            "y": 152,
+            "w": 122,
+            "h": 32,
+            "font": "",
+            "fontColor": "rgba(251, 253, 255, 0.94)"
+          },
+          "after": {
+            "cls": "pk-squircle pk-capsule-bar__chrome",
+            "x": 63,
+            "y": 152,
+            "w": 123,
+            "h": 32,
+            "font": "",
+            "fontColor": "rgba(251, 253, 255, 0.94)"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "primitives-all-primitives--outcomes-and-chips",
+      "surfaces": 14,
+      "differences": []
+    },
+    {
+      "theme": "dark",
+      "id": "primitives-all-primitives--badges-and-indicators",
+      "surfaces": 15,
+      "differences": []
+    },
+    {
+      "theme": "dark",
+      "id": "controls-all-controls--selection-controls",
+      "surfaces": 9,
+      "differences": []
+    },
+    {
+      "theme": "dark",
+      "id": "controls-all-controls--text-and-numeric-inputs",
+      "surfaces": 8,
+      "differences": []
+    },
+    {
+      "theme": "dark",
+      "id": "templates-polymarket-us-pages--home-hub",
+      "surfaces": 42,
+      "differences": []
+    }
+  ]
+}

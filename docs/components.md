@@ -1,0 +1,99 @@
+# 组件使用与状态契约
+
+完整 props、类型与函数签名见自动生成的 [公共 API](api.md)。交互和视觉组合在 Storybook 查看。
+
+## 组件目录
+
+| 组件族           | 主要用途与导出                                                           |
+| ---------------- | ------------------------------------------------------------------------ |
+| Typography       | Text、Heading，语义文字、数值格式与动态内容                              |
+| Icon             | Icon、VisualSlot、Octicon 尺寸映射                                       |
+| DynamicContent   | DynamicText、AnimatedNumber、MorphText、NumberFlow                       |
+| SmoothSurface    | 共享表面、形状、边框、阴影、深度与圆角测量                               |
+| Button           | Button、IconButton，语义变体、尺寸、视觉插槽和加载状态                   |
+| OutcomeButton    | 二元市场方向、赔率、变化状态与交易反馈                                   |
+| Badge            | Badge、CounterLabel／Counter、Token、LiveBadge、StreakPills 等           |
+| Avatar           | Avatar、AvatarStack，头像、回退内容与圆形／方形轮廓                      |
+| CapsulePill      | 单个可选择的胶囊按钮                                                     |
+| CapsuleFilterBar | 带受控选中值和移动指示器的筛选栏                                         |
+| ProgressBar      | 概率／进度及语义色彩                                                     |
+| Input            | FormField、TextInput、Textarea、SearchInput、CurrencyInput、StepperInput |
+| FormControls     | Checkbox、RadioGroup、Switch、Slider                                     |
+| Select           | Select、DropdownMenu、ActionMenu、ActionList、AnchoredOverlay            |
+| Tabs             | Tabs、SegmentedControl                                                   |
+| Accordion        | Accordion、ResolutionTimeline                                            |
+| Navigation       | 顶栏、侧栏、面包屑、事件头、移动底栏等应用导航                           |
+| Charts           | Sparkline、PriceChart、LivePriceChart、CountdownRing                     |
+| OrderBook        | 买卖盘、深度与价格选择                                                   |
+| MarketCard       | MarketCard、OutcomeRow、MatchupScorebug、PredictionHubCard               |
+| TradeTicket      | TradeTicket、ChatPanel                                                   |
+| Overlays         | Modal、Drawer、Popover、Tooltip、SearchPopover、AuthModal、ComboModal    |
+| Feedback         | Banner、ToastStack、Skeleton、Spinner、EmptyState                        |
+| DataTable        | 带排序、对齐、密度和动态行更新的数据表                                   |
+
+目录是组件族索引；准确导出名单以 API 清单为准。
+
+## CapsulePill
+
+`CapsulePill` 继承原生 button 属性，默认 `type="button"`，ref 指向 HTMLButtonElement。
+
+| Prop                                        | 类型             | 默认值／语义               |
+| ------------------------------------------- | ---------------- | -------------------------- |
+| selected                                    | boolean          | false，映射到 aria-pressed |
+| count                                       | number 或 string | 可选，显示在标签后         |
+| leadingVisual / trailingVisual              | VisualSlot       | 可选图标或 React 内容      |
+| animate                                     | boolean          | true，控制动态标签／数字   |
+| children                                    | ReactNode        | 按钮标签                   |
+| disabled / onClick / type / name / value 等 | 原生 button 属性 | 原样转交                   |
+
+轮廓始终为胶囊；选中时显示同轮廓描边与轻阴影。无需通过 `className` 修复圆角。
+
+```tsx
+const ref = useRef<HTMLButtonElement>(null);
+<CapsulePill ref={ref} selected={selected} onClick={() => setSelected(!selected)}>
+  已关注
+</CapsulePill>;
+```
+
+## CapsuleFilterBar
+
+`value` 与 `onChange` 是受控 API：点击只请求变更，父组件决定何时传回新值。它是筛选按钮组，使用原生按钮的 Tab、Enter 和 Space 行为；它不承担 tabpanel 的语义。
+
+| Prop      | 类型                  | 默认值／语义                           |
+| --------- | --------------------- | -------------------------------------- |
+| options   | CapsuleFilterOption[] | 必填；每项有稳定、唯一的 id 和 label   |
+| value     | string                | 必填；当前选中 id                      |
+| onChange  | (id: string) => void  | 必填；禁用项不会触发                   |
+| ariaLabel | string                | "Filter options"，应用应提供本地化名称 |
+| className | string                | 可选布局类                             |
+
+选项还支持 count、leadingVisual、trailingVisual、disabled。空 options 或不存在的 value 不显示活动指示器，也不擅自选择其他项。选项布局变化会重新测量；窄屏横向滚动。
+
+## SmoothSurface
+
+默认是 div、`radius="md"`、`shape="auto"`、`shadow="none"`、`border={false}`。默认背景是 `--pk-color-elevated`。`as` 可以指定标签；默认 ref 指向实际根元素。
+
+- `radius`、`padding`、`gap` 使用库的 token 类型。
+- `shape="auto"` 将 max radius 解释为圆形／胶囊，其余为连续圆角；显式 round／smooth 可覆盖自动判断。
+- `smoothing` 覆盖主题的平滑度，作用范围 0–1；它不把胶囊变成 squircle。
+- `border`、`borderColor`、`borderWidth` 控制内描边，不增加外部布局尺寸。
+- `shadow` 使用 none、flat、minimal-soft、minimal、middle、strong、dialog。
+- `depth`、`depthColor`、`depthHeight` 用于现有 3D 按钮。
+- `clipClassName` 属于高级布局入口；避免依赖更深层的内部 class 选择器。
+
+## 状态与组合
+
+`PolyThemeProvider` 的 theme／oddsFormat 是受控值，defaultTheme／defaultOddsFormat 是非受控初始值。`onThemeChange`／`onOddsFormatChange` 是变更通知。受控模式下调用 setter 不会覆盖父组件提供的值。
+
+Tabs 支持 value／defaultValue；CapsuleFilterBar、SegmentedControl、Select 等以各自 props 中声明的 value／onChange 为准，不自动引入未声明的 defaultValue。不要给同一组件同时建立两份状态。
+
+Button 的 leadingVisual／trailingVisual／trailingAction 和元信息组件的 VisualSlot 可以接受 Octicon 组件或 React 内容。嵌在按钮里的视觉内容应保持非交互；需要两个动作时使用并列原生控件。Token 的选择与移除已经分为独立动作。
+
+## 键盘与可访问性
+
+- IconButton 需要 aria-label；表单控件通过 label、FormField 或 ariaLabel 命名。
+- 筛选按钮使用 Tab／Enter／Space。Tabs 和 SegmentedControl 支持方向键及 Home／End，跳过 disabled 项。
+- 菜单保留可聚焦容器和选项键盘导航；关闭弹层后由触发控件收回焦点。
+- Tooltip 沿用触发元素已有的 aria-describedby 与键盘处理，并支持 Escape 关闭。
+- 横向滚动的数据表区域可通过 Tab 聚焦后用键盘滚动。
+- 用 prefers-reduced-motion 验证无动画环境，选择、关闭和焦点行为仍须有效。

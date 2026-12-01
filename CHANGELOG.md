@@ -1,0 +1,28 @@
+# Changelog
+
+## Unreleased
+
+### Fixed
+
+- CapsulePill、筛选栏活动项与 max radius 表面恢复真正的圆弧胶囊／圆形。
+- 连续表面的内容、描边和阴影使用同一轮廓，避免双重裁切和不匹配的方形阴影。
+- 筛选栏为阴影保留空间；指示器在标签、字体、选项和容器尺寸变化时重新测量。
+- 可移除 Token 分离主按钮和移除按钮，消除嵌套按钮 hydration 报错。
+- 主题回调稳定并正确声明依赖；文档级主题副作用卸载时恢复。
+- 修复 Storybook 示例 Hooks 命名、菜单焦点与货币输入 label；补齐 SegmentedControl 键盘操作。
+- Tooltip 保留触发控件的描述和键盘处理。
+- 动态数字提供完整的可访问文本，避免读屏按分离的数字位逐个朗读。
+
+### Added
+
+- Git 基线与分支维护流程、组件族入口及共享 hooks。
+- 完整生成式 API 文档与导出清单、架构、组件、升级和贡献文档。
+- ESLint／Prettier／EditorConfig、统一 check 命令及 CI。
+- ESM／CommonJS 独立汇总类型、CSS sideEffects 和设计 tokens 独立入口。
+- 安装包文件、运行时导出、消费项目类型与浏览器回归检查。
+
+### Compatibility
+
+- 原有公共导出保留；包版本保持 0.1.0，未发布。
+- 新增 SmoothSurface.shape 与 CapsulePill 原生 ref。
+- 预期视觉变化限于修正轮廓和阴影；不重新设计现有页面。

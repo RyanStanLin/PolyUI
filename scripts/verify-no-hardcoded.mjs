@@ -19,14 +19,50 @@ const tsxFiles = walk(COMPONENTS_DIR).filter(
 );
 const violations = [];
 
-const HEX_COLOR = /#[0-9a-fA-F]{3,8}\b/g;
-const RGB_LAB_COLOR = /\b(?:rgba?|hsla?|oklch|oklab|lab)\(/gi;
+// Validate the token graph as well as literal values. Component-local variables
+// may be declared in CSS, computed style objects, or setProperty calls.
+const sourceFiles = walk(path.resolve('src')).filter(
+  (file) =>
+    /\.(tsx?|css)$/.test(file) && !/(?:[/\\](?:stories|test)[/\\]|\.(?:test|stories)\.)/.test(file),
+);
+const definitions = new Set();
+for (const file of sourceFiles) {
+  const content = fs.readFileSync(file, 'utf8');
+  for (const match of content.matchAll(/['"]?(--pk-[\w-]+)['"]?(?:\s+as\s+string)?\]?\s*:/g)) {
+    definitions.add(match[1]);
+  }
+  for (const match of content.matchAll(/setProperty\(['"](--pk-[\w-]+)/g)) {
+    definitions.add(match[1]);
+  }
+}
+for (const file of sourceFiles) {
+  const content = fs.readFileSync(file, 'utf8');
+  for (const match of content.matchAll(/var\((--pk-[\w-]+)/g)) {
+    if (!definitions.has(match[1])) {
+      const line = content.slice(0, match.index).split('\n').length;
+      violations.push(`${path.relative(process.cwd(), file)}:${line} undefined token ${match[1]}`);
+    }
+  }
+}
+
+const HEX_COLOR = /#[0-9a-fA-F]{3,8}\b/;
+const RGB_LAB_COLOR = /\b(?:rgba?|hsla?|oklch|oklab|lab)\(/i;
 const HARD_UNIT = /(?<![a-zA-Z0-9_-])(\d*\.?\d+)(px|rem|em|pt)\b/g;
 
 for (const file of cssFiles) {
   const rel = path.relative(process.cwd(), file);
   const content = fs.readFileSync(file, 'utf8');
   const lines = content.split('\n');
+
+  for (const rule of content.matchAll(/[^{}]+\{([^{}]*)\}/g)) {
+    if (
+      /border-radius:\s*var\(--pk-radius-max\)/.test(rule[1]) &&
+      !/corner-shape:\s*round\b/.test(rule[1])
+    ) {
+      const line = content.slice(0, rule.index).split('\n').length;
+      violations.push(`${rel}:${line} max radius must explicitly use corner-shape: round`);
+    }
+  }
 
   lines.forEach((line, idx) => {
     const trimmed = line.trim();
@@ -74,11 +110,11 @@ for (const file of tsxFiles) {
 }
 
 if (violations.length > 0) {
-  console.error('❌ Hardcoded design values detected in component stylesheets/TSX:');
+  console.error('❌ Design token violations detected:');
   for (const v of violations) console.error('  -', v);
   process.exit(1);
 }
 
 console.log(
-  `✅ Verified ${cssFiles.length} component CSS files & ${tsxFiles.length} TSX files: zero hardcoded colors or dimensions.`,
+  `✅ Verified ${cssFiles.length} component CSS files, inline color checks in ${tsxFiles.length} TSX files, and all --pk-* token references.`,
 );
