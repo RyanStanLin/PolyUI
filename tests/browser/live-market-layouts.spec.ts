@@ -46,9 +46,33 @@ test('the BTC timer uses the measured capsule path and updates its animated stro
   const liveTimer = page.getByRole('timer');
   const liveStroke = liveTimer.locator('.pk-countdown-capsule__progress');
   const previous = await liveStroke.getAttribute('stroke-dashoffset');
+  await liveStroke.evaluate((element) => {
+    const sample = (event: TransitionEvent) => {
+      if (event.propertyName !== 'stroke-dashoffset') return;
+      const animation = element
+        .getAnimations()
+        .find(
+          (candidate) => (candidate as CSSTransition).transitionProperty === 'stroke-dashoffset',
+        );
+      if (!animation) return;
+      animation.currentTime = 300;
+      element.setAttribute(
+        'data-test-intermediate-stroke',
+        getComputedStyle(element).strokeDashoffset,
+      );
+      element.removeEventListener('transitionrun', sample as EventListener);
+    };
+    element.addEventListener('transitionrun', sample as EventListener);
+  });
   await page.getByRole('button', { name: 'Start feed' }).click();
   await expect(liveTimer).toHaveAccessibleName(/03:1[0-1] remaining/);
   await expect(liveStroke).not.toHaveAttribute('stroke-dashoffset', previous!);
+  await expect(liveStroke).toHaveAttribute('data-test-intermediate-stroke', /\d/);
+  const intermediate = parseFloat(
+    (await liveStroke.getAttribute('data-test-intermediate-stroke'))!,
+  );
+  expect(intermediate).toBeGreaterThan(Number(previous));
+  expect(intermediate).toBeLessThan(100 * (1 - 190 / 300));
   await page.getByRole('button', { name: 'Pause feed' }).click();
   expect(await liveStroke.evaluate((el) => getComputedStyle(el).stroke)).not.toEqual(
     await liveTimer

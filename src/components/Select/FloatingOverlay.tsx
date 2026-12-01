@@ -75,7 +75,7 @@ export function AnchoredOverlay({
     theme: string;
     oddsFormat: string;
     smoothing: string;
-  }>({ theme: 'light', oddsFormat: 'percentage', smoothing: '1' });
+  }>({ theme: 'light', oddsFormat: 'percentage', smoothing: '0.6' });
 
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -119,7 +119,7 @@ export function AnchoredOverlay({
     const smoothing =
       getComputedStyle(themeHost ?? document.documentElement)
         .getPropertyValue('--pk-corner-smoothing')
-        .trim() || '1';
+        .trim() || '0.6';
 
     setThemeAttrs((prev) =>
       prev.theme === theme && prev.oddsFormat === oddsFormat && prev.smoothing === smoothing

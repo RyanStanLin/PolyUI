@@ -6,8 +6,8 @@
   min-block-size: 100%;
   box-sizing: border-box;
   transition:
-    background-color var(--pk-duration-fast) var(--pk-ease-out),
-    color var(--pk-duration-fast) var(--pk-ease-out);
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-sb-stage[data-layout='fullscreen'] {

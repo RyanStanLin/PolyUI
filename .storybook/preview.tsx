@@ -66,7 +66,7 @@ const preview: Preview = {
             'DataTable & MobileBottomNav',
           ],
           'Foundations',
-          ['Colors', 'Typography', 'Size & Spacing', 'Smooth Curve 100%', 'Motion & Octicons'],
+          ['Colors', 'Typography', 'Size & Spacing', 'Smooth Curve', 'Motion & Octicons'],
           'Primitives',
           'Controls',
           'Navigation',

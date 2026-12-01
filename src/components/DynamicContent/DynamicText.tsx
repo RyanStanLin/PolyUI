@@ -8,23 +8,24 @@ import NumberFlow, {
   type Trend,
 } from '@number-flow/react';
 import { cn } from '../../utils/cn';
+import { settledSpringEasing } from '../../utils/spring';
 import './DynamicText.css';
 
 export { NumberFlow, NumberFlowGroup, numberFlowContinuous as continuous };
 
 const DEFAULT_TRANSFORM_TIMING: EffectTiming = {
   duration: 280,
-  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  easing: settledSpringEasing(),
 };
 
 const DEFAULT_SPIN_TIMING: EffectTiming = {
   duration: 320,
-  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  easing: settledSpringEasing(),
 };
 
 const DEFAULT_OPACITY_TIMING: EffectTiming = {
   duration: 180,
-  easing: 'cubic-bezier(0, 0, 0.2, 1)',
+  easing: settledSpringEasing(),
 };
 
 function canRunWebAnimations(): boolean {

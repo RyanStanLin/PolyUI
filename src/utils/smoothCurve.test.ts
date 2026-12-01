@@ -8,7 +8,7 @@ describe('getSmoothCornerPath (Apple 100% corner smoothing)', () => {
     expect(getSmoothCornerPath({ width: 4, height: 4, radius: 12, inset: 2 })).toBe('');
   });
 
-  it('produces valid closed cubic Bezier SVG path with default smoothing 1', () => {
+  it('produces valid closed cubic Bezier SVG path with default smoothing 0.6', () => {
     const dDefault = getSmoothCornerPath({ width: 120, height: 48, radius: 16 });
     const dExplicit = getSmoothCornerPath({
       width: 120,

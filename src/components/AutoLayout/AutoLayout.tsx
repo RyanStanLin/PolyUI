@@ -46,7 +46,7 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
     verticalAlignment: y = 'top',
     clipContent = false,
     canvasStacking = 'last-on-top',
-    withoutanimation = false,
+    withoutAnimation = false,
     width,
     height,
     minWidth,
@@ -145,7 +145,7 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
       data-pk-al-flow={direction}
       data-pk-al-wrap={!grid && wrap ? '' : undefined}
       data-pk-al-clip={clipContent ? '' : undefined}
-      data-pk-al-no-motion={withoutanimation ? '' : undefined}
+      data-pk-al-no-motion={withoutAnimation ? '' : undefined}
       style={frameStyle}
     >
       {children}

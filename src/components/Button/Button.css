@@ -30,7 +30,7 @@
   letter-spacing: var(--pk-tracking-body-3);
   font-feature-settings: var(--pk-inter-features);
   transition:
-    opacity var(--pk-duration-fast) var(--pk-ease-out),
+    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle),
     transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 
@@ -126,11 +126,7 @@
   --pk-btn-bg: var(--pk-color-elevated);
   --pk-btn-fg: var(--pk-color-content-primary);
   --pk-btn-border: var(--pk-color-border-strong);
-  --pk-btn-depth-color: color-mix(
-    in srgb,
-    var(--pk-color-gray-200-solid) 65%,
-    var(--pk-color-elevated)
-  );
+  --pk-btn-depth-color: var(--pk-btn-border);
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-darker);
   --pk-btn-focus-base: var(--pk-color-content-primary);
 }
@@ -268,7 +264,7 @@
   background: transparent;
   pointer-events: none;
   z-index: 1;
-  transition: background-color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-btn:hover:not(:disabled):not([aria-disabled='true']) .pk-btn__hover-wash {
@@ -314,14 +310,14 @@
   corner-shape: round;
   border: var(--pk-border-width-thick) solid color-mix(in srgb, currentColor 28%, transparent);
   border-top-color: currentColor;
-  animation: pk-spin var(--pk-duration-spin) linear infinite;
+  animation: pk-spin var(--pk-duration-spin) var(--pk-ease-spring-settle) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pk-btn,
   .pk-btn__face,
   .pk-btn__hover-wash {
-    transition: background-color var(--pk-duration-fast) linear;
+    transition: background-color var(--pk-duration-fast) var(--pk-ease-spring-settle);
   }
 
   .pk-btn:active:not(:disabled):not([aria-disabled='true']) {

@@ -17,13 +17,13 @@
   padding-block: var(--pk-space-0-5);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-2xs);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   background: transparent;
   color: var(--pk-color-content-secondary);
   cursor: pointer;
   transition:
-    color var(--pk-duration-fast) var(--pk-ease-out),
-    background-color var(--pk-duration-fast) var(--pk-ease-out);
+    color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-select-inline-trigger:hover:not(:disabled),
@@ -39,7 +39,7 @@
   background: transparent;
   padding: var(--pk-space-0);
   transition:
-    opacity var(--pk-duration-fast) var(--pk-ease-out),
+    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle),
     transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 
@@ -122,7 +122,7 @@
 
 .pk-floating-panel[data-closing='true'] {
   pointer-events: none;
-  animation: pk-menu-exit var(--pk-duration-fast) var(--pk-ease-out) both;
+  animation: pk-menu-exit var(--pk-duration-fast) var(--pk-ease-spring-settle) both;
 }
 
 .pk-menu-list {
@@ -176,7 +176,7 @@
   padding-inline: var(--pk-space-2-5);
   padding-block: var(--pk-space-1-5);
   box-sizing: border-box;
-  transition: background-color var(--pk-duration-instant) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-instant) var(--pk-ease-spring-settle);
 }
 
 .pk-menu-item:hover:not(:disabled) .pk-menu-item__clip,
@@ -288,7 +288,7 @@
 @supports (corner-shape: squircle) {
   .pk-select-inline-trigger,
   .pk-menu-item {
-    corner-shape: squircle;
+    corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   }
 }
 

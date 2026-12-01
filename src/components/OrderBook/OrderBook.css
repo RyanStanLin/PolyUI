@@ -26,7 +26,7 @@
   inline-size: 100%;
   text-align: start;
   font-variant-numeric: tabular-nums;
-  transition: background-color var(--pk-duration-instant) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-instant) var(--pk-ease-spring-settle);
 }
 
 .pk-orderbook__row:hover {
@@ -39,7 +39,7 @@
   inset-inline-start: 0;
   inline-size: var(--pk-depth-pct, 0%);
   pointer-events: none;
-  transition: inline-size var(--pk-duration-fast) var(--pk-ease-out);
+  transition: inline-size var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-orderbook__depth--ask {

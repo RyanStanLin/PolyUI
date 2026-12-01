@@ -338,6 +338,7 @@ export function CountdownRing({ remainingSeconds, totalSeconds, className }: Cou
           r={radius}
           strokeDasharray={circ}
           strokeDashoffset={dashOffset}
+          style={{ strokeDashoffset: dashOffset, opacity: pct > 0 ? 1 : 0 }}
           className="pk-countdown-ring__fill"
         />
       </svg>

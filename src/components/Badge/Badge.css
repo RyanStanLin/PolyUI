@@ -53,7 +53,7 @@
   corner-shape: round;
   background-color: var(--pk-color-content-accent-red);
   pointer-events: none;
-  animation: pk-live-indicator-ping var(--pk-duration-ping) var(--pk-ease-out) infinite;
+  animation: pk-live-indicator-ping var(--pk-duration-ping) var(--pk-ease-spring-settle) infinite;
 }
 
 @keyframes pk-live-indicator-ping {
@@ -176,7 +176,7 @@
   text-decoration: none;
   transition:
     transform var(--pk-duration-fast) var(--pk-ease-spring),
-    opacity var(--pk-duration-fast) var(--pk-ease-out);
+    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-token[data-interactive='true'] {
@@ -193,24 +193,25 @@
 }
 
 .pk-token .pk-token__inner {
+  --pk-token-slot-gap: var(--pk-space-1-5);
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: var(--pk-space-1-5);
+  gap: var(--pk-token-slot-gap);
   padding-inline: var(--pk-space-2-5);
   padding-block: var(--pk-space-0);
   block-size: var(--pk-control-sm);
   min-block-size: var(--pk-control-sm);
   box-sizing: border-box;
-  transition: background-color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-token--xs .pk-token__inner {
+  --pk-token-slot-gap: var(--pk-space-1);
   block-size: var(--pk-space-5);
   min-block-size: var(--pk-space-5);
   padding-inline: var(--pk-space-1-5);
-  gap: var(--pk-space-1);
 }
 
 .pk-token--sm .pk-token__inner {
@@ -259,8 +260,8 @@
   cursor: pointer;
   padding: var(--pk-space-0);
   transition:
-    background-color var(--pk-duration-instant) var(--pk-ease-out),
-    opacity var(--pk-duration-instant) var(--pk-ease-out),
+    background-color var(--pk-duration-instant) var(--pk-ease-spring-settle),
+    opacity var(--pk-duration-instant) var(--pk-ease-spring-settle),
     transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 
@@ -288,7 +289,7 @@
 .pk-token__action {
   display: inline-flex;
   align-items: center;
-  gap: inherit;
+  gap: var(--pk-token-slot-gap);
   min-inline-size: 0;
   padding: var(--pk-space-0);
   border: var(--pk-border-width-0);

@@ -311,7 +311,7 @@ function TableAndLeaguesDemo() {
         <Text variant="heading-2-strong">DataTable, Pagination &amp; PopularLeagues</Text>
         <Text variant="body-3-regular" color="secondary">
           Aligned column headers, FLIP sort reorder animation, smooth dataset switching, and live
-          NumberFlow cell updates inside 100% squircles.
+          NumberFlow cell updates inside 60% continuous-corners.
         </Text>
       </div>
 

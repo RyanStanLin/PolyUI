@@ -65,7 +65,7 @@ describe('PolyThemeProvider & Primitives', () => {
     expect(btn).toHaveAttribute('aria-busy', 'true');
   });
 
-  it('renders 3D depth buttons as two-layer squircles with 100% smooth borders across colored and secondary variants and renders padded StreakPills', () => {
+  it('renders 3D depth buttons as two-layer squircles with continuous borders across colored and secondary variants and renders padded StreakPills', () => {
     const { container } = render(
       <div>
         <Button variant="brand" depth>

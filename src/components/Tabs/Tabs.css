@@ -42,7 +42,7 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-tabs-list-wrap--md .pk-tab {
@@ -67,7 +67,7 @@
   outline: var(--pk-focus-outline-width) solid var(--pk-color-brand-500);
   outline-offset: calc(var(--pk-focus-outline-offset) * -1);
   border-radius: var(--pk-radius-3xs);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
 }
 
 .pk-tabs-glide {
@@ -125,7 +125,7 @@
   transition:
     transform var(--pk-duration-morph) var(--pk-ease-spring),
     inline-size var(--pk-duration-morph) var(--pk-ease-spring),
-    background-color var(--pk-duration-fast) var(--pk-ease-out);
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-segmented__item {
@@ -147,8 +147,8 @@
   user-select: none;
   white-space: nowrap;
   transition:
-    color var(--pk-duration-fast) var(--pk-ease-out),
-    transform var(--pk-duration-fast) var(--pk-ease-out);
+    color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    transform var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-segmented__item:active:not(:disabled) {

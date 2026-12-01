@@ -109,7 +109,7 @@ export const Playground: Story = {
     disabled: false,
     inactive: false,
     alignContent: 'center',
-    smoothing: 1,
+    smoothing: 0.6,
     count: 12,
     leadingVisual: RocketIcon,
     trailingAction: ChevronRightIcon,

@@ -1,4 +1,5 @@
 import type { ElementType } from 'react';
+import { settledSpringEasing } from '../../utils/spring';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import {
   clipInsets,
@@ -40,7 +41,7 @@ function motionTiming(root: Element, view: Window): KeyframeAnimationOptions {
   const duration = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
   return {
     duration: Number.isFinite(duration) ? Math.max(0, duration) : 380,
-    easing: style.getPropertyValue('--pk-ease-settle').trim() || 'cubic-bezier(0.22, 1, 0.36, 1)',
+    easing: settledSpringEasing(root),
     fill: 'backwards',
   };
 }

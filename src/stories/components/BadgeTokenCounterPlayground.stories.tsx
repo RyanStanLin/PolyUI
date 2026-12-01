@@ -20,7 +20,7 @@ const meta: Meta<typeof Token> = {
     docs: {
       description: {
         component:
-          'Composable 100% smooth `Token`, `Badge`, `CounterLabel`, and `DeltaIndicator` primitives with `leadingVisual`/`trailingVisual` slots, removable keyboard tags, and live `NumberFlow` + `MorphText` transitions.',
+          'Composable continuous-corner `Token`, `Badge`, `CounterLabel`, and `DeltaIndicator` primitives with `leadingVisual`/`trailingVisual` slots, removable keyboard tags, and live `NumberFlow` + `MorphText` transitions.',
       },
     },
   },

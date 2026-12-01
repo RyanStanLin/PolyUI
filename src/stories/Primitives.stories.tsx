@@ -54,8 +54,8 @@ export const ButtonsAndIconButtons: Story = {
         <div className="pk-story-section-head">
           <Text variant="heading-2-strong">Button &amp; IconButton</Text>
           <Text variant="body-3-regular" color="secondary">
-            All 11 semantic variants, 6 sizes, 100% squircle geometry, Primer visual slots, and
-            optional 3D bottom lip.
+            All 11 semantic variants, 6 sizes, 60% continuous-corner geometry, Primer visual slots,
+            and optional 3D bottom lip.
           </Text>
         </div>
 
@@ -280,7 +280,7 @@ export const AvatarsAndStacks: Story = {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Avatar &amp; AvatarStack</Text>
         <Text variant="body-3-regular" color="secondary">
-          100% squircle event thumbnails and circular overlapping trader/participant stacks.
+          60% continuous-corner event thumbnails and circular overlapping trader/participant stacks.
         </Text>
       </div>
 

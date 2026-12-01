@@ -33,7 +33,7 @@ export function PolyThemeProvider({
   oddsFormat: controlledOddsFormat,
   defaultOddsFormat = 'percentage',
   onOddsFormatChange,
-  cornerSmoothing = 1,
+  cornerSmoothing = 0.6,
   applyToDocument = false,
   className,
 }: PolyThemeProviderProps) {
@@ -128,7 +128,7 @@ export function usePolyTheme(): PolyThemeContextValue {
       setTheme: () => {},
       oddsFormat: 'percentage',
       setOddsFormat: () => {},
-      cornerSmoothing: 1,
+      cornerSmoothing: 0.6,
     };
   }
   return ctx;

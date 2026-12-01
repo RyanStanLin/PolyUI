@@ -38,38 +38,13 @@
   pointer-events: none;
   z-index: 0;
   transition:
-    transform var(--pk-duration-morph) var(--pk-ease-settle),
-    inline-size var(--pk-duration-morph) var(--pk-ease-settle);
-}
-
-.pk-capsule-bar__squish {
-  inline-size: 100%;
-  block-size: 100%;
-  transform-origin: center center;
-}
-
-.pk-capsule-bar__squish--active {
-  animation: pk-capsule-squish var(--pk-duration-morph) var(--pk-ease-spring) both;
+    transform var(--pk-duration-morph) var(--pk-ease-spring-settle),
+    inline-size var(--pk-duration-morph) var(--pk-ease-spring-settle);
 }
 
 .pk-capsule-bar__chrome {
   inline-size: 100%;
   block-size: 100%;
-}
-
-@keyframes pk-capsule-squish {
-  0% {
-    transform: scale(1, 1);
-  }
-  26% {
-    transform: scale(var(--pk-scale-capsule-squish-x), var(--pk-scale-capsule-squish-y));
-  }
-  66% {
-    transform: scale(var(--pk-scale-capsule-squish-x), var(--pk-scale-capsule-squish-y));
-  }
-  100% {
-    transform: scale(1, 1);
-  }
 }
 
 .pk-capsule-pill {
@@ -93,8 +68,8 @@
   line-height: var(--pk-leading-body-3);
   letter-spacing: var(--pk-tracking-body-3);
   transition:
-    color var(--pk-duration-fast) var(--pk-ease-out),
-    transform var(--pk-duration-fast) var(--pk-ease-out);
+    color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    transform var(--pk-duration-spring) var(--pk-ease-spring);
 }
 
 .pk-capsule-pill--in-bar {
@@ -104,7 +79,7 @@
 .pk-capsule-pill[data-selected='true'],
 .pk-capsule-pill[data-active='true'] {
   color: var(--pk-color-content-primary);
-  font-weight: var(--pk-font-weight-strong);
+  -webkit-text-stroke: calc(var(--pk-border-width-default) / 4) currentColor;
 }
 
 .pk-capsule-pill:hover:not(:disabled):not([data-selected='true']):not([data-active='true']) {
@@ -162,7 +137,18 @@
   .pk-capsule-bar__travel {
     transition: none;
   }
-  .pk-capsule-bar__squish--active {
-    animation: none;
+}
+
+.pk-capsule-pill .pk-squircle__clip,
+.pk-capsule-pill .pk-squircle__shell::after {
+  transition:
+    background-color var(--pk-duration-normal) var(--pk-ease-spring-settle),
+    box-shadow var(--pk-duration-normal) var(--pk-ease-spring-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-capsule-pill .pk-squircle__clip,
+  .pk-capsule-pill .pk-squircle__shell::after {
+    transition: none;
   }
 }

@@ -40,21 +40,25 @@ function AccordionRow({
   onToggle: () => void;
 }) {
   const innerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [measuredHeight, setMeasuredHeight] = useState<number>(0);
+
+  useIsoLayoutEffect(() => {
+    if (panelRef.current) panelRef.current.inert = !isOpen;
+  }, [isOpen]);
 
   useIsoLayoutEffect(() => {
     const inner = innerRef.current;
     if (!inner) return;
     const update = () => {
-      const next = inner.scrollHeight;
-      if (next > 0) setMeasuredHeight(next);
+      setMeasuredHeight(parseFloat(getComputedStyle(inner).height) || inner.scrollHeight);
     };
     update();
     if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(update);
     ro.observe(inner);
     return () => ro.disconnect();
-  }, [item.content, isOpen]);
+  }, []);
 
   return (
     <div data-open={isOpen ? 'true' : 'false'} className="pk-accordion__item">
@@ -79,6 +83,7 @@ function AccordionRow({
         </span>
       </button>
       <div
+        ref={panelRef}
         id={panelId}
         role="region"
         aria-labelledby={headerId}

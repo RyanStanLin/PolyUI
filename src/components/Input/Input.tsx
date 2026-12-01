@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { AlertIcon, DashIcon, PlusIcon, SearchIcon, XIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { CounterLabel } from '../Badge/Badge';
+import { AnimatedNumber } from '../DynamicContent/DynamicText';
 import { Icon, renderVisualSlot, type OcticonProps, type VisualSlot } from '../Icon/Icon';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
 import { Text } from '../Typography/Typography';
@@ -130,13 +131,13 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(func
       radius="sm"
       border
       inline={!block}
-      borderColor={
+      borderColor={`var(--pk-input-focus-border, ${
         resolvedInvalid
           ? 'var(--pk-color-red-500)'
           : resolvedSuccess
             ? 'var(--pk-color-green-600)'
             : 'var(--pk-color-border)'
-      }
+      })`}
       background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
       className={cn('pk-input-shell', resolvedInvalid && 'pk-input-shell--invalid', className)}
     >
@@ -182,7 +183,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
     <SmoothSurface
       radius="sm"
       border
-      borderColor={invalid ? 'var(--pk-color-red-500)' : 'var(--pk-color-border)'}
+      borderColor={`var(--pk-input-focus-border, ${invalid ? 'var(--pk-color-red-500)' : 'var(--pk-color-border)'})`}
       background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
       className={cn('pk-input-shell', invalid && 'pk-input-shell--invalid', className)}
     >
@@ -224,6 +225,8 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       trailingAction,
       placeholder = 'Search',
       className,
+      disabled,
+      readOnly,
       ...rest
     },
     ref,
@@ -232,7 +235,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       <SmoothSurface
         radius={pill ? 'max' : 'sm'}
         border
-        borderColor="var(--pk-color-border-light)"
+        borderColor="var(--pk-input-focus-border, var(--pk-color-border-light))"
         background="var(--pk-color-grouped-light)"
         className={cn('pk-input-shell', className)}
       >
@@ -251,6 +254,8 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           <input
             ref={ref}
             type="search"
+            disabled={disabled}
+            readOnly={readOnly}
             value={value}
             placeholder={placeholder}
             aria-keyshortcuts={shortcutHint}
@@ -258,12 +263,13 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             className="pk-input-control"
             {...rest}
           />
-          {value ? (
+          {value && !disabled && !readOnly ? (
             <button
               type="button"
               className="pk-search-clear"
               aria-label="Clear search"
-              onClick={() => {
+              onClick={(event) => {
+                event.currentTarget.parentElement?.querySelector('input')?.focus();
                 onChange('');
                 onClear?.();
               }}
@@ -271,6 +277,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
               <Icon icon={XIcon} size="2xs" />
             </button>
           ) : (
+            !value &&
             shortcutHint && (
               <kbd className="pk-search-keycap" aria-hidden="true">
                 {shortcutHint}
@@ -386,6 +393,7 @@ export function StepperInput({
   incrementLabel = 'Increase',
   className,
 }: StepperInputProps) {
+  const [editing, setEditing] = useState(false);
   const decDisabled = value <= min;
   const incDisabled = value >= max;
 
@@ -398,7 +406,7 @@ export function StepperInput({
     <SmoothSurface
       radius="sm"
       border
-      borderColor="var(--pk-color-border-light)"
+      borderColor="var(--pk-input-focus-border, var(--pk-color-border-light))"
       background="var(--pk-color-grouped-light)"
       className={cn('pk-stepper', className)}
     >
@@ -414,32 +422,46 @@ export function StepperInput({
         </button>
 
         <span className="pk-stepper__value-wrap">
-          <input
-            type="text"
-            inputMode="decimal"
-            aria-label={ariaLabel}
-            value={String(value)}
-            data-zero={value === 0 ? 'true' : 'false'}
-            onChange={(e) => {
-              const raw = e.target.value.replace(/[^0-9.]/g, '');
-              if (raw === '') {
-                onChange(min);
-                return;
-              }
-              const num = Number(raw);
-              if (!Number.isNaN(num)) commit(num);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                commit(value + step);
-              } else if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                commit(value - step);
-              }
-            }}
-            className="pk-stepper__input"
-          />
+          <span className="pk-stepper__number">
+            <input
+              type="text"
+              inputMode="decimal"
+              aria-label={ariaLabel}
+              value={String(value)}
+              data-zero={value === 0 ? 'true' : 'false'}
+              data-editing={editing || undefined}
+              onFocus={() => setEditing(true)}
+              onBlur={() => setEditing(false)}
+              onChange={(e) => {
+                setEditing(true);
+                const raw = e.target.value.replace(/[^0-9.]/g, '');
+                if (raw === '') {
+                  onChange(min);
+                  return;
+                }
+                const num = Number(raw);
+                if (!Number.isNaN(num)) commit(num);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  setEditing(false);
+                  commit(value + step);
+                } else if (e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  setEditing(false);
+                  commit(value - step);
+                }
+              }}
+              className="pk-stepper__input"
+            />
+            <span className="pk-stepper__readout" aria-hidden="true">
+              <AnimatedNumber
+                value={value}
+                format={{ useGrouping: false, maximumFractionDigits: 2 }}
+              />
+            </span>
+          </span>
           {suffix && value > 0 && <span className="pk-stepper__affix">{suffix}</span>}
         </span>
 

@@ -41,7 +41,8 @@ function ModalsAndDrawersDemo() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Modal &amp; Drawer</Text>
         <Text variant="body-3-regular" color="secondary">
-          Native HTML &lt;dialog&gt; overlays with top-layer transitions and 100% squircle shells.
+          Native HTML &lt;dialog&gt; overlays with top-layer transitions and 60% continuous-corner
+          shells.
         </Text>
       </div>
 

@@ -47,7 +47,8 @@ function InputsPlayground() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Inputs, Search, Currency &amp; Stepper</Text>
         <Text variant="body-3-regular" color="secondary">
-          100% squircle fields, slash-hint search, condensed currency input, and stepper controls.
+          60% continuous-corner fields, slash-hint search, condensed currency input, and stepper
+          controls.
         </Text>
       </div>
 
@@ -137,7 +138,8 @@ function SelectionControlsPlayground() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Checkbox, RadioGroup, Switch &amp; Slider</Text>
         <Text variant="body-3-regular" color="secondary">
-          Interactive selection controls powered by accessible native inputs and 100% squircles.
+          Interactive selection controls powered by accessible native inputs and 60%
+          continuous-corners.
         </Text>
       </div>
 

@@ -35,7 +35,18 @@
 .pk-table-wrap {
   inline-size: 100%;
   overflow: auto;
+  scrollbar-width: none;
   container-type: inline-size;
+}
+
+.pk-table-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-table__motion-clip {
+  inline-size: 100%;
+  min-inline-size: min-content;
+  overflow: clip;
 }
 
 .pk-table {
@@ -101,7 +112,7 @@
   cursor: pointer;
   text-align: start;
   box-sizing: border-box;
-  transition: color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-table__sort-btn--center {
@@ -121,8 +132,8 @@
 .pk-table__sort-icon {
   opacity: var(--pk-opacity-muted);
   transition:
-    opacity var(--pk-duration-fast) var(--pk-ease-out),
-    color var(--pk-duration-fast) var(--pk-ease-out),
+    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    color var(--pk-duration-fast) var(--pk-ease-spring-settle),
     transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 
@@ -132,7 +143,7 @@
 }
 
 .pk-table tbody tr {
-  transition: background-color var(--pk-duration-instant) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-instant) var(--pk-ease-spring-settle);
 }
 
 .pk-table tbody tr:hover,
@@ -188,13 +199,13 @@
   padding-block: var(--pk-space-2);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-sm);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   background: transparent;
   cursor: pointer;
   inline-size: 100%;
   text-align: start;
   transition:
-    background-color var(--pk-duration-fast) var(--pk-ease-out),
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle),
     transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 

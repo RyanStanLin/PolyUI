@@ -363,7 +363,7 @@ test('direction and Hug content updates retarget from the visible in-flight geom
   expect((await geometry(page, 'motion-frame', 'motion-last'))[0]).toEqual([28, 100, 80, 20]);
 });
 
-test('withoutanimation and the live reduced-motion setting settle frame and child geometry immediately', async ({
+test('withoutAnimation and the live reduced-motion setting settle frame and child geometry immediately', async ({
   page,
   colorScheme,
 }) => {

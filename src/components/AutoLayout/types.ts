@@ -73,7 +73,7 @@ interface AutoLayoutFrameOptions extends AutoLayoutItemOptions {
   clipContent?: boolean;
   canvasStacking?: AutoLayoutCanvasStacking;
   /** Disable layout motion for this frame and its descendants. Defaults to false. */
-  withoutanimation?: boolean;
+  withoutAnimation?: boolean;
 }
 
 export interface AutoLayoutStackOptions extends AutoLayoutFrameOptions {

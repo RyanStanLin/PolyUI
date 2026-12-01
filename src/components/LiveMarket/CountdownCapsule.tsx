@@ -11,7 +11,7 @@ interface CountdownCapsuleAppearance {
   textColor?: string;
   background?: string;
   animate?: boolean;
-  /** Linear stroke transition in milliseconds, normally one feed tick. */
+  /** Spring stroke transition in milliseconds, normally one feed tick. */
   transitionMs?: number;
   /** Localizes the timer name independently of its visible clock. */
   label?: (clock: string) => string;
@@ -93,6 +93,7 @@ export function CountdownCapsule({
   const units = seconds % 60;
   const clock = `${String(minutes).padStart(2, '0')}:${String(units).padStart(2, '0')}`;
   const phaseText = phase === 'future' ? futureLabel(clock) : endedText;
+  const dashOffset = phase === 'future' ? 100 : 100 * (1 - ratio);
   const digitsRef = useRef<HTMLSpanElement>(null);
   const [width, setWidth] = useState(MIN_WIDTH);
   useIsomorphicLayoutEffect(() => {
@@ -135,8 +136,8 @@ export function CountdownCapsule({
           pathLength={100}
           strokeWidth={STROKE}
           strokeDasharray="100 100"
-          strokeDashoffset={100 * (1 - ratio)}
-          visibility={ratio === 0 || phase !== 'live' ? 'hidden' : undefined}
+          strokeDashoffset={dashOffset}
+          style={{ strokeDashoffset: dashOffset, opacity: phase === 'live' ? 1 : 0 }}
         />
       </svg>
       <span className="pk-countdown-capsule__label" aria-hidden="true">

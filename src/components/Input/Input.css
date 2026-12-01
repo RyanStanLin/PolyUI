@@ -29,14 +29,17 @@
 
 .pk-input-shell {
   inline-size: 100%;
-  transition: box-shadow var(--pk-duration-fast) var(--pk-ease-out);
+  transition: box-shadow var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
-.pk-input-shell:focus-within {
+.pk-squircle.pk-input-shell[data-shape]:focus-within,
+.pk-squircle.pk-stepper[data-shape]:focus-within {
+  --pk-input-focus-border: var(--pk-color-brand-500);
   box-shadow: 0 0 0 var(--pk-focus-ring-width) var(--pk-color-focus-ring);
 }
 
-.pk-input-shell--invalid:focus-within {
+.pk-squircle.pk-input-shell--invalid[data-shape]:focus-within {
+  --pk-input-focus-border: var(--pk-color-red-500);
   box-shadow: 0 0 0 var(--pk-focus-ring-width)
     color-mix(in srgb, var(--pk-color-red-500) var(--pk-color-focus-ring-alpha), transparent);
 }
@@ -81,6 +84,15 @@
   color: var(--pk-color-content-tertiary);
 }
 
+.pk-input-control[type='search'] {
+  appearance: textfield;
+}
+
+.pk-input-control[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+  display: none;
+}
+
 .pk-input-control:disabled {
   color: var(--pk-color-content-disabled);
   cursor: not-allowed;
@@ -115,7 +127,7 @@
   padding-inline: var(--pk-space-1-5);
   border: var(--pk-border-width-default) solid var(--pk-color-border);
   border-radius: var(--pk-radius-3xs);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   color: var(--pk-color-content-tertiary);
   background: var(--pk-color-surface);
   font-family: var(--pk-font-mono);
@@ -128,7 +140,7 @@
   .pk-search-keycap,
   .pk-search-clear,
   .pk-stepper__btn {
-    corner-shape: squircle;
+    corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   }
 }
 
@@ -156,15 +168,17 @@
   min-block-size: var(--pk-control-2xl);
   color: var(--pk-color-content-primary);
   cursor: text;
-  transition: color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-currency--zero {
   color: var(--pk-color-content-quaternary);
 }
 
-.pk-currency:focus-within:not(.pk-currency--zero) {
-  color: var(--pk-color-content-primary);
+.pk-currency:focus-within {
+  outline: var(--pk-focus-outline-width) solid var(--pk-color-brand-500);
+  outline-offset: var(--pk-focus-outline-offset);
+  border-radius: var(--pk-radius-2xs);
 }
 
 .pk-currency__symbol {
@@ -207,11 +221,7 @@
 /* Stepper Input (- 36¢ + / - 0 +) */
 .pk-stepper {
   min-inline-size: var(--pk-space-30);
-  transition: box-shadow var(--pk-duration-fast) var(--pk-ease-out);
-}
-
-.pk-stepper:focus-within {
-  box-shadow: 0 0 0 var(--pk-focus-ring-width) var(--pk-color-focus-ring);
+  transition: box-shadow var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-stepper__inner {
@@ -233,13 +243,13 @@
   padding: var(--pk-space-0);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-3xs);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   background: transparent;
   color: var(--pk-color-content-primary);
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background-color var(--pk-duration-fast) var(--pk-ease-out),
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle),
     transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 
@@ -271,8 +281,16 @@
   min-inline-size: var(--pk-space-12);
 }
 
-.pk-stepper__input {
+.pk-stepper__number {
+  display: inline-grid;
   inline-size: var(--pk-space-10);
+}
+
+.pk-stepper__input,
+.pk-stepper__readout {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  min-inline-size: 0;
   padding: var(--pk-space-0);
   border: var(--pk-border-width-0);
   background: transparent;
@@ -287,8 +305,22 @@
   outline: none;
 }
 
-.pk-stepper__input[data-zero='true'] {
+.pk-stepper__input[data-zero='true'],
+.pk-stepper__input[data-zero='true'] + .pk-stepper__readout {
   color: var(--pk-color-content-quaternary);
+}
+
+.pk-stepper__input:not([data-editing]) {
+  color: transparent;
+}
+
+.pk-stepper__readout {
+  pointer-events: none;
+  overflow: clip;
+}
+
+.pk-stepper__input[data-editing] + .pk-stepper__readout {
+  visibility: hidden;
 }
 
 .pk-stepper__affix {

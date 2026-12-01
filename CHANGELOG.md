@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- 胶囊指示器用同一层连续滑动，输入框恢复焦点描边，搜索只显示一个清空按钮并在离开输入与结果区域后收起。
+- Stepper 滚动数字、Switch 描边、Accordion 渐变揭示、Sidebar 整行开合、Tooltip 暗色和 Token 插槽间距。
+- 表格动画不会改变滚动区域布局，倒计时线条以 Spring 过渡，Secondary 深度按钮的底板跟随边框颜色。
+- 全局连续圆角默认改为 60%。AutoLayout 开关改名为 `withoutAnimation`，界面交互使用 Spring 动效。
+
 - CapsulePill、筛选栏活动项与 max radius 表面恢复真正的圆弧胶囊／圆形。
 - 连续表面的内容、描边和阴影使用同一轮廓，避免双重裁切和不匹配的方形阴影。
 - 筛选栏为阴影保留空间；指示器在标签、字体、选项和容器尺寸变化时重新测量。
@@ -15,7 +20,7 @@
 
 ### Added
 
-- `AutoLayout` 默认平滑过渡 Frame 与子项几何和裁切边界，可用 `withoutanimation` 关闭。
+- `AutoLayout` 默认平滑过渡 Frame 与子项几何和裁切边界，可用 `withoutAnimation` 关闭。
 
 - 新增 `AutoLayout` 与 `AutoLayout.Item`，支持 Figma 新版 Frame 的尺寸、间距、换行、网格与子项约束。
 

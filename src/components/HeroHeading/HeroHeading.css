@@ -119,11 +119,12 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-animated='true'] > .pk-hero-heading__content .pk-hero-heading__word > span {
-    animation: pk-hero-heading-in var(--pk-hero-text-enter-duration) var(--pk-ease-out) both;
+    animation: pk-hero-heading-in var(--pk-hero-text-enter-duration) var(--pk-ease-spring-settle)
+      both;
   }
   [data-animated='true'] .pk-hero-heading__layer,
   [data-animated='true'] .pk-hero-heading__eyebrow {
-    animation: pk-hero-heading-in var(--pk-hero-enter-duration) var(--pk-ease-out) both;
+    animation: pk-hero-heading-in var(--pk-hero-enter-duration) var(--pk-ease-spring-settle) both;
   }
 }
 @keyframes pk-hero-heading-in {

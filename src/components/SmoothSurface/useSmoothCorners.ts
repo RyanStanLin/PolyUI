@@ -85,7 +85,7 @@ export function useSmoothCorners<T extends HTMLElement, C extends HTMLElement = 
           : 16;
       const capEl = capRef?.current;
       const radii = readComputedCornerRadii(capEl ?? el);
-      const smoothing = options?.smoothing ?? readComputedCornerSmoothing(el, 1);
+      const smoothing = options?.smoothing ?? readComputedCornerSmoothing(el);
       const cs = getComputedStyle(el);
       const cssBw = parseCssLengthPx(cs.getPropertyValue('--pk-surface-border-width'), rootFontPx);
       const strokeWidth = hasBorder

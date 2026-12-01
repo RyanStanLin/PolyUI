@@ -76,7 +76,7 @@ const ref = useRef<HTMLButtonElement>(null);
 
 - `radius`、`padding`、`gap` 使用库的 token 类型。
 - `shape="auto"` 将 max radius 解释为圆形／胶囊，其余为连续圆角；显式 round／smooth 可覆盖自动判断。
-- `smoothing` 覆盖主题的平滑度，作用范围 0–1；它不把胶囊变成 squircle。
+- `smoothing` 覆盖主题默认的 60% 平滑度，作用范围 0–1；它不把胶囊变成 squircle。
 - `border`、`borderColor`、`borderWidth` 控制内描边，不增加外部布局尺寸。
 - `shadow` 使用 none、flat、minimal-soft、minimal、middle、strong、dialog。
 - `depth`、`depthColor`、`depthHeight` 用于现有 3D 按钮。

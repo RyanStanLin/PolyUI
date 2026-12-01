@@ -67,7 +67,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   pill?: boolean;
   /** Explicit PolyKit radius token override. */
   radius?: RadiusToken;
-  /** Corner smoothing override (0..1). Defaults to theme smoothing (1 = 100%). */
+  /** Corner smoothing override (0..1). Defaults to theme smoothing (60% by default). */
   smoothing?: number;
   /** Stretches button to full container width. @default false */
   fullWidth?: boolean;
@@ -182,7 +182,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
                 'color-mix(in srgb, var(--pk-color-fixed-black) 30%, var(--pk-btn-bg))',
               ['--pk-btn-depth-color' as string]:
                 colors.depth ??
-                'color-mix(in srgb, var(--pk-color-fixed-black) 24%, var(--pk-btn-bg))',
+                (variant === 'secondary'
+                  ? 'var(--pk-btn-border)'
+                  : 'color-mix(in srgb, var(--pk-color-fixed-black) 24%, var(--pk-btn-bg))'),
               ['--pk-btn-hover-overlay' as string]:
                 colors.hoverOverlay ?? 'var(--pk-color-hover-overlay-lighter)',
               ['--pk-btn-focus-base' as string]: colors.focus ?? colors.background,

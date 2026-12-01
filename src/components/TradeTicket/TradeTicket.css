@@ -39,7 +39,7 @@
   padding-inline: var(--pk-space-0);
   color: var(--pk-color-content-tertiary);
   cursor: pointer;
-  transition: color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-ticket__tab-btn[aria-selected='true'] {

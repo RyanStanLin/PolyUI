@@ -10,7 +10,7 @@ const meta = {
     shape: 'auto',
     shadow: 'middle',
     border: true,
-    smoothing: 1,
+    smoothing: 0.6,
     padding: '6',
     children: 'Content, border, and elevation share a single contour.',
   },

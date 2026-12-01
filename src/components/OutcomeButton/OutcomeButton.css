@@ -39,23 +39,23 @@
 @media (prefers-reduced-motion: no-preference) {
   .pk-outcome-btn--animated {
     transition:
-      color var(--pk-duration-reference-color) var(--pk-ease-out),
-      opacity var(--pk-duration-fast) var(--pk-ease-out),
+      color var(--pk-duration-reference-color) var(--pk-ease-spring-settle),
+      opacity var(--pk-duration-fast) var(--pk-ease-spring-settle),
       transform var(--pk-duration-fast) var(--pk-ease-spring);
   }
 
   .pk-outcome-btn--animated
     :is(.pk-squircle__clip, .pk-squircle__face-clip, .pk-squircle__depth-plate) {
-    transition: background-color var(--pk-duration-reference-color) var(--pk-ease-out);
+    transition: background-color var(--pk-duration-reference-color) var(--pk-ease-spring-settle);
   }
 
   .pk-outcome-btn--animated .pk-squircle__border-svg > path {
-    transition: stroke var(--pk-duration-reference-color) var(--pk-ease-out);
+    transition: stroke var(--pk-duration-reference-color) var(--pk-ease-spring-settle);
   }
 
   .pk-outcome-btn--animated .pk-outcome-btn__label {
     transition:
-      opacity var(--pk-duration-reference-color) var(--pk-ease-out),
-      font-weight var(--pk-duration-reference-color) var(--pk-ease-out);
+      opacity var(--pk-duration-reference-color) var(--pk-ease-spring-settle),
+      font-weight var(--pk-duration-reference-color) var(--pk-ease-spring-settle);
   }
 }

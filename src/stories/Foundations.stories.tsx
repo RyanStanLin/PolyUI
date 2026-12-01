@@ -431,16 +431,16 @@ const RADIUS_SCALE: RadiusToken[] = [
 ];
 
 function SmoothCurvePlayground() {
-  const [smoothing, setSmoothing] = useState(100);
+  const [smoothing, setSmoothing] = useState(60);
   const ratio = smoothing / 100;
 
   return (
     <div className="pk-fnd-section">
       <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">Apple Smooth-Curve 100% Geometry</Text>
+        <Text variant="heading-2-strong">Continuous Corners</Text>
         <Text variant="body-3-regular" color="secondary">
-          Continuous G2 superellipse SVG clip-path and inset crisp stroke locked at cornerSmoothing
-          = 1.0 (100%).
+          Continuous G2 superellipse SVG clip-path and inset crisp stroke with 60% smoothing as the
+          theme default.
         </Text>
       </div>
 
@@ -488,7 +488,7 @@ function SmoothCurvePlayground() {
               {smoothing}% Live Smoothing
             </Text>
             <Text variant="caption-1-regular" color="secondary">
-              Default PolyUI = 100%
+              PolyUI defaults to 60%
             </Text>
           </SmoothSurface>
 
@@ -499,9 +499,9 @@ function SmoothCurvePlayground() {
             background="var(--pk-color-grouped-elevated)"
             clipClassName="pk-fnd-curve-demo"
           >
-            <Text variant="body-3-strong">60% Classic Curve</Text>
+            <Text variant="body-3-strong">60% Default</Text>
             <Text variant="caption-1-regular" color="tertiary">
-              Legacy subtle shoulder arc
+              PolyUI theme default
             </Text>
           </SmoothSurface>
         </div>
@@ -513,7 +513,7 @@ function SmoothCurvePlayground() {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <Text variant="body-2-strong">Full Smooth-Curve 100% Radius Scale</Text>
+        <Text variant="body-2-strong">Default Radius Scale</Text>
         <div className="pk-fnd-radius-grid">
           {RADIUS_SCALE.map((r) => (
             <SmoothSurface
@@ -521,7 +521,6 @@ function SmoothCurvePlayground() {
               radius={r}
               border
               borderColor="var(--pk-color-border-strong)"
-              smoothing={1}
               background="var(--pk-color-grouped-elevated)"
               clipClassName="pk-fnd-radius-tile"
             >
@@ -535,7 +534,7 @@ function SmoothCurvePlayground() {
 }
 
 export const SmoothCurve100: Story = {
-  name: 'Smooth Curve 100%',
+  name: 'Smooth Curve',
   render: () => <SmoothCurvePlayground />,
 };
 

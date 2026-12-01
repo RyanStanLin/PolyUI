@@ -68,6 +68,7 @@ function NavbarDemo() {
           setSearchOpen(true);
         }}
         onSearchFocus={() => setSearchOpen(true)}
+        onSearchBlur={() => setSearchOpen(false)}
         searchPopover={
           <SearchPopover
             open={searchOpen}
@@ -112,7 +113,7 @@ function SidebarAndBreadcrumbDemo() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Breadcrumb &amp; SidebarNav</Text>
         <Text variant="body-3-regular" color="secondary">
-          100% squircle sidebar hierarchy with expand/collapse trees and event breadcrumbs.
+          60% continuous-corner sidebar hierarchy with expand/collapse trees and event breadcrumbs.
         </Text>
       </div>
 

@@ -315,13 +315,15 @@ export function Tooltip({ content, children, className }: TooltipProps) {
           id={tipId}
           role="tooltip"
           radius="xs"
-          background="var(--pk-color-inverted)"
+          background="var(--pk-color-tooltip-bg)"
+          border
+          borderColor="var(--pk-color-tooltip-border)"
           shadow="minimal"
           inline
           className="pk-tooltip"
         >
           <span className="pk-tooltip__inner">
-            <Text variant="caption-1-regular" color="inverted">
+            <Text variant="caption-1-regular" className="pk-tooltip__label">
               {content}
             </Text>
           </span>
@@ -402,7 +404,8 @@ export function SearchPopover({
                 background="var(--pk-color-grouped)"
                 style={{
                   blockSize: 'var(--pk-control-xl)',
-                  animation: 'pk-shimmer var(--pk-duration-skeleton) infinite',
+                  animation:
+                    'pk-shimmer var(--pk-duration-skeleton) var(--pk-ease-spring-settle) infinite',
                 }}
               />
             ))}

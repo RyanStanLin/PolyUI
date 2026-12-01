@@ -402,7 +402,7 @@ interface AutoLayoutFrameOptions extends AutoLayoutItemOptions {
     clipContent?: boolean;
     canvasStacking?: AutoLayoutCanvasStacking;
     /** Disable layout motion for this frame and its descendants. Defaults to false. */
-    withoutanimation?: boolean;
+    withoutAnimation?: boolean;
 }
 export interface AutoLayoutStackOptions extends AutoLayoutFrameOptions {
     direction?: 'horizontal' | 'vertical';
@@ -529,7 +529,7 @@ export interface CounterLabelProps {
     'aria-label'?: string;
 }
 /**
- * Quantitative counter pill powered by `@number-flow/react` and 100% smooth pill chrome.
+ * Quantitative counter pill powered by `@number-flow/react` and round pill chrome.
  */
 export declare function CounterLabel({ count, children, variant, size, leadingVisual, trailingVisual, continuous, animate, format, trend, radius, className, 'aria-label': ariaLabel, }: CounterLabelProps): React.JSX.Element;
 export declare const Counter: typeof CounterLabel;
@@ -570,7 +570,7 @@ export interface TokenProps {
 }
 /**
  * Composable metadata Token with `leadingVisual`, `trailingVisual`, removable `onRemove`,
- * interactive states, 100% smooth geometry, and dynamic text animation.
+ * interactive states, continuous corners, and dynamic text animation.
  */
 export declare function Token({ text, children, variant, size, as, href, onClick, onRemove, hideRemoveButton, removeLabel, selected, isSelected, leadingVisual, trailingVisual, disabled, radius, animate, className, }: TokenProps): React.JSX.Element;
 export declare function LiveBadge({ label, leadingVisual, trailingVisual, animate, className, }: {
@@ -634,7 +634,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
     pill?: boolean;
     /** Explicit PolyKit radius token override. */
     radius?: RadiusToken;
-    /** Corner smoothing override (0..1). Defaults to theme smoothing (1 = 100%). */
+    /** Corner smoothing override (0..1). Defaults to theme smoothing (60% by default). */
     smoothing?: number;
     /** Stretches button to full container width. @default false */
     fullWidth?: boolean;
@@ -1236,7 +1236,7 @@ interface CountdownCapsuleAppearance {
     textColor?: string;
     background?: string;
     animate?: boolean;
-    /** Linear stroke transition in milliseconds, normally one feed tick. */
+    /** Spring stroke transition in milliseconds, normally one feed tick. */
     transitionMs?: number;
     /** Localizes the timer name independently of its visible clock. */
     label?: (clock: string) => string;
@@ -1410,13 +1410,15 @@ export interface NavbarProps {
     searchValue?: string;
     onSearchChange?: (val: string) => void;
     onSearchFocus?: () => void;
+    /** Called when focus leaves the search input and its results. */
+    onSearchBlur?: () => void;
     searchPopover?: React.ReactNode;
     onLoginClick?: () => void;
     onSignUpClick?: () => void;
     extraMenuItems?: DropdownMenuItem[];
     className?: string;
 }
-export declare function Navbar({ categories, activeCategory, onSelectCategory, searchValue, onSearchChange, onSearchFocus, searchPopover, onLoginClick, onSignUpClick, extraMenuItems, className, }: NavbarProps): React.JSX.Element;
+export declare function Navbar({ categories, activeCategory, onSelectCategory, searchValue, onSearchChange, onSearchFocus, onSearchBlur, searchPopover, onLoginClick, onSignUpClick, extraMenuItems, className, }: NavbarProps): React.JSX.Element;
 export interface BreadcrumbItem {
     label: React.ReactNode;
     leadingVisual?: VisualSlot;
@@ -2253,7 +2255,7 @@ export type ShadowToken = 'none' | 'flat' | 'minimal-soft' | 'minimal' | 'middle
 export declare const RADIUS_VAR_MAP: Record<RadiusToken, string>;
 export declare const SPACE_VAR_MAP: Record<SpaceToken, string>;
 export declare const SHADOW_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string>;
-/** Ambient shadow layers without the 1px CSS outline ring (used when SmoothSurface draws the 100% squircle border). */
+/** Ambient shadow layers used when SmoothSurface draws the continuous outline separately. */
 export declare const SHADOW_DROP_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string>;
 /** Ambient filters applied to the actual continuous contour, never its bounding box. */
 export declare const SHADOW_FILTER_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string>;
@@ -2302,7 +2304,7 @@ export interface SmoothCornerOptions {
 }
 /**
  * Generates an SVG path string matching Apple iOS / Figma continuous smooth corners
- * (default cornerSmoothing = 1 for 100% smooth-curve squircles).
+ * (default cornerSmoothing = 0.6 for 60% smoothing).
  */
 export declare function getSmoothCornerPath({ width, height, radius, cornerSmoothing, inset, }: SmoothCornerOptions): string;
 export declare function readComputedCornerRadii(el: HTMLElement): CornerRadii;

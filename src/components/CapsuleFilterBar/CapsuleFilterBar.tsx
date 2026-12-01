@@ -1,6 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { useActiveIndicator } from '../../hooks/useActiveIndicator';
-import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { cn } from '../../utils/cn';
 import { DynamicText } from '../DynamicContent/DynamicText';
 import { renderVisualSlot, type VisualSlot } from '../Icon/Icon';
@@ -32,14 +31,6 @@ export function CapsuleFilterBar({
   className,
 }: CapsuleFilterBarProps) {
   const { trackRef: barRef, itemRefs, geometry: geom } = useActiveIndicator(value);
-  const prevValueRef = useRef(value);
-  const [travelSeq, setTravelSeq] = useState(0);
-  useIsomorphicLayoutEffect(() => {
-    if (prevValueRef.current !== value) {
-      prevValueRef.current = value;
-      setTravelSeq((n) => n + 1);
-    }
-  }, [value]);
 
   return (
     <div
@@ -60,22 +51,14 @@ export function CapsuleFilterBar({
               ['--pk-capsule-h' as string]: `${geom.h}px`,
             }}
           >
-            <div
-              key={travelSeq}
-              className={cn(
-                'pk-capsule-bar__squish',
-                travelSeq > 0 && 'pk-capsule-bar__squish--active',
-              )}
-            >
-              <SmoothSurface
-                radius="max"
-                border
-                borderColor="var(--pk-color-border)"
-                shadow="minimal-soft"
-                background="var(--pk-color-surface)"
-                className="pk-capsule-bar__chrome"
-              />
-            </div>
+            <SmoothSurface
+              radius="max"
+              border
+              borderColor="var(--pk-color-border)"
+              shadow="minimal-soft"
+              background="var(--pk-color-surface)"
+              className="pk-capsule-bar__chrome"
+            />
           </div>
         )}
         {options.map((opt) => {

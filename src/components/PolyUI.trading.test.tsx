@@ -216,7 +216,7 @@ describe('DataTable & Overlays (Modal / ComboModal)', () => {
 });
 
 describe('Navigation additions, PredictionHubCard & SmoothSurface 100%', () => {
-  it('renders MobileBottomNav, CondensedEventHeader, PredictionHubCard, and 100% squircles', () => {
+  it('renders MobileBottomNav, CondensedEventHeader, PredictionHubCard, and continuous corners', () => {
     const onSelect = vi.fn();
     const onToggleBookmark = vi.fn();
     const onCtaClick = vi.fn();
@@ -252,7 +252,7 @@ describe('Navigation additions, PredictionHubCard & SmoothSurface 100%', () => {
       </PolyThemeProvider>,
     );
 
-    expect(container.querySelector('[data-pk-squircle="100"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-pk-squircle="60"]')).toBeInTheDocument();
     expect(screen.getByText('12')).toBeInTheDocument();
     expect(screen.getByText('CTA')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Bookmark market' }));

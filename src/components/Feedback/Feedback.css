@@ -47,7 +47,7 @@
   display: block;
   inline-size: 100%;
   block-size: var(--pk-skeleton-height, var(--pk-control-md));
-  animation: pk-shimmer var(--pk-duration-skeleton) var(--pk-ease-standard) infinite;
+  animation: pk-shimmer var(--pk-duration-skeleton) var(--pk-ease-spring-settle) infinite;
 }
 
 /* Spinner */
@@ -59,7 +59,7 @@
   corner-shape: round;
   border: var(--pk-border-width-thick) solid color-mix(in srgb, currentColor 20%, transparent);
   border-top-color: currentColor;
-  animation: pk-spin var(--pk-duration-spin) linear infinite;
+  animation: pk-spin var(--pk-duration-spin) var(--pk-ease-spring-settle) infinite;
 }
 
 /* Empty State */

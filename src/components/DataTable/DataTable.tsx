@@ -7,6 +7,7 @@ import {
   ChevronRightIcon,
 } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
+import { settledSpringEasing } from '../../utils/spring';
 import { Avatar } from '../Avatar/Avatar';
 import { Button, IconButton } from '../Button/Button';
 import { DynamicText } from '../DynamicContent/DynamicText';
@@ -88,6 +89,7 @@ export function DataTable<T extends { id: string }>({
   const [sortCol, setSortCol] = useState<string | null>(null);
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const rowRefs = useRef<Map<string, HTMLTableRowElement>>(new Map());
+  const rowMotion = useRef(new Map<string, { animation: Animation; offset: number }>());
   const prevTopsRef = useRef<Map<string, number>>(new Map());
   const prevTransitionRef = useRef<string | number | undefined>(transitionKey);
   const hasMountedRef = useRef(false);
@@ -116,51 +118,59 @@ export function DataTable<T extends { id: string }>({
     const rowEntries = [...rowRefs.current.entries()];
 
     for (const [id, tr] of rowEntries) {
-      nextTops.set(id, tr.getBoundingClientRect().top);
+      nextTops.set(id, tr.offsetTop);
     }
 
-    if (hasMountedRef.current && animateRows && canAnimateRows()) {
+    const shouldAnimate = hasMountedRef.current && animateRows && canAnimateRows();
+    const active = rowMotion.current;
+    for (const [id, motion] of active) {
+      if (!shouldAnimate || !nextTops.has(id)) {
+        motion.animation.cancel();
+        active.delete(id);
+      }
+    }
+
+    if (shouldAnimate) {
+      const easing = settledSpringEasing(rowEntries[0]?.[1]);
       let enterIdx = 0;
       for (const [id, tr] of rowEntries) {
-        const nextTop = nextTops.get(id);
+        const nextTop = nextTops.get(id)!;
         const prevTop = transitionSwitched ? undefined : prevTops.get(id);
+        if (prevTop === nextTop) continue;
 
-        if (prevTop !== undefined && nextTop !== undefined) {
-          const dy = prevTop - nextTop;
-          if (Math.abs(dy) >= 1) {
-            tr.animate(
-              [
-                { transform: `translateY(${dy}px)`, opacity: 0.88 },
-                { transform: 'translateY(0)', opacity: 1 },
-              ],
-              {
-                duration: 280,
-                easing: 'cubic-bezier(0.22, 1.15, 0.36, 1)',
-              },
-            );
-          }
-        } else if (prevTop === undefined) {
-          const delay = Math.min(enterIdx, 6) * 18;
-          enterIdx += 1;
-          tr.animate(
-            [
-              { opacity: 0, transform: 'translateY(6px)' },
-              { opacity: 1, transform: 'translateY(0)' },
-            ],
-            {
-              duration: 220,
-              delay,
-              fill: 'backwards',
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            },
-          );
-        }
+        const previousMotion = active.get(id);
+        const progress = previousMotion?.animation.effect?.getComputedTiming().progress ?? 0;
+        const offset =
+          prevTop === undefined
+            ? 6
+            : prevTop - nextTop + (previousMotion?.offset ?? 0) * (1 - progress);
+        previousMotion?.animation.cancel();
+        active.delete(id);
+        if (Math.abs(offset) < 1) continue;
+
+        const entering = prevTop === undefined;
+        const animation = tr.animate(
+          [
+            { opacity: entering ? 0 : 0.88, transform: `translateY(${offset}px)` },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          {
+            duration: entering ? 220 : 280,
+            delay: entering ? Math.min(enterIdx++, 6) * 18 : 0,
+            fill: 'backwards',
+            easing,
+          },
+        );
+        active.set(id, { animation, offset });
+        animation.onfinish = () => {
+          if (active.get(id)?.animation === animation) active.delete(id);
+        };
       }
     }
 
     hasMountedRef.current = true;
     prevTopsRef.current = nextTops;
-  }, [sortedRows, transitionKey, animateRows]);
+  }, [sortedRows, transitionKey, animateRows, loading, density, columns]);
 
   const toggleSort = (id: string) => {
     if (sortCol === id) {
@@ -191,138 +201,140 @@ export function DataTable<T extends { id: string }>({
       {/* Scroll regions need a tab stop for keyboard-only horizontal scrolling. */}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="pk-table-wrap" tabIndex={0} role="region" aria-label={caption}>
-        <table className="pk-table">
-          <caption className="pk-visually-hidden">{caption}</caption>
-          <thead>
-            <tr>
-              {columns.map((col) => {
-                const isSorted = sortCol === col.id;
-                const align = col.align ?? 'start';
-                const colStyle: React.CSSProperties | undefined =
-                  col.width || col.minWidth || col.maxWidth
-                    ? {
-                        inlineSize: col.width,
-                        minInlineSize: col.minWidth,
-                        maxInlineSize: col.maxWidth,
-                      }
-                    : undefined;
-
-                return (
-                  <th
-                    key={col.id}
-                    scope="col"
-                    style={colStyle}
-                    aria-sort={
-                      isSorted ? (sortDir === 'asc' ? 'ascending' : 'descending') : undefined
-                    }
-                    className={cn(
-                      align === 'end' && 'pk-table__align-end',
-                      align === 'center' && 'pk-table__align-center',
-                      col.sortable && 'pk-table__th-sortable',
-                    )}
-                  >
-                    {col.sortable ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleSort(col.id)}
-                        className={cn(
-                          'pk-table__sort-btn',
-                          align === 'end' && 'pk-table__sort-btn--end',
-                          align === 'center' && 'pk-table__sort-btn--center',
-                        )}
-                      >
-                        {renderVisualSlot(col.leadingVisual, 'xs')}
-                        <Text variant="caption-1-regular">{col.header}</Text>
-                        {renderVisualSlot(col.trailingVisual, 'xs')}
-                        <Icon
-                          icon={
-                            isSorted
-                              ? sortDir === 'asc'
-                                ? ArrowUpIcon
-                                : ArrowDownIcon
-                              : ArrowSwitchIcon
-                          }
-                          size="xs"
-                          className={cn(
-                            'pk-table__sort-icon',
-                            isSorted && 'pk-table__sort-icon--active',
-                          )}
-                        />
-                      </button>
-                    ) : (
-                      <span
-                        className={cn(
-                          'pk-table__header-static',
-                          align === 'end' && 'pk-table__header-static--end',
-                          align === 'center' && 'pk-table__header-static--center',
-                        )}
-                      >
-                        {renderVisualSlot(col.leadingVisual, 'xs')}
-                        <Text variant="caption-1-regular">{col.header}</Text>
-                        {renderVisualSlot(col.trailingVisual, 'xs')}
-                      </span>
-                    )}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              [0, 1, 2, 3].map((idx) => (
-                <tr key={`skeleton-${idx}`}>
-                  {columns.map((col) => (
-                    <td key={col.id}>
-                      <Skeleton height="var(--pk-control-xs)" width="85%" />
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : sortedRows.length === 0 ? (
+        <div className="pk-table__motion-clip">
+          <table className="pk-table">
+            <caption className="pk-visually-hidden">{caption}</caption>
+            <thead>
               <tr>
-                <td colSpan={columns.length} className="pk-table__empty-cell">
-                  {emptyState ?? (
-                    <Text variant="body-3-regular" color="tertiary">
-                      No rows to display.
-                    </Text>
-                  )}
-                </td>
-              </tr>
-            ) : (
-              sortedRows.map((row) => {
-                const selected = selectedRowId === row.id;
-                return (
-                  <tr
-                    key={row.id}
-                    ref={(el) => {
-                      if (el) rowRefs.current.set(row.id, el);
-                      else rowRefs.current.delete(row.id);
-                    }}
-                    data-selected={selected ? 'true' : undefined}
-                    onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    style={onRowClick ? { cursor: 'pointer' } : undefined}
-                  >
-                    {columns.map((col) => {
-                      const align = col.align ?? 'start';
-                      return (
-                        <td
-                          key={col.id}
-                          data-label={typeof col.header === 'string' ? col.header : col.id}
+                {columns.map((col) => {
+                  const isSorted = sortCol === col.id;
+                  const align = col.align ?? 'start';
+                  const colStyle: React.CSSProperties | undefined =
+                    col.width || col.minWidth || col.maxWidth
+                      ? {
+                          inlineSize: col.width,
+                          minInlineSize: col.minWidth,
+                          maxInlineSize: col.maxWidth,
+                        }
+                      : undefined;
+
+                  return (
+                    <th
+                      key={col.id}
+                      scope="col"
+                      style={colStyle}
+                      aria-sort={
+                        isSorted ? (sortDir === 'asc' ? 'ascending' : 'descending') : undefined
+                      }
+                      className={cn(
+                        align === 'end' && 'pk-table__align-end',
+                        align === 'center' && 'pk-table__align-center',
+                        col.sortable && 'pk-table__th-sortable',
+                      )}
+                    >
+                      {col.sortable ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleSort(col.id)}
                           className={cn(
-                            align === 'end' && 'pk-table__align-end',
-                            align === 'center' && 'pk-table__align-center',
+                            'pk-table__sort-btn',
+                            align === 'end' && 'pk-table__sort-btn--end',
+                            align === 'center' && 'pk-table__sort-btn--center',
                           )}
                         >
-                          {renderCellContent(col, row)}
-                        </td>
-                      );
-                    })}
+                          {renderVisualSlot(col.leadingVisual, 'xs')}
+                          <Text variant="caption-1-regular">{col.header}</Text>
+                          {renderVisualSlot(col.trailingVisual, 'xs')}
+                          <Icon
+                            icon={
+                              isSorted
+                                ? sortDir === 'asc'
+                                  ? ArrowUpIcon
+                                  : ArrowDownIcon
+                                : ArrowSwitchIcon
+                            }
+                            size="xs"
+                            className={cn(
+                              'pk-table__sort-icon',
+                              isSorted && 'pk-table__sort-icon--active',
+                            )}
+                          />
+                        </button>
+                      ) : (
+                        <span
+                          className={cn(
+                            'pk-table__header-static',
+                            align === 'end' && 'pk-table__header-static--end',
+                            align === 'center' && 'pk-table__header-static--center',
+                          )}
+                        >
+                          {renderVisualSlot(col.leadingVisual, 'xs')}
+                          <Text variant="caption-1-regular">{col.header}</Text>
+                          {renderVisualSlot(col.trailingVisual, 'xs')}
+                        </span>
+                      )}
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              {loading ? (
+                [0, 1, 2, 3].map((idx) => (
+                  <tr key={`skeleton-${idx}`}>
+                    {columns.map((col) => (
+                      <td key={col.id}>
+                        <Skeleton height="var(--pk-control-xs)" width="85%" />
+                      </td>
+                    ))}
                   </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
+                ))
+              ) : sortedRows.length === 0 ? (
+                <tr>
+                  <td colSpan={columns.length} className="pk-table__empty-cell">
+                    {emptyState ?? (
+                      <Text variant="body-3-regular" color="tertiary">
+                        No rows to display.
+                      </Text>
+                    )}
+                  </td>
+                </tr>
+              ) : (
+                sortedRows.map((row) => {
+                  const selected = selectedRowId === row.id;
+                  return (
+                    <tr
+                      key={row.id}
+                      ref={(el) => {
+                        if (el) rowRefs.current.set(row.id, el);
+                        else rowRefs.current.delete(row.id);
+                      }}
+                      data-selected={selected ? 'true' : undefined}
+                      onClick={onRowClick ? () => onRowClick(row) : undefined}
+                      style={onRowClick ? { cursor: 'pointer' } : undefined}
+                    >
+                      {columns.map((col) => {
+                        const align = col.align ?? 'start';
+                        return (
+                          <td
+                            key={col.id}
+                            data-label={typeof col.header === 'string' ? col.header : col.id}
+                            className={cn(
+                              align === 'end' && 'pk-table__align-end',
+                              align === 'center' && 'pk-table__align-center',
+                            )}
+                          >
+                            {renderCellContent(col, row)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
       {footer && <div className="pk-table__footer">{footer}</div>}
     </SmoothSurface>

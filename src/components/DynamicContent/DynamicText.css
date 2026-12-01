@@ -34,7 +34,7 @@
   inset-inline-start: 0;
   white-space: nowrap;
   pointer-events: none;
-  animation: pk-text-morph-out var(--pk-duration-fast) var(--pk-ease-out) both;
+  animation: pk-text-morph-out var(--pk-duration-fast) var(--pk-ease-spring-settle) both;
 }
 
 @keyframes pk-text-morph-in {

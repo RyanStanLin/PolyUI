@@ -11,10 +11,10 @@
   overflow: visible;
   opacity: 0;
   transition:
-    opacity var(--pk-duration-fast) var(--pk-ease-out),
+    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle),
     transform var(--pk-duration-normal) var(--pk-ease-spring),
-    display var(--pk-duration-fast) var(--pk-ease-out),
-    overlay var(--pk-duration-fast) var(--pk-ease-out);
+    display var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    overlay var(--pk-duration-fast) var(--pk-ease-spring-settle);
   transition-behavior: allow-discrete;
 }
 
@@ -50,8 +50,8 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity var(--pk-duration-normal) var(--pk-ease-out),
-    transform var(--pk-duration-normal) var(--pk-ease-out);
+    opacity var(--pk-duration-normal) var(--pk-ease-spring-settle),
+    transform var(--pk-duration-normal) var(--pk-ease-spring-settle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -65,9 +65,9 @@
   overflow: hidden;
   overscroll-behavior: contain;
   transition:
-    background-color var(--pk-duration-fast) var(--pk-ease-out),
-    display var(--pk-duration-fast) var(--pk-ease-out),
-    overlay var(--pk-duration-fast) var(--pk-ease-out);
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    display var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    overlay var(--pk-duration-fast) var(--pk-ease-spring-settle);
   transition-behavior: allow-discrete;
 }
 
@@ -77,7 +77,7 @@
 
 .pk-dialog[data-closing='true']::backdrop {
   background: transparent;
-  transition: background-color var(--pk-duration-normal) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-normal) var(--pk-ease-spring-settle);
 }
 
 @starting-style {
@@ -137,10 +137,10 @@
   box-sizing: border-box;
   opacity: 0;
   transition:
-    opacity var(--pk-duration-fast) var(--pk-ease-out),
-    transform var(--pk-duration-normal) var(--pk-ease-settle),
-    display var(--pk-duration-normal) var(--pk-ease-out),
-    overlay var(--pk-duration-normal) var(--pk-ease-out);
+    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    transform var(--pk-duration-normal) var(--pk-ease-spring-settle),
+    display var(--pk-duration-normal) var(--pk-ease-spring-settle),
+    overlay var(--pk-duration-normal) var(--pk-ease-spring-settle);
   transition-behavior: allow-discrete;
 }
 
@@ -176,8 +176,8 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity var(--pk-duration-normal) var(--pk-ease-out),
-    transform var(--pk-duration-normal) var(--pk-ease-settle);
+    opacity var(--pk-duration-normal) var(--pk-ease-spring-settle),
+    transform var(--pk-duration-normal) var(--pk-ease-spring-settle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -191,9 +191,9 @@
   overflow: hidden;
   overscroll-behavior: contain;
   transition:
-    background-color var(--pk-duration-fast) var(--pk-ease-out),
-    display var(--pk-duration-normal) var(--pk-ease-out),
-    overlay var(--pk-duration-normal) var(--pk-ease-out);
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    display var(--pk-duration-normal) var(--pk-ease-spring-settle),
+    overlay var(--pk-duration-normal) var(--pk-ease-spring-settle);
   transition-behavior: allow-discrete;
 }
 
@@ -203,7 +203,7 @@
 
 .pk-drawer[data-closing='true']::backdrop {
   background: transparent;
-  transition: background-color var(--pk-duration-normal) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-normal) var(--pk-ease-spring-settle);
 }
 
 @starting-style {
@@ -283,6 +283,10 @@
   padding-block: var(--pk-space-1-5);
 }
 
+.pk-tooltip__label {
+  color: var(--pk-color-tooltip-fg);
+}
+
 /* Search Popover */
 .pk-search-popover {
   position: absolute;
@@ -312,13 +316,13 @@
   padding-inline: var(--pk-space-2-5);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-sm-h);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   background: transparent;
   inline-size: 100%;
   text-align: start;
   cursor: pointer;
   color: var(--pk-color-content-primary);
-  transition: background-color var(--pk-duration-instant) var(--pk-ease-out);
+  transition: background-color var(--pk-duration-instant) var(--pk-ease-spring-settle);
 }
 
 .pk-search-popover__row:hover {
@@ -386,7 +390,7 @@
   .pk-popover-panel,
   .pk-search-popover {
     animation: none;
-    transition: opacity var(--pk-duration-fast) linear;
+    transition: opacity var(--pk-duration-fast) var(--pk-ease-spring-settle);
     transform: none;
   }
 }

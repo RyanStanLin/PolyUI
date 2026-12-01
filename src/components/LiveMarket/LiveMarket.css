@@ -20,7 +20,7 @@
   color: var(--pk-countdown-text, var(--pk-reference-tertiary));
 }
 .pk-countdown-capsule[data-phase='ended'] .pk-countdown-capsule__track {
-  visibility: hidden;
+  opacity: 0;
 }
 .pk-countdown-capsule[data-phase='future'] {
   color: var(--pk-countdown-text, var(--pk-reference-tertiary));
@@ -31,13 +31,15 @@
 }
 .pk-countdown-capsule__track {
   stroke: var(--pk-countdown-track, var(--pk-reference-border));
+  transition: opacity var(--pk-countdown-transition) var(--pk-ease-spring-settle);
 }
 .pk-countdown-capsule__progress {
   stroke: var(--pk-countdown-color, var(--pk-countdown-tone, var(--pk-reference-secondary)));
   stroke-linecap: round;
   transition:
-    stroke-dashoffset var(--pk-countdown-transition) linear,
-    stroke var(--pk-duration-reference-color) linear;
+    stroke-dashoffset var(--pk-countdown-transition) var(--pk-ease-spring-settle),
+    opacity var(--pk-countdown-transition) var(--pk-ease-spring-settle),
+    stroke var(--pk-duration-reference-color) var(--pk-ease-spring-settle);
 }
 .pk-countdown-capsule[data-tone='warning'] {
   --pk-countdown-tone: var(--pk-color-content-accent-yellow);
@@ -77,7 +79,7 @@
   flex: 1;
   min-inline-size: 0;
   color: var(--pk-reference-text);
-  transition: color var(--pk-duration-reference-color) linear;
+  transition: color var(--pk-duration-reference-color) var(--pk-ease-spring-settle);
 }
 .pk-live-metrics__current[data-direction='up'] {
   color: var(--pk-live-up, var(--pk-reference-up));
@@ -125,7 +127,7 @@
   display: block;
   inline-size: var(--pk-space-3);
   fill: currentColor;
-  transition: transform var(--pk-duration-reference-color) var(--pk-ease-out);
+  transition: transform var(--pk-duration-reference-color) var(--pk-ease-spring-settle);
 }
 [data-direction='up'] > .pk-live-metrics__caption .pk-live-metrics__caret {
   transform: rotate(180deg);
@@ -169,6 +171,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pk-countdown-capsule__track,
   .pk-countdown-capsule__progress,
   .pk-live-metrics__current,
   .pk-live-metrics__caret {

@@ -27,7 +27,7 @@ interface PlaygroundArgs {
   horizontalAlignment: NonNullable<AutoLayoutProps['horizontalAlignment']>;
   verticalAlignment: NonNullable<AutoLayoutProps['verticalAlignment']>;
   clipContent: boolean;
-  withoutanimation: boolean;
+  withoutAnimation: boolean;
   firstOnTop: boolean;
   fillItems: boolean;
 }
@@ -51,7 +51,7 @@ const meta = {
     horizontalAlignment: 'leading',
     verticalAlignment: 'top',
     clipContent: false,
-    withoutanimation: false,
+    withoutAnimation: false,
     firstOnTop: false,
     fillItems: true,
   },
@@ -433,7 +433,7 @@ export const HugToFixed: Story = { render: () => <HugToFixedExample /> };
 
 function LayoutMotionExample() {
   const [layout, setLayout] = useState(0);
-  const [withoutanimation, setWithoutAnimation] = useState(false);
+  const [withoutAnimation, setWithoutAnimation] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [vertical, setVertical] = useState(false);
   const [clip, setClip] = useState(false);
@@ -448,15 +448,15 @@ function LayoutMotionExample() {
           Clip content
         </Button>
         <Button
-          aria-pressed={withoutanimation}
-          onClick={() => setWithoutAnimation(!withoutanimation)}
+          aria-pressed={withoutAnimation}
+          onClick={() => setWithoutAnimation(!withoutAnimation)}
         >
           Disable layout motion
         </Button>
       </div>
       <AutoLayout
         data-testid="motion-frame"
-        withoutanimation={withoutanimation || undefined}
+        withoutAnimation={withoutAnimation || undefined}
         clipContent={clip}
         width={layout === 0 ? 240 : layout === 1 ? 360 : 300}
         height="hug"

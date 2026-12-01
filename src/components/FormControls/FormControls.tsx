@@ -232,6 +232,8 @@ export function Switch({
       <SmoothSurface
         as="span"
         radius="max"
+        border
+        borderColor={checked ? 'var(--pk-color-brand-600)' : 'var(--pk-color-border-strong)'}
         background={checked ? 'var(--pk-color-brand-500)' : 'var(--pk-color-grouped)'}
         inline
         data-checked={checked ? 'true' : 'false'}

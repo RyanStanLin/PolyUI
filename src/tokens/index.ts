@@ -103,7 +103,7 @@ export const SHADOW_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string> = {
   dialog: 'var(--pk-shadow-dialog)',
 };
 
-/** Ambient shadow layers without the 1px CSS outline ring (used when SmoothSurface draws the 100% squircle border). */
+/** Ambient shadow layers used when SmoothSurface draws the continuous outline separately. */
 export const SHADOW_DROP_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string> = {
   flat: 'none',
   'minimal-soft': 'var(--pk-shadow-minimal-soft-drop)',

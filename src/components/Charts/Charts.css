@@ -113,13 +113,13 @@
   padding-inline: var(--pk-space-2);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-2xs);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   background: transparent;
   color: var(--pk-color-content-tertiary);
   cursor: pointer;
   transition:
-    color var(--pk-duration-fast) var(--pk-ease-out),
-    background-color var(--pk-duration-fast) var(--pk-ease-out);
+    color var(--pk-duration-fast) var(--pk-ease-spring-settle),
+    background-color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-tf-btn:hover {
@@ -182,7 +182,9 @@
   stroke: var(--pk-color-red-500);
   stroke-width: var(--pk-chart-ring-stroke);
   stroke-linecap: round;
-  transition: stroke-dashoffset var(--pk-duration-normal) var(--pk-ease-out);
+  transition:
+    stroke-dashoffset var(--pk-duration-spring) var(--pk-ease-spring-settle),
+    opacity var(--pk-duration-spring) var(--pk-ease-spring-settle);
 }
 
 .pk-countdown-ring__label {

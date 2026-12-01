@@ -1,6 +1,6 @@
 .pk-market-card {
   inline-size: 100%;
-  transition: box-shadow var(--pk-duration-fast) var(--pk-ease-out);
+  transition: box-shadow var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-market-card:hover {

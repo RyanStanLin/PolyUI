@@ -61,13 +61,13 @@ function roundNum(val: number): string {
 
 /**
  * Generates an SVG path string matching Apple iOS / Figma continuous smooth corners
- * (default cornerSmoothing = 1 for 100% smooth-curve squircles).
+ * (default cornerSmoothing = 0.6 for 60% smoothing).
  */
 export function getSmoothCornerPath({
   width,
   height,
   radius,
-  cornerSmoothing = 1,
+  cornerSmoothing = 0.6,
   inset = 0,
 }: SmoothCornerOptions): string {
   const w = Math.max(0, width - inset * 2);
@@ -195,7 +195,7 @@ export function readComputedCornerRadii(el: HTMLElement): CornerRadii {
   };
 }
 
-export function readComputedCornerSmoothing(el: HTMLElement, fallback = 1): number {
+export function readComputedCornerSmoothing(el: HTMLElement, fallback = 0.6): number {
   const raw = getComputedStyle(el).getPropertyValue('--pk-corner-smoothing').trim();
   const parsed = parseFloat(raw);
   return Number.isFinite(parsed) ? parsed : fallback;

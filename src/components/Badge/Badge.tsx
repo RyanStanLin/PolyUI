@@ -170,7 +170,7 @@ export interface CounterLabelProps {
 }
 
 /**
- * Quantitative counter pill powered by `@number-flow/react` and 100% smooth pill chrome.
+ * Quantitative counter pill powered by `@number-flow/react` and round pill chrome.
  */
 export function CounterLabel({
   count,
@@ -309,7 +309,7 @@ export interface TokenProps {
 
 /**
  * Composable metadata Token with `leadingVisual`, `trailingVisual`, removable `onRemove`,
- * interactive states, 100% smooth geometry, and dynamic text animation.
+ * interactive states, continuous corners, and dynamic text animation.
  */
 export function Token({
   text,

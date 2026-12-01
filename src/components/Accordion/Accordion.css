@@ -23,10 +23,10 @@
   cursor: pointer;
   color: var(--pk-color-content-primary);
   border-radius: var(--pk-radius-2xs);
-  corner-shape: squircle;
+  corner-shape: superellipse(calc(var(--pk-corner-smoothing) * 2));
   box-sizing: border-box;
   user-select: none;
-  transition: color var(--pk-duration-fast) var(--pk-ease-out);
+  transition: color var(--pk-duration-fast) var(--pk-ease-spring-settle);
 }
 
 .pk-accordion__summary:hover {
@@ -53,21 +53,29 @@
   transform: rotate(90deg);
 }
 
+@property --pk-accordion-reveal {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 .pk-accordion__panel {
-  block-size: var(--pk-space-0);
-  opacity: 0;
+  --pk-accordion-reveal: 0;
+  --pk-accordion-edge-fade: calc(var(--pk-space-4) * min(1, (1 - var(--pk-accordion-reveal)) * 4));
+  block-size: calc(var(--pk-accordion-reveal) * var(--pk-accordion-panel-height, 0px));
+  opacity: var(--pk-accordion-reveal);
   overflow: clip;
-  transition:
-    block-size var(--pk-duration-normal) var(--pk-ease-settle),
-    opacity var(--pk-duration-fast) var(--pk-ease-out);
+  mask-mode: alpha;
+  mask-image: linear-gradient(
+    to bottom,
+    var(--pk-color-fixed-black) max(0px, calc(100% - var(--pk-accordion-edge-fade))),
+    transparent 100%
+  );
+  transition: --pk-accordion-reveal var(--pk-duration-spring) var(--pk-ease-spring-settle);
 }
 
 .pk-accordion__panel[data-open='true'] {
-  block-size: var(--pk-accordion-panel-height, auto);
-  opacity: 1;
-  transition:
-    block-size var(--pk-duration-spring) var(--pk-ease-spring),
-    opacity var(--pk-duration-normal) var(--pk-ease-out);
+  --pk-accordion-reveal: 1;
 }
 
 .pk-accordion__panel[data-open='false'] {
@@ -81,12 +89,6 @@
 .pk-accordion__body {
   padding-block-end: var(--pk-space-4);
   color: var(--pk-color-content-secondary);
-  transform: translateY(calc(var(--pk-space-1) * -1));
-  transition: transform var(--pk-duration-spring) var(--pk-ease-spring);
-}
-
-.pk-accordion__panel[data-open='true'] .pk-accordion__body {
-  transform: translateY(0);
 }
 
 /* Resolution Timeline (Inline Preview & Vertical Steps) */

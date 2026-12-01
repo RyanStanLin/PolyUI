@@ -317,6 +317,9 @@
   --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
   --pk-color-content-inverted: var(--pk-color-gray-50);
   --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+  --pk-color-tooltip-bg: var(--pk-color-inverted);
+  --pk-color-tooltip-fg: var(--pk-color-content-inverted-solid);
+  --pk-color-tooltip-border: transparent;
   --pk-color-content-on-media: #ffffffb3;
 
   --pk-color-brand-strong: var(--pk-color-brand-700);
@@ -760,7 +763,7 @@
   /* ------------------------------------------------------------------------
      6. Apple Smooth-Curve 100% & Radii Scale
      ------------------------------------------------------------------------ */
-  --pk-corner-smoothing: 1;
+  --pk-corner-smoothing: 0.6;
   --pk-radius-no: 0rem;
   --pk-radius-5xs: 0.125rem;
   /* 2px */
@@ -871,6 +874,7 @@
 
   --pk-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --pk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --pk-ease-spring-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --pk-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --pk-ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
   --pk-ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
@@ -892,6 +896,29 @@
 @supports (animation-timing-function: linear(0, 1)) {
   :root,
   :host {
+    --pk-ease-spring-settle: linear(
+      0,
+      0.0617,
+      0.1918,
+      0.3384,
+      0.4765,
+      0.5958,
+      0.6937,
+      0.7713,
+      0.8313,
+      0.877,
+      0.9112,
+      0.9365,
+      0.9552,
+      0.9687,
+      0.9785,
+      0.9856,
+      0.9907,
+      0.9943,
+      0.9969,
+      0.9987,
+      1
+    );
     --pk-ease-spring: linear(
       0,
       0.062,
@@ -1109,6 +1136,9 @@
     --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
     --pk-color-content-inverted: var(--pk-color-gray-50);
     --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+    --pk-color-tooltip-bg: var(--pk-color-elevated);
+    --pk-color-tooltip-fg: var(--pk-color-content-primary-solid);
+    --pk-color-tooltip-border: var(--pk-color-border-strong);
     --pk-color-brand-strong: var(--pk-color-brand-700);
     --pk-color-green-strong: var(--pk-color-green-700);
     --pk-color-red-strong: var(--pk-color-red-600);
@@ -1277,6 +1307,9 @@
   --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
   --pk-color-content-inverted: var(--pk-color-gray-50);
   --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+  --pk-color-tooltip-bg: var(--pk-color-elevated);
+  --pk-color-tooltip-fg: var(--pk-color-content-primary-solid);
+  --pk-color-tooltip-border: var(--pk-color-border-strong);
   --pk-color-brand-strong: var(--pk-color-brand-700);
   --pk-color-green-strong: var(--pk-color-green-700);
   --pk-color-red-strong: var(--pk-color-red-600);
@@ -1432,6 +1465,9 @@
   --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
   --pk-color-content-inverted: var(--pk-color-gray-50);
   --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+  --pk-color-tooltip-bg: var(--pk-color-inverted);
+  --pk-color-tooltip-fg: var(--pk-color-content-inverted-solid);
+  --pk-color-tooltip-border: transparent;
   --pk-color-brand-strong: var(--pk-color-brand-700);
   --pk-color-green-strong: var(--pk-color-green-700);
   --pk-color-red-strong: var(--pk-color-red-600);

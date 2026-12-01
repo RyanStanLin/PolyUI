@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import {
   BookmarkFillIcon,
   BookmarkIcon,
@@ -130,6 +130,8 @@ export interface NavbarProps {
   searchValue?: string;
   onSearchChange?: (val: string) => void;
   onSearchFocus?: () => void;
+  /** Called when focus leaves the search input and its results. */
+  onSearchBlur?: () => void;
   searchPopover?: React.ReactNode;
   onLoginClick?: () => void;
   onSignUpClick?: () => void;
@@ -144,6 +146,7 @@ export function Navbar({
   searchValue = '',
   onSearchChange,
   onSearchFocus,
+  onSearchBlur,
   searchPopover,
   onLoginClick,
   onSignUpClick,
@@ -151,6 +154,28 @@ export function Navbar({
   className,
 }: NavbarProps) {
   const { theme, setTheme, oddsFormat, setOddsFormat } = usePolyTheme();
+  const [searchDismissed, setSearchDismissed] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scope = searchRef.current;
+    if (!scope) return;
+    const keepFocusUntilClick = (event: MouseEvent) => {
+      // WebKit does not always focus a clicked button. Avoid dismissing its results before click.
+      if (
+        event.button === 0 &&
+        scope.contains(scope.ownerDocument.activeElement) &&
+        event.target instanceof Element &&
+        event.target.closest('button, a[href]')
+      )
+        event.preventDefault();
+    };
+    scope.addEventListener('mousedown', keepFocusUntilClick);
+    return () => scope.removeEventListener('mousedown', keepFocusUntilClick);
+  }, []);
+  const dismissSearch = () => {
+    setSearchDismissed(true);
+    onSearchBlur?.();
+  };
 
   const menuItems: DropdownMenuItem[] = [
     {
@@ -229,15 +254,27 @@ export function Navbar({
             >
               <BrandLogo />
             </a>
-            <div className="pk-navbar__search-wrap">
+            <div
+              ref={searchRef}
+              className="pk-navbar__search-wrap"
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) dismissSearch();
+              }}
+            >
               <SearchInput
                 value={searchValue}
                 onChange={(v) => onSearchChange?.(v)}
-                onFocus={onSearchFocus}
+                onFocus={() => {
+                  setSearchDismissed(false);
+                  onSearchFocus?.();
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') event.currentTarget.blur();
+                }}
                 placeholder="Search"
                 aria-label="Search markets"
               />
-              {searchPopover}
+              {!searchDismissed && searchPopover}
             </div>
           </div>
 
@@ -346,7 +383,15 @@ export interface SidebarNavProps {
   className?: string;
 }
 
-function SidebarTreePanel({ isOpen, children }: { isOpen: boolean; children: React.ReactNode }) {
+function SidebarTreePanel({
+  id,
+  isOpen,
+  children,
+}: {
+  id: string;
+  isOpen: boolean;
+  children: React.ReactNode;
+}) {
   const innerRef = useRef<HTMLDivElement>(null);
   const [measuredHeight, setMeasuredHeight] = useState<number>(0);
 
@@ -366,6 +411,7 @@ function SidebarTreePanel({ isOpen, children }: { isOpen: boolean; children: Rea
 
   return (
     <div
+      id={id}
       data-open={isOpen ? 'true' : 'false'}
       aria-hidden={!isOpen}
       className="pk-sidebar__panel"
@@ -390,6 +436,7 @@ export function SidebarNav({
   onSelect,
   className,
 }: SidebarNavProps) {
+  const treeId = useId();
   const [expanded, setExpanded] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     for (const node of items) {
@@ -401,9 +448,7 @@ export function SidebarNav({
   });
 
   useEffect(() => {
-    const parent = items.find(
-      (n) => n.id === activeId || n.children?.some((c) => c.id === activeId),
-    );
+    const parent = items.find((n) => n.children?.some((c) => c.id === activeId));
     if (parent?.children?.length) {
       setExpanded((prev) => (prev[parent.id] ? prev : { ...prev, [parent.id]: true }));
     }
@@ -436,6 +481,7 @@ export function SidebarNav({
         const hasChildren = Boolean(node.children?.length);
         const isOpen = expanded[node.id] ?? false;
         const active = activeId === node.id;
+        const panelId = `${treeId}-${node.id}`;
 
         return (
           <div key={node.id}>
@@ -449,7 +495,12 @@ export function SidebarNav({
               <button
                 type="button"
                 aria-current={active ? 'page' : undefined}
-                onClick={() => onSelect(node.id)}
+                aria-expanded={hasChildren ? isOpen : undefined}
+                aria-controls={hasChildren ? panelId : undefined}
+                onClick={() => {
+                  if (hasChildren) setExpanded((prev) => ({ ...prev, [node.id]: !prev[node.id] }));
+                  onSelect(node.id);
+                }}
                 className="pk-sidebar__btn"
               >
                 {renderVisualSlot(node.leadingVisual ?? node.icon, 'md')}
@@ -475,24 +526,18 @@ export function SidebarNav({
                     {renderVisualSlot(node.trailingVisual, 'xs')}
                   </span>
                 )}
-              </button>
-              {hasChildren && (
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-label={`Toggle ${node.label}`}
-                  onClick={() => setExpanded((prev) => ({ ...prev, [node.id]: !isOpen }))}
-                  className="pk-sidebar__expand"
-                >
-                  <span className="pk-sidebar__chevron" data-open={isOpen ? 'true' : 'false'}>
-                    <Icon icon={ChevronDownIcon} size="sm" />
+                {hasChildren && (
+                  <span aria-hidden="true" className="pk-sidebar__expand">
+                    <span className="pk-sidebar__chevron" data-open={isOpen ? 'true' : 'false'}>
+                      <Icon icon={ChevronDownIcon} size="sm" />
+                    </span>
                   </span>
-                </button>
-              )}
+                )}
+              </button>
             </SmoothSurface>
 
             {hasChildren && (
-              <SidebarTreePanel isOpen={isOpen}>
+              <SidebarTreePanel id={panelId} isOpen={isOpen}>
                 {node.children!.map((child) => {
                   const childActive = activeId === child.id;
                   return (
@@ -507,6 +552,7 @@ export function SidebarNav({
                       <button
                         type="button"
                         aria-current={childActive ? 'page' : undefined}
+                        tabIndex={isOpen ? undefined : -1}
                         onClick={() => onSelect(child.id)}
                         className="pk-sidebar__btn"
                       >
