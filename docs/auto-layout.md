@@ -1,0 +1,74 @@
+# AutoLayout
+
+`AutoLayout` 是 PolyUI 的布局 Frame，采用 Figma 新建 Frame 默认的 Auto Layout 行为。把 Frame 写成 `<AutoLayout>`，把需要设置尺寸、网格位置或约束的直接子项写成 `<AutoLayout.Item>`。嵌套 Frame 自身也是一个子项。[Figma 新版 Auto Layout 规则](https://help.figma.com/hc/en-us/articles/42031586813719-Use-auto-layout-with-CSS-Flexbox-in-mind)
+
+```tsx
+import { AutoLayout, Button } from 'polyui';
+import 'polyui/styles.css';
+
+<AutoLayout as="section" aria-label="报价" direction="vertical" width={360} padding={12} gap={8}>
+  <AutoLayout width="fill" gap="auto" verticalAlignment="center">
+    <strong>BTC</strong>
+    <span>5 min</span>
+  </AutoLayout>
+
+  <AutoLayout width="fill" gap={8}>
+    <AutoLayout.Item as={Button} width="fill">
+      YES
+    </AutoLayout.Item>
+    <AutoLayout.Item as={Button} width="fill">
+      NO
+    </AutoLayout.Item>
+  </AutoLayout>
+</AutoLayout>;
+```
+
+这里按钮行的内容宽度是 336px。扣除 8px 间距后，两个按钮各分得 164px。不同内边距或计入布局的描边会先扣除，再平分剩余空间，因此 Fill 子项的外框可能不同宽。需要等宽外框时，使用等权重的 Grid 列。
+
+## Frame
+
+| Figma 属性              | React 属性                                 | 默认值与行为                                                                                                                       |
+| ----------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Flow                    | `direction`                                | `horizontal`，也可设 `vertical` 或 `grid`                                                                                          |
+| Padding                 | `padding`                                  | `0`，可传统一长度、`horizontal`／`vertical` 或单独的 `top`／`right`／`bottom`／`left`                                              |
+| Gap                     | `gap`                                      | `0`。在横向或纵向可传负值实现重叠，或传 `"auto"` 分配剩余空间                                                                      |
+| Auto spacing            | `autoSpacing`                              | `between` 只分配到项之间，`around` 的边缘间距为项间距的一半，`evenly` 的每个空隙相等                                               |
+| Alignment               | `horizontalAlignment`、`verticalAlignment` | `leading`／`center`／`trailing` 及 `top`／`center`／`bottom`，默认 `leading` 和 `top`                                              |
+| Wrap                    | `wrap`、`crossGap`                         | 默认不换行。启用后，横向溢出开新行、纵向溢出开新列。跨行／列间距默认沿用主间距的非负数值。`crossGap="auto"` 平分轨道之间的剩余空间 |
+| Text baseline alignment | `alignTextBaseline`                        | `false`，用于横向流                                                                                                                |
+| Clip content            | `clipContent`                              | `false`，启用后裁掉溢出内容                                                                                                        |
+| Canvas stacking         | `canvasStacking`                           | `last-on-top`，可设为 `first-on-top`。DOM、读屏和键盘顺序仍按子项顺序排列                                                          |
+
+`gap="auto"` 在其分配轴上接管对齐。当剩余空间为负，间距降至零、子项从起点向后排列。单个子项使用 Between 时贴起点，使用 Around 或 Evenly 时居中。横向使用浏览器的文档方向，`dir="rtl"` 会令起点在右侧。[Figma 横向和纵向布局](https://help.figma.com/hc/en-us/articles/31289464393751-Use-the-horizontal-and-vertical-flows-in-auto-layout)
+
+Wrap 使用数值跨距时，交叉轴上全部流内子项都是 Fill 会让各行或各列拉伸，共同填满 Frame。使用 Auto 跨距时，行列按内容定尺寸，再均分剩余跨距。[Figma Wrap 跨轴行为](https://developers.figma.com/docs/plugins/api/properties/nodes-counteraxisaligncontent/)
+
+## Frame 与子项尺寸
+
+| 设置               | 用法                                                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fixed              | `width={120}`、`height={32}`，数值单位为 CSS px。CSS 长度用 `width={{ fixed: '100%' }}`                                                                            |
+| Hug contents       | `width="hug"`、`height="hug"`，两轴的默认值。尺寸根据实际子项内容和 Frame 的 padding 计算                                                                          |
+| Fill container     | `width="fill"`、`height="fill"`，作用于直接位于 `AutoLayout` 中的层。主轴分配可用空间，交叉轴拉伸到所在行或列，Grid 则拉伸到所在单元格                             |
+| Min / Max          | `minWidth`、`maxWidth`、`minHeight`、`maxHeight`，可与三种尺寸模式组合                                                                                             |
+| Ignore auto layout | `absolute={{ top: 8, right: 8 }}` 从尺寸与间距计算中移除这层。可设置对边约束，也可用 `centerX: true` 或 `centerY: true` 居中；该属性传长度时表示居中后的偏移       |
+| Stroke             | `stroke={{ width: 1, color: 'currentColor' }}`。默认 inside 且计入空间。用 `includeInLayout: false` 忽略 inside 描边的占位，或用 `position: 'center'`／`'outside'` |
+
+直接子项改成 Fill，而父 Frame 在同一轴是 Hug 时，父 Frame 会将该轴固定在之前的 Hug 尺寸。初次渲染就遇到这个组合时，取子项按内容计算出的初始尺寸。需要人为恢复 Hug 时，先移除同轴 Fill，再将 Frame 切回 Hug。为页面根节点设置响应宽度可以用 `width={{ fixed: '100%' }}`。[Figma 的尺寸模式与 Ignore auto layout](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)
+
+两种组件都用 `as` 渲染实际 DOM 节点，并转发 `ref`、普通 HTML 属性和事件。自定义组件需要把 `ref`、`style`、`className` 和 `data-*` 转发给同一个根节点。普通元素可直接放进 Frame。需要让一段直接文本参与叠放或负间距时，把它包在 `<AutoLayout.Item as="span">` 中。
+
+## Grid
+
+```tsx
+<AutoLayout direction="grid" width={360} columns={[72, 'fill', { fr: 2 }]} gap={8}>
+  <AutoLayout.Item>标签</AutoLayout.Item>
+  <AutoLayout.Item width="fill" cell={{ column: 2, row: 1, columnSpan: 2 }}>
+    跨两列
+  </AutoLayout.Item>
+</AutoLayout>
+```
+
+`columns` 和 `rows` 接收轨道数量或轨道列表。列表中的 `'hug'` 取内容尺寸，数值表示 Fixed，`'fill'` 等于一个 `fr`，`{ fr: 2 }` 表示两份空间。`rows="auto"` 会随内容增减行。用 `columnGap`、`rowGap` 分别设置网格间距。子项的 `cell` 可声明从 1 开始的行列、跨度和单元格内对齐。未声明位置时按行自动放置，显式位置适合保留空格或跨格。[Figma 网格布局](https://help.figma.com/hc/en-us/articles/31289469907863-Use-the-grid-auto-layout-flow)
+
+在 Storybook 的 **Playgrounds & Docs / AutoLayout** 中可切换布局设置，查看组合例子。布局通过浏览器的 Flexbox 与 Grid 计算。Hug 的文字尺寸取决于页面实际加载的字体和换行规则，浏览器亚像素舍入也会影响最终坐标。

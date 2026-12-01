@@ -87,6 +87,96 @@
       "source": "src/components/Overlays/Overlays.tsx"
     },
     {
+      "name": "AutoLayout",
+      "kind": "value",
+      "source": "src/components/AutoLayout/AutoLayout.tsx"
+    },
+    {
+      "name": "AutoLayoutAbsolutePosition",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutAutoSpacing",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutCanvasStacking",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutFlow",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutGridCell",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutGridOptions",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutHorizontalAlignment",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutInsets",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutItemOptions",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutItemProps",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutLength",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutProps",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutSize",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutStackOptions",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutStroke",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutTrack",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
+      "name": "AutoLayoutVerticalAlignment",
+      "kind": "type",
+      "source": "src/components/AutoLayout/types.ts"
+    },
+    {
       "name": "Avatar",
       "kind": "value",
       "source": "src/components/Avatar/Avatar.tsx"

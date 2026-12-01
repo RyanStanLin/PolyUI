@@ -37,3 +37,4 @@ export * from './components/DataTable';
 export * from './components/LiveMarket';
 export * from './components/HeroHeading';
 export * from './components/SettingsView';
+export * from './components/AutoLayout';

@@ -6,7 +6,7 @@ Import public components, hooks, utilities, and types from `polyui`. Import `pol
 
 Defaults and usage contracts: [component guide](components.md). Architecture: [maintenance guide](architecture.md).
 
-The root entry exports 107 runtime values and 134 types.
+The root entry exports 108 runtime values and 151 types.
 
 | Export | Kind | Owning source |
 | --- | --- | --- |
@@ -27,6 +27,24 @@ The root entry exports 107 runtime values and 134 types.
 | `AnimatedNumberProps` | type | [src/components/DynamicContent/DynamicText.tsx](../src/components/DynamicContent/DynamicText.tsx) |
 | `AuthModal` | value | [src/components/Overlays/Overlays.tsx](../src/components/Overlays/Overlays.tsx) |
 | `AuthModalProps` | type | [src/components/Overlays/Overlays.tsx](../src/components/Overlays/Overlays.tsx) |
+| `AutoLayout` | value | [src/components/AutoLayout/AutoLayout.tsx](../src/components/AutoLayout/AutoLayout.tsx) |
+| `AutoLayoutAbsolutePosition` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutAutoSpacing` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutCanvasStacking` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutFlow` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutGridCell` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutGridOptions` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutHorizontalAlignment` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutInsets` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutItemOptions` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutItemProps` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutLength` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutProps` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutSize` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutStackOptions` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutStroke` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutTrack` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
+| `AutoLayoutVerticalAlignment` | type | [src/components/AutoLayout/types.ts](../src/components/AutoLayout/types.ts) |
 | `Avatar` | value | [src/components/Avatar/Avatar.tsx](../src/components/Avatar/Avatar.tsx) |
 | `AvatarProps` | type | [src/components/Avatar/Avatar.tsx](../src/components/Avatar/Avatar.tsx) |
 | `AvatarShape` | type | [src/components/Avatar/Avatar.tsx](../src/components/Avatar/Avatar.tsx) |
@@ -290,6 +308,126 @@ export interface ResolutionTimelineProps {
     className?: string;
 }
 export declare function ResolutionTimeline({ steps, mode, className, }: ResolutionTimelineProps): React.JSX.Element;
+```
+
+## components/AutoLayout/AutoLayout
+
+[Source](../src/components/AutoLayout/AutoLayout.tsx)
+
+```ts
+import { type ElementType, type ReactElement } from 'react';
+import type { AutoLayoutItemProps, AutoLayoutProps } from './types';
+import './AutoLayout.css';
+type LayoutFrame = <T extends ElementType = 'div'>(props: AutoLayoutProps<T>) => ReactElement | null;
+type LayoutItem = <T extends ElementType = 'div'>(props: AutoLayoutItemProps<T>) => ReactElement | null;
+/** Figma-style horizontal, vertical and grid layout frames. */
+export declare const AutoLayout: LayoutFrame & {
+    Item: LayoutItem;
+};
+export {};
+```
+
+## components/AutoLayout/types
+
+[Source](../src/components/AutoLayout/types.ts)
+
+```ts
+import type { ComponentPropsWithRef, ElementType, ReactNode } from 'react';
+export type AutoLayoutFlow = 'horizontal' | 'vertical' | 'grid';
+export type AutoLayoutLength = number | string;
+/** Numbers are CSS pixels. Use an object for a fixed CSS length or token. */
+export type AutoLayoutSize = 'hug' | 'fill' | number | {
+    fixed: AutoLayoutLength;
+};
+export type AutoLayoutHorizontalAlignment = 'leading' | 'center' | 'trailing';
+export type AutoLayoutVerticalAlignment = 'top' | 'center' | 'bottom';
+export type AutoLayoutAutoSpacing = 'between' | 'around' | 'evenly';
+export type AutoLayoutCanvasStacking = 'last-on-top' | 'first-on-top';
+export interface AutoLayoutInsets {
+    horizontal?: AutoLayoutLength;
+    vertical?: AutoLayoutLength;
+    top?: AutoLayoutLength;
+    right?: AutoLayoutLength;
+    bottom?: AutoLayoutLength;
+    left?: AutoLayoutLength;
+}
+export interface AutoLayoutAbsolutePosition {
+    top?: AutoLayoutLength;
+    right?: AutoLayoutLength;
+    bottom?: AutoLayoutLength;
+    left?: AutoLayoutLength;
+    /** Offset from the parent center. If set, the matching edge offsets are ignored. */
+    centerX?: true | AutoLayoutLength;
+    centerY?: true | AutoLayoutLength;
+}
+export interface AutoLayoutStroke {
+    color: string;
+    width: AutoLayoutLength;
+    position?: 'inside' | 'center' | 'outside';
+    /** Only inside strokes are eligible to take up layout space. Defaults to true. */
+    includeInLayout?: boolean;
+}
+/** Grid tracks support fixed lengths, intrinsic Hug, and fractional Fill. */
+export type AutoLayoutTrack = AutoLayoutSize | {
+    fr: number;
+};
+export interface AutoLayoutGridCell {
+    /** One-based CSS Grid line. Leave unspecified for automatic placement. */
+    column?: number;
+    row?: number;
+    columnSpan?: number;
+    rowSpan?: number;
+    horizontalAlignment?: AutoLayoutHorizontalAlignment;
+    verticalAlignment?: AutoLayoutVerticalAlignment;
+}
+export interface AutoLayoutItemOptions {
+    /** Defaults to Hug contents. Fill takes effect inside a direct AutoLayout parent. */
+    width?: AutoLayoutSize;
+    height?: AutoLayoutSize;
+    minWidth?: AutoLayoutLength;
+    maxWidth?: AutoLayoutLength;
+    minHeight?: AutoLayoutLength;
+    maxHeight?: AutoLayoutLength;
+    /** Ignore auto layout while positioning this layer relative to the frame. */
+    absolute?: AutoLayoutAbsolutePosition;
+    /** Placement and alignment when the parent flow is grid. */
+    cell?: AutoLayoutGridCell;
+    stroke?: AutoLayoutStroke;
+    children?: ReactNode;
+}
+interface AutoLayoutFrameOptions extends AutoLayoutItemOptions {
+    padding?: AutoLayoutLength | AutoLayoutInsets;
+    horizontalAlignment?: AutoLayoutHorizontalAlignment;
+    verticalAlignment?: AutoLayoutVerticalAlignment;
+    clipContent?: boolean;
+    canvasStacking?: AutoLayoutCanvasStacking;
+}
+export interface AutoLayoutStackOptions extends AutoLayoutFrameOptions {
+    direction?: 'horizontal' | 'vertical';
+    /** Item gap in the flow direction. Auto distributes available space. */
+    gap?: AutoLayoutLength;
+    autoSpacing?: AutoLayoutAutoSpacing;
+    wrap?: boolean;
+    /** Distance between wrapped tracks, or Auto to distribute them. Defaults to the item gap. */
+    crossGap?: AutoLayoutLength;
+    alignTextBaseline?: boolean;
+}
+export interface AutoLayoutGridOptions extends AutoLayoutFrameOptions {
+    direction: 'grid';
+    /** Number of equal Fill tracks, or explicit track definitions. */
+    columns?: number | readonly AutoLayoutTrack[];
+    /** Auto adds Hug rows as needed. */
+    rows?: 'auto' | number | readonly AutoLayoutTrack[];
+    gap?: AutoLayoutLength;
+    columnGap?: AutoLayoutLength;
+    rowGap?: AutoLayoutLength;
+}
+type ElementProps<T extends ElementType, P> = P & {
+    as?: T;
+} & Omit<ComponentPropsWithRef<T>, keyof P | 'as'>;
+export type AutoLayoutProps<T extends ElementType = 'div'> = ElementProps<T, AutoLayoutStackOptions> | ElementProps<T, AutoLayoutGridOptions>;
+export type AutoLayoutItemProps<T extends ElementType = 'div'> = ElementProps<T, AutoLayoutItemOptions>;
+export {};
 ```
 
 ## components/Avatar/Avatar

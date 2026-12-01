@@ -9,6 +9,7 @@
 | Typography       | Text、Heading，语义文字、数值格式与动态内容                              |
 | Icon             | Icon、VisualSlot、Octicon 尺寸映射                                       |
 | DynamicContent   | DynamicText、AnimatedNumber、MorphText、NumberFlow                       |
+| AutoLayout       | [Figma 布局 Frame、尺寸、间距与子项约束](auto-layout.md)                 |
 | SmoothSurface    | 共享表面、形状、边框、阴影、深度与圆角测量                               |
 | Button           | Button、IconButton，语义变体、尺寸、视觉插槽和加载状态                   |
 | OutcomeButton    | 二元市场方向、赔率、变化状态与交易反馈                                   |

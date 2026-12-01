@@ -15,6 +15,8 @@
 
 ### Added
 
+- 新增 `AutoLayout` 与 `AutoLayout.Item`，支持 Figma 新版 Frame 的尺寸、间距、换行、网格与子项约束。
+
 - Git 基线与分支维护流程、组件族入口及共享 hooks。
 - 完整生成式 API 文档与导出清单、架构、组件、升级和贡献文档。
 - ESLint／Prettier／EditorConfig、统一 check 命令及 CI。

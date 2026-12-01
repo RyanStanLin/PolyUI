@@ -1,0 +1,167 @@
+.pk-auto-layout,
+.pk-auto-layout-item {
+  box-sizing: border-box;
+  width: max-content;
+  height: max-content;
+  min-width: 0;
+  min-height: 0;
+  --pk-al-cell-x: auto;
+  --pk-al-cell-y: auto;
+}
+
+:where(.pk-auto-layout, .pk-auto-layout-item)[data-pk-al-width='fixed'] {
+  width: var(--pk-al-width-value);
+}
+
+:where(.pk-auto-layout, .pk-auto-layout-item)[data-pk-al-height='fixed'] {
+  height: var(--pk-al-height-value);
+}
+
+.pk-auto-layout[data-pk-al-width-locked] {
+  width: var(--pk-al-locked-width);
+}
+
+.pk-auto-layout[data-pk-al-height-locked] {
+  height: var(--pk-al-locked-height);
+}
+
+.pk-auto-layout {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  padding: var(--pk-al-pad-top) var(--pk-al-pad-right) var(--pk-al-pad-bottom) var(--pk-al-pad-left);
+  column-gap: max(0px, var(--pk-al-gap-x));
+  row-gap: max(0px, var(--pk-al-gap-y));
+  align-items: var(--pk-al-align);
+  justify-content: var(--pk-al-justify);
+}
+
+.pk-auto-layout[data-pk-al-flow='vertical'] {
+  flex-direction: column;
+}
+
+.pk-auto-layout[data-pk-al-wrap] {
+  flex-wrap: wrap;
+  align-content: var(--pk-al-line-align);
+}
+
+.pk-auto-layout[data-pk-al-stretch-lines] {
+  align-content: stretch;
+}
+
+.pk-auto-layout[data-pk-al-flow='grid'] {
+  display: inline-grid;
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  align-content: start;
+  justify-content: start;
+}
+
+.pk-auto-layout[data-pk-al-clip] {
+  overflow: hidden;
+  overflow: clip;
+}
+
+.pk-auto-layout > * {
+  flex: none;
+  isolation: isolate;
+  z-index: 0;
+}
+
+.pk-auto-layout > [data-pk-al-layer-order] {
+  z-index: var(--pk-al-layer-z);
+}
+
+.pk-auto-layout > [hidden],
+.pk-auto-layout[hidden],
+.pk-auto-layout-item[hidden] {
+  display: none;
+}
+
+.pk-auto-layout[data-pk-al-flow='grid'] > [data-pk-al-layer] {
+  justify-self: var(--pk-al-cell-x);
+  align-self: var(--pk-al-cell-y);
+}
+
+.pk-auto-layout[data-pk-al-flow='horizontal']:not(
+    [data-pk-al-width='hug']:not([data-pk-al-width-locked])
+  )
+  > [data-pk-al-width='fill']:not([data-pk-al-absolute]),
+.pk-auto-layout[data-pk-al-flow='vertical']:not(
+    [data-pk-al-height='hug']:not([data-pk-al-height-locked])
+  )
+  > [data-pk-al-height='fill']:not([data-pk-al-absolute]) {
+  flex: 1 1 0px;
+}
+
+.pk-auto-layout[data-pk-al-flow='vertical']:not(
+    [data-pk-al-width='hug']:not([data-pk-al-width-locked])
+  )
+  > [data-pk-al-width='fill']:not([data-pk-al-absolute]) {
+  width: auto;
+  align-self: stretch;
+}
+
+.pk-auto-layout[data-pk-al-flow='horizontal']:not(
+    [data-pk-al-height='hug']:not([data-pk-al-height-locked])
+  )
+  > [data-pk-al-height='fill']:not([data-pk-al-absolute]) {
+  height: auto;
+  align-self: stretch;
+}
+
+.pk-auto-layout[data-pk-al-flow='grid']:not([data-pk-al-width='hug']:not([data-pk-al-width-locked]))
+  > [data-pk-al-width='fill']:not([data-pk-al-absolute]) {
+  width: auto;
+  justify-self: stretch;
+}
+
+.pk-auto-layout[data-pk-al-flow='grid']:not(
+    [data-pk-al-height='hug']:not([data-pk-al-height-locked])
+  )
+  > [data-pk-al-height='fill']:not([data-pk-al-absolute]) {
+  height: auto;
+  align-self: stretch;
+}
+
+.pk-auto-layout > [data-pk-al-absolute] {
+  position: absolute;
+}
+
+.pk-auto-layout > [data-pk-al-x-stretch]:not([data-pk-al-width='fixed']) {
+  width: auto;
+}
+
+.pk-auto-layout > [data-pk-al-y-stretch]:not([data-pk-al-height='fixed']) {
+  height: auto;
+}
+
+/* A negative gap is an overlap. Wrapped lines need a trailing margin and an
+   equal padding correction so the final item's margin cannot skew wrapping. */
+.pk-auto-layout:not([data-pk-al-wrap]) > [data-pk-al-overlap-x]:not([data-pk-al-first]) {
+  margin-inline-start: var(--pk-al-negative-x);
+}
+
+.pk-auto-layout:not([data-pk-al-wrap]) > [data-pk-al-overlap-y]:not([data-pk-al-first]) {
+  margin-block-start: var(--pk-al-negative-y);
+}
+
+.pk-auto-layout[data-pk-al-flow='horizontal'][data-pk-al-wrap][data-pk-al-has-items] {
+  padding-inline-end: calc(var(--pk-al-pad-right) - min(0px, var(--pk-al-gap-x)));
+}
+
+.pk-auto-layout[data-pk-al-flow='horizontal'][data-pk-al-wrap][data-pk-al-has-items]:dir(rtl) {
+  padding-inline-end: calc(var(--pk-al-pad-left) - min(0px, var(--pk-al-gap-x)));
+}
+
+.pk-auto-layout[data-pk-al-flow='vertical'][data-pk-al-wrap][data-pk-al-has-items] {
+  padding-block-end: calc(var(--pk-al-pad-bottom) - min(0px, var(--pk-al-gap-y)));
+}
+
+.pk-auto-layout[data-pk-al-wrap] > [data-pk-al-overlap-x] {
+  margin-inline-end: var(--pk-al-negative-x);
+}
+
+.pk-auto-layout[data-pk-al-wrap] > [data-pk-al-overlap-y] {
+  margin-block-end: var(--pk-al-negative-y);
+}
