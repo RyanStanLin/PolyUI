@@ -188,11 +188,13 @@
 }
 
 .pk-switch-label:active:not([data-disabled='true']) .pk-switch-thumb[data-checked='false'] {
-  transform: translateX(0) scale(calc(var(--pk-scale-thumb-unchecked) * var(--pk-scale-thumb-press)));
+  transform: translateX(0)
+    scale(calc(var(--pk-scale-thumb-unchecked) * var(--pk-scale-thumb-press)));
 }
 
 .pk-switch-label:active:not([data-disabled='true']) .pk-switch-thumb[data-checked='true'] {
-  transform: translateX(calc(var(--pk-switch-width) - var(--pk-switch-height))) scale(var(--pk-scale-thumb-press));
+  transform: translateX(calc(var(--pk-switch-width) - var(--pk-switch-height)))
+    scale(var(--pk-scale-thumb-press));
 }
 
 /* Range Slider */

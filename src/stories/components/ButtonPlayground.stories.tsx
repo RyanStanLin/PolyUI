@@ -23,7 +23,11 @@ const VISUAL_PRESETS = {
   ChevronRightIcon,
   SlidersIcon,
   StackIcon,
-  BadgeNew: <Badge variant="brand" size="xs">NEW</Badge>,
+  BadgeNew: (
+    <Badge variant="brand" size="xs">
+      NEW
+    </Badge>
+  ),
 };
 
 const meta: Meta<typeof Button> = {
@@ -43,7 +47,19 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['brand', 'primary', 'secondary', 'outline', 'ghost', 'grouped', 'yes', 'no', 'critical', 'combo', 'team'],
+      options: [
+        'brand',
+        'primary',
+        'secondary',
+        'outline',
+        'ghost',
+        'grouped',
+        'yes',
+        'no',
+        'critical',
+        'combo',
+        'team',
+      ],
     },
     size: {
       control: 'inline-radio',
@@ -100,7 +116,12 @@ export const Playground: Story = {
     children: 'Place Trade',
   },
   render: (args) => (
-    <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+    <SmoothSurface
+      radius="xl"
+      border
+      background="var(--pk-color-elevated)"
+      clipClassName="pk-fnd-card"
+    >
       <div className="pk-story-row">
         <Button {...args} />
       </div>
@@ -109,13 +130,20 @@ export const Playground: Story = {
 };
 
 export const PrimerSlotComposition: Story = {
-  render: () => {
+  render: function Example() {
     const [phase, setPhase] = useState<'a' | 'b'>('a');
     const [votes, setVotes] = useState(24);
 
     return (
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
-        <Text variant="body-2-strong">Leading Visual, Trailing Visual, Trailing Action &amp; Live Label Morph</Text>
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
+        <Text variant="body-2-strong">
+          Leading Visual, Trailing Visual, Trailing Action &amp; Live Label Morph
+        </Text>
         <div className="pk-story-row">
           <Button
             variant="brand"
@@ -134,7 +162,11 @@ export const PrimerSlotComposition: Story = {
             variant="outline"
             fullWidth
             alignContent="between"
-            leadingVisual={<Badge variant="yes" size="xs">LIVE</Badge>}
+            leadingVisual={
+              <Badge variant="yes" size="xs">
+                LIVE
+              </Badge>
+            }
             trailingVisual={<CounterLabel count={votes} size="xs" variant="secondary" />}
             trailingAction={ChevronRightIcon}
             onClick={() => setVotes((v) => v + 5)}
@@ -142,10 +174,14 @@ export const PrimerSlotComposition: Story = {
             {phase === 'a' ? 'View Open Markets' : 'Explore Featured Pools'}
           </Button>
 
-          <IconButton icon={SlidersIcon} variant="secondary" size="lg" aria-label="Filter preferences" />
+          <IconButton
+            icon={SlidersIcon}
+            variant="secondary"
+            size="lg"
+            aria-label="Filter preferences"
+          />
         </div>
       </SmoothSurface>
     );
   },
 };
-

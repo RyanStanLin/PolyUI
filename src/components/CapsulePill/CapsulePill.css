@@ -3,20 +3,33 @@
   display: inline-flex;
   align-items: center;
   gap: var(--pk-space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: var(--pk-space-0-75);
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border-radius: var(--pk-radius-max);
   background: var(--pk-color-grouped-light);
 }
 
-.pk-capsule-bar::-webkit-scrollbar {
+.pk-capsule-bar__viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--pk-space-1);
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Let elevation and focus rings breathe without increasing the track height. */
+  padding-inline: var(--pk-space-0-75);
+  padding-block: calc(var(--pk-space-0-75) + var(--pk-space-2));
+  margin-block: calc(var(--pk-space-2) * -1);
+}
+
+.pk-capsule-bar__viewport::-webkit-scrollbar {
   display: none;
 }
 
 .pk-capsule-bar__travel {
   position: absolute;
-  inset-block-start: var(--pk-space-0-75);
+  inset-block-start: calc(var(--pk-space-0-75) + var(--pk-space-2));
   inset-inline-start: var(--pk-space-0);
   inline-size: var(--pk-capsule-w, 0);
   block-size: var(--pk-capsule-h, var(--pk-control-md));

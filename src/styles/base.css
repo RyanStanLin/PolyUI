@@ -7,7 +7,6 @@
 @layer base, components, utilities;
 
 @layer base {
-
   html,
   body {
     background-color: var(--pk-color-surface);
@@ -38,11 +37,12 @@
   }
 
   @supports (corner-shape: squircle) {
-    :where([class*='pk-'], button, input, select, textarea) {
+    :where([class*='pk-']) {
       corner-shape: squircle;
     }
 
-    :where(.pk-radio-ring,
+    :where(
+      .pk-radio-ring,
       .pk-radio-dot,
       .pk-switch,
       .pk-switch-thumb,
@@ -56,7 +56,15 @@
       .pk-avatar--circle,
       .pk-spinner,
       .pk-btn__spinner,
-      [data-circle='true']) {
+      .pk-capsule-bar,
+      .pk-capsule-pill,
+      .pk-capsule-pill__inner,
+      .pk-prob-bar,
+      .pk-prob-bar__fill,
+      .pk-tabs-glide,
+      .pk-segmented__item,
+      [data-circle='true']
+    ) {
       corner-shape: round;
     }
   }
@@ -228,7 +236,6 @@
 }
 
 @keyframes pk-pulse {
-
   0%,
   100% {
     opacity: 1;

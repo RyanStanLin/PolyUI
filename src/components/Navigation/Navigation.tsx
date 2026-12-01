@@ -265,11 +265,7 @@ export function Navbar({
           </div>
         </div>
 
-        <CategoryNav
-          items={categories}
-          activeId={activeCategory}
-          onSelect={onSelectCategory}
-        />
+        <CategoryNav items={categories} activeId={activeCategory} onSelect={onSelectCategory} />
       </div>
     </header>
   );
@@ -314,7 +310,9 @@ export function Breadcrumb({
                 {renderVisualSlot(item.trailingVisual, 'xs')}
               </a>
             ) : (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1)' }}>
+              <span
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1)' }}
+              >
                 {renderVisualSlot(item.leadingVisual, 'xs')}
                 <Text variant="body-3-strong" color="tertiary">
                   {item.label}
@@ -348,13 +346,7 @@ export interface SidebarNavProps {
   className?: string;
 }
 
-function SidebarTreePanel({
-  isOpen,
-  children,
-}: {
-  isOpen: boolean;
-  children: React.ReactNode;
-}) {
+function SidebarTreePanel({ isOpen, children }: { isOpen: boolean; children: React.ReactNode }) {
   const innerRef = useRef<HTMLDivElement>(null);
   const [measuredHeight, setMeasuredHeight] = useState<number>(0);
 
@@ -421,9 +413,7 @@ export function SidebarNav({
     <nav aria-label="Category sidebar" className={cn('pk-sidebar', className)}>
       <SmoothSurface
         radius="sm"
-        background={
-          activeId === 'all' ? 'var(--pk-color-grouped)' : 'transparent'
-        }
+        background={activeId === 'all' ? 'var(--pk-color-grouped)' : 'transparent'}
         data-active={activeId === 'all' ? 'true' : undefined}
         className="pk-sidebar__row"
         clipClassName="pk-sidebar__row-clip"
@@ -467,9 +457,20 @@ export function SidebarNav({
                   {node.label}
                 </Text>
                 {(node.count !== undefined || node.trailingVisual) && (
-                  <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1)' }}>
+                  <span
+                    style={{
+                      marginInlineStart: 'auto',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 'var(--pk-space-1)',
+                    }}
+                  >
                     {node.count !== undefined && (
-                      <CounterLabel count={node.count} variant={active ? 'primary' : 'secondary'} size="xs" />
+                      <CounterLabel
+                        count={node.count}
+                        variant={active ? 'primary' : 'secondary'}
+                        size="xs"
+                      />
                     )}
                     {renderVisualSlot(node.trailingVisual, 'xs')}
                   </span>
@@ -480,15 +481,10 @@ export function SidebarNav({
                   type="button"
                   aria-expanded={isOpen}
                   aria-label={`Toggle ${node.label}`}
-                  onClick={() =>
-                    setExpanded((prev) => ({ ...prev, [node.id]: !isOpen }))
-                  }
+                  onClick={() => setExpanded((prev) => ({ ...prev, [node.id]: !isOpen }))}
                   className="pk-sidebar__expand"
                 >
-                  <span
-                    className="pk-sidebar__chevron"
-                    data-open={isOpen ? 'true' : 'false'}
-                  >
+                  <span className="pk-sidebar__chevron" data-open={isOpen ? 'true' : 'false'}>
                     <Icon icon={ChevronDownIcon} size="sm" />
                   </span>
                 </button>
@@ -503,9 +499,7 @@ export function SidebarNav({
                     <SmoothSurface
                       key={child.id}
                       radius="sm"
-                      background={
-                        childActive ? 'var(--pk-color-grouped)' : 'transparent'
-                      }
+                      background={childActive ? 'var(--pk-color-grouped)' : 'transparent'}
                       data-active={childActive ? 'true' : undefined}
                       className="pk-sidebar__row"
                       clipClassName="pk-sidebar__row-clip"
@@ -517,10 +511,7 @@ export function SidebarNav({
                         className="pk-sidebar__btn"
                       >
                         {child.icon && <Icon icon={child.icon} size="sm" />}
-                        <Text
-                          variant={childActive ? 'body-3-strong' : 'body-3-regular'}
-                          truncate
-                        >
+                        <Text variant={childActive ? 'body-3-strong' : 'body-3-regular'} truncate>
                           {child.label}
                         </Text>
                       </button>
@@ -689,7 +680,11 @@ export interface SpreadPickerProps {
 export function SpreadPicker({ lines, value, onChange, className }: SpreadPickerProps) {
   const idx = Math.max(0, lines.indexOf(value));
   return (
-    <div className={cn('pk-spread-picker', className)} role="group" aria-label="Spread line selector">
+    <div
+      className={cn('pk-spread-picker', className)}
+      role="group"
+      aria-label="Spread line selector"
+    >
       <IconButton
         icon={ChevronLeftIcon}
         variant="ghost"
@@ -887,16 +882,10 @@ export function MobileBottomNav({
       border={!isDocked}
       shadow={isDocked ? 'none' : 'middle'}
       background="var(--pk-color-elevated)"
-      className={cn(
-        'pk-mobile-nav',
-        isDocked && 'pk-mobile-nav--docked',
-        className,
-      )}
+      className={cn('pk-mobile-nav', isDocked && 'pk-mobile-nav--docked', className)}
     >
       <div className="pk-mobile-nav__frame">
-        {leadingVisual && (
-          <div className="pk-mobile-nav__side-slot">{leadingVisual}</div>
-        )}
+        {leadingVisual && <div className="pk-mobile-nav__side-slot">{leadingVisual}</div>}
         <div ref={listRef} className="pk-mobile-nav__list">
           {indicator.w > 0 && (
             <SmoothSurface
@@ -917,7 +906,7 @@ export function MobileBottomNav({
             const visualSlot =
               active && item.activeIcon !== undefined
                 ? item.activeIcon
-                : item.leadingVisual ?? item.icon;
+                : (item.leadingVisual ?? item.icon);
 
             return (
               <SmoothSurface
@@ -967,9 +956,7 @@ export function MobileBottomNav({
             );
           })}
         </div>
-        {trailingVisual && (
-          <div className="pk-mobile-nav__side-slot">{trailingVisual}</div>
-        )}
+        {trailingVisual && <div className="pk-mobile-nav__side-slot">{trailingVisual}</div>}
       </div>
     </SmoothSurface>
   );

@@ -1,11 +1,11 @@
-import React, { useId, useLayoutEffect, useEffect, useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { CheckIcon, ChevronRightIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { Icon, renderVisualSlot, type VisualSlot } from '../Icon/Icon';
 import { Text } from '../Typography/Typography';
 import './Accordion.css';
 
-const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+import { useIsomorphicLayoutEffect as useIsoLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 
 export interface AccordionItem {
   id: string;
@@ -75,11 +75,7 @@ function AccordionRow({
         <span className="pk-accordion__right">
           {renderVisualSlot(item.trailingVisual, 'sm')}
           {item.trailingAdornment}
-          <Icon
-            icon={ChevronRightIcon}
-            size="md"
-            className="pk-accordion__chevron"
-          />
+          <Icon icon={ChevronRightIcon} size="md" className="pk-accordion__chevron" />
         </span>
       </button>
       <div

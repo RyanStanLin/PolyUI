@@ -285,7 +285,6 @@
 }
 
 @supports (corner-shape: squircle) {
-
   .pk-select-inline-trigger,
   .pk-menu-item {
     corner-shape: squircle;
@@ -293,7 +292,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .pk-select-chevron,
   .pk-floating-panel,
   .pk-menu-item {

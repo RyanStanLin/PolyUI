@@ -4,9 +4,9 @@ import { Meta } from '@storybook/blocks';
 
 # PolyUI Component Library
 
-**PolyUI** is a pixel-accurate React component system inspired by Polymarket US (PolyKit) with:
+**PolyUI** is a React component system based on the existing Polymarket-inspired visual language, with:
 
-- **100% Apple Continuous Smooth Geometry** (`cornerSmoothing = 1.0`, SVG G2 clip-path + crisp inset stroke + native CSS `corner-shape: squircle`).
+- **Shared Surface Geometry**: finite radii use continuous paths shared by content, border, and elevation; max radii use real round capsules and circles. `SmoothSurface.shape` provides an explicit override.
 - **Zero Hardcoded Tokens**: Every color, border, elevation, radius, duration, easing, and dimension resolves from global CSS custom properties (`--pk-*`).
 - **Primer-Style Slot Composability**: First-class `leadingVisual`, `trailingVisual`, `trailingAction`, `count`, and compound primitives (`ActionMenu`, `ActionList`, `Token`, `CounterLabel`, `FormField`, `DataTable`).
 - **Universal Dynamic Text (`@number-flow/react` + `MorphText`)**: Numeric values, percentages, prices, and counters smoothly roll digits with `NumberFlow`, while arbitrary plain strings (e.g. `TitleA` to `TitleB`) crossfade-morph across buttons, tokens, badges, counters, headings, selects, and tables.
@@ -59,4 +59,3 @@ All interactive and metadata primitives accept flexible visuals via `VisualSlot`
 ## Story Playgrounds
 
 Explore **Playgrounds & Docs** in the sidebar to test live `Controls`, toggle Light/Dark mode and Odds Formats from the toolbar above, and trigger dynamic text transitions interactively.
-

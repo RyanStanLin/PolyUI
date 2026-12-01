@@ -16,18 +16,10 @@ import {
   TextInput,
   Textarea,
 } from '../components/Input/Input';
-import {
-  Checkbox,
-  RadioGroup,
-  Slider,
-  Switch,
-} from '../components/FormControls/FormControls';
+import { Checkbox, RadioGroup, Slider, Switch } from '../components/FormControls/FormControls';
 import { DropdownMenu, Select } from '../components/Select/Select';
 import { SegmentedControl, Tabs } from '../components/Tabs/Tabs';
-import {
-  Accordion,
-  ResolutionTimeline,
-} from '../components/Accordion/Accordion';
+import { Accordion, ResolutionTimeline } from '../components/Accordion/Accordion';
 import { Button } from '../components/Button/Button';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
@@ -60,7 +52,12 @@ function InputsPlayground() {
       </div>
 
       <div className="pk-story-grid">
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <FormField label="Email Address" hint="Used for settlement alerts" required>
             {(props) => (
               <TextInput
@@ -72,10 +69,7 @@ function InputsPlayground() {
             )}
           </FormField>
 
-          <FormField
-            label="Order Size Limit"
-            error="Maximum single order is $5,000"
-          >
+          <FormField label="Order Size Limit" error="Maximum single order is $5,000">
             {(props) => <TextInput {...props} defaultValue="10,000" invalid />}
           </FormField>
 
@@ -92,12 +86,13 @@ function InputsPlayground() {
           </FormField>
         </SmoothSurface>
 
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
-          <SearchInput
-            value={search}
-            onChange={setSearch}
-            placeholder="Search markets"
-          />
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
+          <SearchInput value={search} onChange={setSearch} placeholder="Search markets" />
 
           <Text variant="body-3-strong">Currency Input</Text>
           <CurrencyInput value={amount} onChange={setAmount} />
@@ -147,7 +142,12 @@ function SelectionControlsPlayground() {
       </div>
 
       <div className="pk-story-grid">
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <Checkbox
             label="Receive trade confirmation"
             description="Instant fill notice in session log"
@@ -171,14 +171,23 @@ function SelectionControlsPlayground() {
           />
         </SmoothSurface>
 
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <RadioGroup
             name="expiry"
             legend="Order Expiry"
             value={orderType}
             onChange={setOrderType}
             options={[
-              { value: 'gtc', label: 'Good Til Cancelled', description: 'Remains open until filled' },
+              {
+                value: 'gtc',
+                label: 'Good Til Cancelled',
+                description: 'Remains open until filled',
+              },
               { value: 'day', label: 'End of Day', description: 'Expires at 11:59 PM ET' },
               { value: 'ioc', label: 'Immediate or Cancel' },
             ]}
@@ -220,7 +229,12 @@ function MenusAndTabsPlayground() {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Select
             variant="inline"
@@ -246,7 +260,13 @@ function MenusAndTabsPlayground() {
           <DropdownMenu
             align="start"
             trigger={({ onClick, ...aria }) => (
-              <Button variant="outline" size="md" leadingIcon={SlidersIcon} onClick={onClick} {...aria}>
+              <Button
+                variant="outline"
+                size="md"
+                leadingIcon={SlidersIcon}
+                onClick={onClick}
+                {...aria}
+              >
                 Preferences
               </Button>
             )}
@@ -335,9 +355,24 @@ export const AccordionsAndTimelines: Story = {
   name: 'Accordion & ResolutionTimeline',
   render: () => {
     const timelineSteps = [
-      { id: 'open', title: 'Market Listed', subtitle: 'Jan 12 · 9:00 AM ET', status: 'completed' as const },
-      { id: 'trading', title: 'Active Trading', subtitle: 'Continuous limit & market orders', status: 'completed' as const },
-      { id: 'resolve', title: 'Official Determination', subtitle: 'Verified government source', status: 'upcoming' as const },
+      {
+        id: 'open',
+        title: 'Market Listed',
+        subtitle: 'Jan 12 · 9:00 AM ET',
+        status: 'completed' as const,
+      },
+      {
+        id: 'trading',
+        title: 'Active Trading',
+        subtitle: 'Continuous limit & market orders',
+        status: 'completed' as const,
+      },
+      {
+        id: 'resolve',
+        title: 'Official Determination',
+        subtitle: 'Verified government source',
+        status: 'upcoming' as const,
+      },
     ];
 
     return (
@@ -349,7 +384,12 @@ export const AccordionsAndTimelines: Story = {
           </Text>
         </div>
 
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <Accordion
             items={[
               {
@@ -358,7 +398,8 @@ export const AccordionsAndTimelines: Story = {
                 defaultOpen: true,
                 content: (
                   <Text variant="body-3-regular" color="secondary">
-                    Resolves Yes if the U.S. federal government experiences a funding lapse before the deadline.
+                    Resolves Yes if the U.S. federal government experiences a funding lapse before
+                    the deadline.
                   </Text>
                 ),
               },

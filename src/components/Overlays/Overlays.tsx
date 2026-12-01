@@ -11,7 +11,7 @@ import { cn } from '../../utils/cn';
 import { formatCurrency, formatMultiplier } from '../../utils/odds';
 import { Avatar } from '../Avatar/Avatar';
 import { Button, IconButton } from '../Button/Button';
-import { CapsuleFilterBar } from '../CapsulePill/CapsulePill';
+import { CapsuleFilterBar } from '../CapsuleFilterBar/CapsuleFilterBar';
 import { Icon } from '../Icon/Icon';
 import { CurrencyInput, SearchInput, TextInput } from '../Input/Input';
 import { OutcomeButton } from '../OutcomeButton/OutcomeButton';
@@ -99,12 +99,7 @@ export function Modal({
     const dialog = dialogRef.current;
     if (!dialog) return false;
     const r = dialog.getBoundingClientRect();
-    return (
-      e.clientX < r.left ||
-      e.clientX > r.right ||
-      e.clientY < r.top ||
-      e.clientY > r.bottom
-    );
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
 
   return (
@@ -192,12 +187,7 @@ export function Drawer({ open, onClose, title, children, className }: DrawerProp
     const dialog = dialogRef.current;
     if (!dialog) return false;
     const r = dialog.getBoundingClientRect();
-    return (
-      e.clientX < r.left ||
-      e.clientX > r.right ||
-      e.clientY < r.top ||
-      e.clientY > r.bottom
-    );
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
 
   return (
@@ -294,7 +284,7 @@ export function Popover({
 
 export interface TooltipProps {
   content: string;
-  children: React.ReactElement;
+  children: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
   className?: string;
 }
 
@@ -309,12 +299,17 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       onMouseLeave={() => setVisible(false)}
       onFocus={() => setVisible(true)}
       onBlur={() => setVisible(false)}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') setVisible(false);
-      }}
     >
       {React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-        'aria-describedby': visible ? tipId : undefined,
+        'aria-describedby':
+          [children.props['aria-describedby'], visible ? tipId : undefined]
+            .filter(Boolean)
+            .join(' ') || undefined,
+        onKeyDown: (event: React.KeyboardEvent) => {
+          const handler = children.props.onKeyDown as React.KeyboardEventHandler | undefined;
+          handler?.(event);
+          if (event.key === 'Escape') setVisible(false);
+        },
       })}
       {visible && (
         <SmoothSurface
@@ -406,7 +401,10 @@ export function SearchPopover({
                 key={idx}
                 radius="sm"
                 background="var(--pk-color-grouped)"
-                style={{ blockSize: 'var(--pk-control-xl)', animation: 'pk-shimmer var(--pk-duration-skeleton) infinite' }}
+                style={{
+                  blockSize: 'var(--pk-control-xl)',
+                  animation: 'pk-shimmer var(--pk-duration-skeleton) infinite',
+                }}
               />
             ))}
           </div>
@@ -425,7 +423,14 @@ export function SearchPopover({
                 onClick={() => onSelectResult?.(item.id)}
                 className="pk-search-popover__row"
               >
-                <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2-5)', minInlineSize: 0 }}>
+                <span
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 'var(--pk-space-2-5)',
+                    minInlineSize: 0,
+                  }}
+                >
                   <Avatar
                     alt={item.title}
                     fallback={item.avatarFallback}
@@ -447,12 +452,7 @@ export function SearchPopover({
               </button>
             ))}
             {onSeeAll && (
-              <Button
-                variant="ghost"
-                size="md"
-                trailingIcon={ChevronRightIcon}
-                onClick={onSeeAll}
-              >
+              <Button variant="ghost" size="md" trailingIcon={ChevronRightIcon} onClick={onSeeAll}>
                 See all results
               </Button>
             )}
@@ -575,11 +575,12 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
   const [legs, setLegs] = useState<ComboLeg[]>([]);
   const [stake, setStake] = useState(10);
 
-  const filtered = markets.filter((m) =>
-    m.title.toLowerCase().includes(query.toLowerCase()),
-  );
+  const filtered = markets.filter((m) => m.title.toLowerCase().includes(query.toLowerCase()));
 
-  const toggleLeg = (market: ComboCandidateMarket, opt: { id: string; label: string; priceCents: number }) => {
+  const toggleLeg = (
+    market: ComboCandidateMarket,
+    opt: { id: string; label: string; priceCents: number },
+  ) => {
     setLegs((prev) => {
       const exists = prev.find((l) => l.id === opt.id);
       if (exists) return prev.filter((l) => l.id !== opt.id);
@@ -626,7 +627,14 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
               borderColor="var(--pk-color-border)"
               background="var(--pk-color-surface)"
             >
-              <div style={{ padding: 'var(--pk-space-3-5)', display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2-5)' }}>
+              <div
+                style={{
+                  padding: 'var(--pk-space-3-5)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--pk-space-2-5)',
+                }}
+              >
                 <div>
                   <Text as="div" variant="body-2-strong" color="primary">
                     {m.title}
@@ -659,7 +667,16 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
         >
           <div className="pk-combo-slip">
             {legs.length < 2 ? (
-              <div style={{ paddingBlock: 'var(--pk-space-6)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--pk-space-2)', textAlign: 'center' }}>
+              <div
+                style={{
+                  paddingBlock: 'var(--pk-space-6)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 'var(--pk-space-2)',
+                  textAlign: 'center',
+                }}
+              >
                 <Icon icon={StackIcon} size="xl" style={{ color: 'var(--pk-color-purple-500)' }} />
                 <Text variant="body-3-strong" color="primary">
                   Add 2+ markets to build a Combo
@@ -670,7 +687,9 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
               </div>
             ) : (
               <>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                >
                   <Text variant="body-3-strong" color="primary">
                     {legs.length} Leg Combo
                   </Text>
@@ -681,7 +700,12 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                 {legs.map((leg) => (
                   <div
                     key={leg.id}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--pk-space-2)' }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 'var(--pk-space-2)',
+                    }}
                   >
                     <div style={{ minInlineSize: 0 }}>
                       <Text as="div" variant="caption-1-regular" color="tertiary" truncate>
@@ -700,11 +724,15 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                     />
                   </div>
                 ))}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                >
                   <Text variant="body-3-strong">Amount</Text>
                   <CurrencyInput value={stake} onChange={setStake} />
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                >
                   <Text variant="body-3-strong">Est. payout</Text>
                   <Text variant="heading-2-condensed" color="green" tabular>
                     {formatCurrency(estPayout)}

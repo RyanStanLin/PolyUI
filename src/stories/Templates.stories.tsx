@@ -20,7 +20,7 @@ import { LivePriceChart, PriceChart } from '../components/Charts/Charts';
 import { OrderBook } from '../components/OrderBook/OrderBook';
 import { TradeTicket, ChatPanel } from '../components/TradeTicket/TradeTicket';
 import { Accordion, ResolutionTimeline } from '../components/Accordion/Accordion';
-import { CapsuleFilterBar } from '../components/CapsulePill/CapsulePill';
+import { CapsuleFilterBar } from '../components/CapsuleFilterBar/CapsuleFilterBar';
 import { PopularLeagues } from '../components/DataTable/DataTable';
 import { AuthModal, ComboModal } from '../components/Overlays/Overlays';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
@@ -206,8 +206,20 @@ function HomeHubTemplate() {
           />
           <PopularLeagues
             items={[
-              { id: 'nfl', sport: 'Football', league: 'NFL', eventsCount: 16, color: 'var(--pk-color-brand-500)' },
-              { id: 'nba', sport: 'Basketball', league: 'NBA', eventsCount: 11, color: 'var(--pk-color-buttons-critical)' },
+              {
+                id: 'nfl',
+                sport: 'Football',
+                league: 'NFL',
+                eventsCount: 16,
+                color: 'var(--pk-color-brand-500)',
+              },
+              {
+                id: 'nba',
+                sport: 'Basketball',
+                league: 'NBA',
+                eventsCount: 11,
+                color: 'var(--pk-color-buttons-critical)',
+              },
             ]}
           />
         </aside>
@@ -238,16 +250,17 @@ function PoliticsDetailTemplate() {
   const steps = [
     { id: 'listed', title: 'Market Opened', subtitle: 'Jan 12', status: 'completed' as const },
     { id: 'vote', title: 'Appropriations Deadline', subtitle: 'Oct 1', status: 'active' as const },
-    { id: 'payout', title: 'Final Resolution', subtitle: 'Upon official filing', status: 'upcoming' as const },
+    {
+      id: 'payout',
+      title: 'Final Resolution',
+      subtitle: 'Upon official filing',
+      status: 'upcoming' as const,
+    },
   ];
 
   return (
     <div className="pk-tpl-page">
-      <Navbar
-        categories={NAV_CATEGORIES}
-        activeCategory="politics"
-        onSelectCategory={() => {}}
-      />
+      <Navbar categories={NAV_CATEGORIES} activeCategory="politics" onSelectCategory={() => {}} />
 
       <main className="pk-tpl-main pk-tpl-main--event">
         <div className="pk-tpl-col">
@@ -272,7 +285,12 @@ function PoliticsDetailTemplate() {
             onShare={() => {}}
           />
 
-          <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-tpl-panel">
+          <SmoothSurface
+            radius="xl"
+            border
+            background="var(--pk-color-elevated)"
+            clipClassName="pk-tpl-panel"
+          >
             <PriceChart
               size="lg"
               closeDateLabel="Resolves Oct 1, 2026"
@@ -296,7 +314,12 @@ function PoliticsDetailTemplate() {
             />
           </SmoothSurface>
 
-          <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-tpl-panel">
+          <SmoothSurface
+            radius="xl"
+            border
+            background="var(--pk-color-elevated)"
+            clipClassName="pk-tpl-panel"
+          >
             <OutcomeRow
               title="Shutdown occurs by October 1, 2026"
               probabilityPercent={35}
@@ -326,7 +349,8 @@ function PoliticsDetailTemplate() {
                 defaultOpen: true,
                 content: (
                   <Text variant="body-3-regular" color="secondary">
-                    Resolves Yes if official Office of Management and Budget guidance orders a federal funding lapse.
+                    Resolves Yes if official Office of Management and Budget guidance orders a
+                    federal funding lapse.
                   </Text>
                 ),
               },
@@ -404,7 +428,12 @@ function Crypto5mTemplate() {
             thumbnailBg="var(--pk-color-chart-crypto)"
           />
 
-          <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-tpl-panel">
+          <SmoothSurface
+            radius="xl"
+            border
+            background="var(--pk-color-elevated)"
+            clipClassName="pk-tpl-panel"
+          >
             <LivePriceChart
               priceToBeat={94215.5}
               currentPrice={94348.2}
@@ -516,7 +545,12 @@ function SportsMatchupTemplate() {
             ]}
           />
 
-          <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-tpl-panel">
+          <SmoothSurface
+            radius="xl"
+            border
+            background="var(--pk-color-elevated)"
+            clipClassName="pk-tpl-panel"
+          >
             <MatchupScorebug
               awayAbbr="SEA"
               awayRecord="11-4"
@@ -540,8 +574,17 @@ function SportsMatchupTemplate() {
             ]}
           />
 
-          <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-tpl-panel">
-            <SpreadPicker lines={[-5.5, -4.5, -3.5, -2.5, -1.5]} value={spread} onChange={setSpread} />
+          <SmoothSurface
+            radius="xl"
+            border
+            background="var(--pk-color-elevated)"
+            clipClassName="pk-tpl-panel"
+          >
+            <SpreadPicker
+              lines={[-5.5, -4.5, -3.5, -2.5, -1.5]}
+              value={spread}
+              onChange={setSpread}
+            />
           </SmoothSurface>
         </div>
 

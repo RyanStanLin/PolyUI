@@ -117,13 +117,7 @@ describe('Inputs & FormControls Accessibility', () => {
       const [usd, setUsd] = useState(0);
       return (
         <div>
-          <StepperInput
-            value={price}
-            onChange={setPrice}
-            min={1}
-            max={99}
-            ariaLabel="Limit"
-          />
+          <StepperInput value={price} onChange={setPrice} min={1} max={99} ariaLabel="Limit" />
           <CurrencyInput value={usd} onChange={setUsd} ariaLabel="USD Amount" />
           <span data-testid="num-out">
             {price}:{usd}
@@ -247,7 +241,7 @@ describe('Select, DropdownMenu, Tabs & SegmentedControl', () => {
         />
         <SegmentedControl
           value="buy"
-          onChange={() => { }}
+          onChange={() => {}}
           options={[
             { id: 'buy', label: 'Buy' },
             { id: 'sell', label: 'Sell' },

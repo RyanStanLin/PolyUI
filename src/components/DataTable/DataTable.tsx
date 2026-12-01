@@ -23,7 +23,10 @@ function canAnimateRows(): boolean {
     typeof window !== 'undefined' &&
     typeof HTMLElement !== 'undefined' &&
     typeof HTMLElement.prototype.animate === 'function' &&
-    !(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    !(
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
   );
 }
 
@@ -185,6 +188,8 @@ export function DataTable<T extends { id: string }>({
       className={cn('pk-table-surface', `pk-table-surface--${density}`, className)}
     >
       {toolbar && <div className="pk-table__toolbar">{toolbar}</div>}
+      {/* Scroll regions need a tab stop for keyboard-only horizontal scrolling. */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="pk-table-wrap" tabIndex={0} role="region" aria-label={caption}>
         <table className="pk-table">
           <caption className="pk-visually-hidden">{caption}</caption>
@@ -196,10 +201,10 @@ export function DataTable<T extends { id: string }>({
                 const colStyle: React.CSSProperties | undefined =
                   col.width || col.minWidth || col.maxWidth
                     ? {
-                      inlineSize: col.width,
-                      minInlineSize: col.minWidth,
-                      maxInlineSize: col.maxWidth,
-                    }
+                        inlineSize: col.width,
+                        minInlineSize: col.minWidth,
+                        maxInlineSize: col.maxWidth,
+                      }
                     : undefined;
 
                 return (
@@ -208,11 +213,7 @@ export function DataTable<T extends { id: string }>({
                     scope="col"
                     style={colStyle}
                     aria-sort={
-                      isSorted
-                        ? sortDir === 'asc'
-                          ? 'ascending'
-                          : 'descending'
-                        : undefined
+                      isSorted ? (sortDir === 'asc' ? 'ascending' : 'descending') : undefined
                     }
                     className={cn(
                       align === 'end' && 'pk-table__align-end',
@@ -223,7 +224,6 @@ export function DataTable<T extends { id: string }>({
                     {col.sortable ? (
                       <button
                         type="button"
-                        aria-description="Sortable"
                         onClick={() => toggleSort(col.id)}
                         className={cn(
                           'pk-table__sort-btn',
@@ -396,7 +396,10 @@ export function PopularLeagues({
   className?: string;
 }) {
   return (
-    <section className={className} aria-label={typeof title === 'string' ? title : 'Popular leagues'}>
+    <section
+      className={className}
+      aria-label={typeof title === 'string' ? title : 'Popular leagues'}
+    >
       <Text
         as="h2"
         variant="body-2-strong"
@@ -436,11 +439,20 @@ export function PopularLeagues({
               </span>
             </span>
 
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1-5)', color: 'var(--pk-color-content-tertiary)' }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 'var(--pk-space-1-5)',
+                color: 'var(--pk-color-content-tertiary)',
+              }}
+            >
               <Text variant="caption-1-regular" color="tertiary" tabular>
                 {item.eventsCount} events
               </Text>
-              {renderVisualSlot(item.trailingVisual, 'sm') ?? <Icon icon={ChevronRightIcon} size="sm" />}
+              {renderVisualSlot(item.trailingVisual, 'sm') ?? (
+                <Icon icon={ChevronRightIcon} size="sm" />
+              )}
             </span>
           </button>
         ))}

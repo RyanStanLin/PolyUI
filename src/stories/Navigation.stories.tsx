@@ -124,7 +124,12 @@ function SidebarAndBreadcrumbDemo() {
         ]}
       />
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <SidebarNav
           activeId={active}
           onSelect={setActive}
@@ -210,7 +215,12 @@ function GamedayAndSpreadDemo() {
         ]}
       />
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-3-strong">Point Spread Line</Text>
         <SpreadPicker
           lines={[-6.5, -5.5, -4.5, -3.5, -2.5, -1.5]}
@@ -239,11 +249,17 @@ function HeaderMobileAndFooterDemo() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">CondensedEventHeader, MobileBottomNav &amp; Footer</Text>
         <Text variant="body-3-regular" color="secondary">
-          Scroll-condensing market header with Octicon actions, Apple-style mobile dock with NumberFlow badges, and footer shell.
+          Scroll-condensing market header with Octicon actions, Apple-style mobile dock with
+          NumberFlow badges, and footer shell.
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-surface)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-surface)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Button variant="outline" size="sm" onClick={() => setCondensed((c) => !c)}>
             {condensed ? 'Expand Header' : 'Condense Header'}
@@ -261,7 +277,9 @@ function HeaderMobileAndFooterDemo() {
         </div>
 
         <CondensedEventHeader
-          title={condensed ? 'Shutdown 2026 — Condensed' : 'US Government Shutdown Before Oct 2026?'}
+          title={
+            condensed ? 'Shutdown 2026 — Condensed' : 'US Government Shutdown Before Oct 2026?'
+          }
           categoryLabel="POLITICS"
           volumeLabel="$2,418,920 Vol."
           thumbnailFallback="US"
@@ -269,9 +287,9 @@ function HeaderMobileAndFooterDemo() {
           condensed={condensed}
           bookmarked={bookmarked}
           onToggleBookmark={() => setBookmarked((b) => !b)}
-          onCopyLink={() => { }}
-          onEmbedCode={() => { }}
-          onShare={() => { }}
+          onCopyLink={() => {}}
+          onEmbedCode={() => {}}
+          onShare={() => {}}
         />
       </SmoothSurface>
 

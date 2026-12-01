@@ -155,7 +155,9 @@ export function PriceChart({
               {s.label}
             </Text>
             <Text variant="body-4-strong" color="primary" tabular>
-              {hoverIdx !== null ? `${Math.round(s.points[hoverIdx] ?? s.currentValue)}%` : `${s.currentValue}%`}
+              {hoverIdx !== null
+                ? `${Math.round(s.points[hoverIdx] ?? s.currentValue)}%`
+                : `${s.currentValue}%`}
             </Text>
           </div>
         ))}
@@ -175,7 +177,10 @@ export function PriceChart({
           aria-label="Probability chart"
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
-            const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / (rect.width * (plotW / vw))));
+            const relX = Math.max(
+              0,
+              Math.min(1, (e.clientX - rect.left) / (rect.width * (plotW / vw))),
+            );
             setHoverIdx(Math.round(relX * (pointCount - 1)));
           }}
           onMouseLeave={() => setHoverIdx(null)}
@@ -253,7 +258,10 @@ export function PriceChart({
           >
             <div className="pk-chart__tooltip-inner">
               {series.map((s) => (
-                <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2)' }}>
+                <div
+                  key={s.id}
+                  style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2)' }}
+                >
                   <span className="pk-chart__legend-dot" style={{ background: s.color }} />
                   <Text variant="caption-1-regular" color="secondary">
                     {s.label}
@@ -306,11 +314,7 @@ export interface CountdownRingProps {
   className?: string;
 }
 
-export function CountdownRing({
-  remainingSeconds,
-  totalSeconds,
-  className,
-}: CountdownRingProps) {
+export function CountdownRing({ remainingSeconds, totalSeconds, className }: CountdownRingProps) {
   const radius = 20;
   const circ = 2 * Math.PI * radius;
   const pct = totalSeconds > 0 ? Math.max(0, Math.min(1, remainingSeconds / totalSeconds)) : 0;
@@ -422,11 +426,7 @@ export function LivePriceChart({
                 direction={isUp ? 'up' : 'down'}
               />
             </div>
-            <Text
-              variant="heading-2-condensed"
-              color={isUp ? 'green' : 'red'}
-              tabular
-            >
+            <Text variant="heading-2-condensed" color={isUp ? 'green' : 'red'} tabular>
               {fmtUsd(currentPrice)}
             </Text>
           </div>
@@ -436,7 +436,12 @@ export function LivePriceChart({
       </div>
 
       <div className="pk-chart__canvas-wrap">
-        <svg viewBox={`0 0 ${vw} ${vh}`} className="pk-chart__svg" role="img" aria-label="Live spot price chart">
+        <svg
+          viewBox={`0 0 ${vw} ${vh}`}
+          className="pk-chart__svg"
+          role="img"
+          aria-label="Live spot price chart"
+        >
           <line
             x1={0}
             y1={targetY}
@@ -446,7 +451,13 @@ export function LivePriceChart({
             strokeWidth={1.25}
             strokeDasharray="4 4"
           />
-          <path d={lineD} fill="none" stroke={strokeColor} strokeWidth={2.25} strokeLinecap="round" />
+          <path
+            d={lineD}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={2.25}
+            strokeLinecap="round"
+          />
           {endPt && (
             <>
               <circle cx={endPt.x} cy={endPt.y} r={7} fill={strokeColor} opacity={0.18} />

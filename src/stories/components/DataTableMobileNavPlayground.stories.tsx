@@ -1,12 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  BellIcon,
-  HomeIcon,
-  PlusIcon,
-  PulseIcon,
-  SearchIcon,
-} from '@primer/octicons-react';
+import { BellIcon, HomeIcon, PlusIcon, PulseIcon, SearchIcon } from '@primer/octicons-react';
 import { DataTable, Pagination } from '../../components/DataTable/DataTable';
 import { MobileBottomNav } from '../../components/Navigation/Navigation';
 import { Badge } from '../../components/Badge/Badge';
@@ -69,7 +63,7 @@ export const DataTablePlayground: Story = {
     loading: false,
     animateRows: true,
   },
-  render: (args) => {
+  render: function Playground(args) {
     const [tab, setTab] = useState<'trending' | 'closing'>('trending');
     const [selectedRow, setSelectedRow] = useState<string>('fed');
     const [bump, setBump] = useState(0);
@@ -91,7 +85,16 @@ export const DataTablePlayground: Story = {
         onRowClick={(r) => setSelectedRow(r.id)}
         rows={rows}
         toolbar={
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', inlineSize: '100%', gap: 'var(--pk-space-3)', flexWrap: 'wrap' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              inlineSize: '100%',
+              gap: 'var(--pk-space-3)',
+              flexWrap: 'wrap',
+            }}
+          >
             <SegmentedControl
               value={tab}
               onChange={(v) => setTab(v as 'trending' | 'closing')}
@@ -149,13 +152,18 @@ export const DataTablePlayground: Story = {
 };
 
 export const MobileBottomNavPlayground: Story = {
-  render: () => {
+  render: function Example() {
     const [active, setActive] = useState('live');
     const [variant, setVariant] = useState<'floating' | 'docked'>('floating');
     const [badgeCount, setBadgeCount] = useState(12);
 
     return (
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Button
             variant="outline"
@@ -196,4 +204,3 @@ export const MobileBottomNavPlayground: Story = {
     );
   },
 };
-

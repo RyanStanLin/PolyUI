@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { OddsFormat, PolyTheme } from '../tokens';
 
 export interface PolyThemeContextValue {
@@ -38,7 +38,8 @@ export function PolyThemeProvider({
   className,
 }: PolyThemeProviderProps) {
   const [uncontrolledTheme, setUncontrolledTheme] = useState<PolyTheme>(defaultTheme);
-  const [uncontrolledOddsFormat, setUncontrolledOddsFormat] = useState<OddsFormat>(defaultOddsFormat);
+  const [uncontrolledOddsFormat, setUncontrolledOddsFormat] =
+    useState<OddsFormat>(defaultOddsFormat);
   const [systemDark, setSystemDark] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -57,21 +58,39 @@ export function PolyThemeProvider({
   const resolvedTheme: 'light' | 'dark' =
     theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
 
-  const setTheme = (next: PolyTheme) => {
-    if (controlledTheme === undefined) setUncontrolledTheme(next);
-    onThemeChange?.(next);
-  };
+  const setTheme = useCallback(
+    (next: PolyTheme) => {
+      if (controlledTheme === undefined) setUncontrolledTheme(next);
+      onThemeChange?.(next);
+    },
+    [controlledTheme, onThemeChange],
+  );
 
-  const setOddsFormat = (next: OddsFormat) => {
-    if (controlledOddsFormat === undefined) setUncontrolledOddsFormat(next);
-    onOddsFormatChange?.(next);
-  };
+  const setOddsFormat = useCallback(
+    (next: OddsFormat) => {
+      if (controlledOddsFormat === undefined) setUncontrolledOddsFormat(next);
+      onOddsFormatChange?.(next);
+    },
+    [controlledOddsFormat, onOddsFormatChange],
+  );
 
   useEffect(() => {
     if (!applyToDocument || typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const previousTheme = root.getAttribute('data-theme');
+    const previousOdds = root.getAttribute('data-odds-format');
+    const previousSmoothing = root.style.getPropertyValue('--pk-corner-smoothing');
     document.documentElement.setAttribute('data-theme', resolvedTheme);
     document.documentElement.setAttribute('data-odds-format', oddsFormat);
     document.documentElement.style.setProperty('--pk-corner-smoothing', String(cornerSmoothing));
+    return () => {
+      if (previousTheme === null) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', previousTheme);
+      if (previousOdds === null) root.removeAttribute('data-odds-format');
+      else root.setAttribute('data-odds-format', previousOdds);
+      if (previousSmoothing) root.style.setProperty('--pk-corner-smoothing', previousSmoothing);
+      else root.style.removeProperty('--pk-corner-smoothing');
+    };
   }, [applyToDocument, resolvedTheme, oddsFormat, cornerSmoothing]);
 
   const value = useMemo<PolyThemeContextValue>(
@@ -83,7 +102,7 @@ export function PolyThemeProvider({
       setOddsFormat,
       cornerSmoothing,
     }),
-    [theme, resolvedTheme, oddsFormat, cornerSmoothing],
+    [theme, resolvedTheme, oddsFormat, cornerSmoothing, setTheme, setOddsFormat],
   );
 
   return (
@@ -106,9 +125,9 @@ export function usePolyTheme(): PolyThemeContextValue {
     return {
       theme: 'light',
       resolvedTheme: 'light',
-      setTheme: () => { },
+      setTheme: () => {},
       oddsFormat: 'percentage',
-      setOddsFormat: () => { },
+      setOddsFormat: () => {},
       cornerSmoothing: 1,
     };
   }

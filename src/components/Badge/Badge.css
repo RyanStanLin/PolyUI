@@ -282,3 +282,17 @@
   block-size: var(--pk-control-xs);
   padding: var(--pk-space-0);
 }
+.pk-token__action {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-inline-size: 0;
+  padding: var(--pk-space-0);
+  border: var(--pk-border-width-0);
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: inherit;
+}

@@ -1,11 +1,4 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import React, { createContext, useCallback, useContext, useId, useRef, useState } from 'react';
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -26,10 +19,7 @@ import {
 } from './FloatingOverlay';
 import './Select.css';
 
-function handleListKeyNavigation(
-  e: React.KeyboardEvent,
-  listEl: HTMLElement | null,
-) {
+function handleListKeyNavigation(e: React.KeyboardEvent, listEl: HTMLElement | null) {
   if (!listEl) return;
   const items = [
     ...listEl.querySelectorAll<HTMLElement>(
@@ -127,11 +117,7 @@ export function Select({
   return (
     <div
       ref={anchorRef}
-      className={cn(
-        'pk-select-root',
-        variant !== 'inline' && 'pk-select-root--block',
-        className,
-      )}
+      className={cn('pk-select-root', variant !== 'inline' && 'pk-select-root--block', className)}
     >
       {variant === 'inline' ? (
         <button
@@ -218,6 +204,7 @@ export function Select({
         <div
           ref={listRef}
           role="listbox"
+          tabIndex={-1}
           aria-label={ariaLabel}
           onKeyDown={(e) => handleListKeyNavigation(e, listRef.current)}
           className="pk-menu-list"
@@ -249,9 +236,7 @@ export function Select({
                     </span>
                   )}
                   <span className="pk-menu-item__text">
-                    <Text variant={selected ? 'body-3-strong' : 'body-3-regular'}>
-                      {opt.label}
-                    </Text>
+                    <Text variant={selected ? 'body-3-strong' : 'body-3-regular'}>{opt.label}</Text>
                     {opt.description && (
                       <Text variant="caption-1-regular" color="tertiary">
                         {opt.description}
@@ -353,13 +338,7 @@ export function DropdownMenu({
         href={item.href}
         radius="sm"
         background="transparent"
-        role={
-          hasSub
-            ? 'menuitem'
-            : item.checked !== undefined
-              ? 'menuitemradio'
-              : 'menuitem'
-        }
+        role={hasSub ? 'menuitem' : item.checked !== undefined ? 'menuitemradio' : 'menuitem'}
         aria-haspopup={hasSub ? 'menu' : undefined}
         aria-checked={item.checked}
         disabled={!item.href ? item.disabled : undefined}
@@ -383,9 +362,7 @@ export function DropdownMenu({
             </span>
           )}
           <span className="pk-menu-item__text">
-            <Text variant={item.checked ? 'body-3-strong' : 'body-3-regular'}>
-              {item.label}
-            </Text>
+            <Text variant={item.checked ? 'body-3-strong' : 'body-3-regular'}>{item.label}</Text>
             {item.description && (
               <Text variant="caption-1-regular" color="tertiary">
                 {item.description}
@@ -395,17 +372,11 @@ export function DropdownMenu({
         </span>
         <span className="pk-menu-item__trail">
           {renderVisualSlot(item.trailingVisual, 'xs', 'pk-menu-item__trailing-visual')}
-          {hasSub && (
-            <Icon icon={ChevronRightIcon} size="sm" className="pk-menu-item__icon" />
-          )}
+          {hasSub && <Icon icon={ChevronRightIcon} size="sm" className="pk-menu-item__icon" />}
           {!hasSub && item.checked !== undefined && (
             <span className="pk-menu-item__check-slot" aria-hidden="true">
               {item.checked && (
-                <Icon
-                  icon={CheckIcon}
-                  size="sm"
-                  style={{ color: 'var(--pk-color-brand-500)' }}
-                />
+                <Icon icon={CheckIcon} size="sm" style={{ color: 'var(--pk-color-brand-500)' }} />
               )}
             </span>
           )}
@@ -437,6 +408,7 @@ export function DropdownMenu({
         <div
           ref={listRef}
           role="menu"
+          tabIndex={-1}
           aria-label={ariaLabel}
           onKeyDown={(e) => {
             if (e.key === 'Escape' && submenuId) {
@@ -597,8 +569,7 @@ function ActionMenuAnchor({ children }: { children: React.ReactElement }) {
     'aria-expanded': ctx.open,
     'aria-controls': ctx.menuId,
     onClick: (e: React.MouseEvent) => {
-      const existing = (children.props as { onClick?: (ev: React.MouseEvent) => void })
-        ?.onClick;
+      const existing = (children.props as { onClick?: (ev: React.MouseEvent) => void })?.onClick;
       existing?.(e);
       ctx.setOpen(!ctx.open);
     },
@@ -671,9 +642,7 @@ function ActionListRoot({
   const listRef = useRef<HTMLDivElement>(null);
 
   return (
-    <ActionListContext.Provider
-      value={{ selectionVariant, closeMenu: menuCtx?.close }}
-    >
+    <ActionListContext.Provider value={{ selectionVariant, closeMenu: menuCtx?.close }}>
       <div
         ref={listRef}
         role={menuCtx ? 'menu' : 'list'}
@@ -734,11 +703,7 @@ function ActionListItem({
           closeMenu?.();
         }
       }}
-      className={cn(
-        'pk-menu-item',
-        variant === 'danger' && 'pk-menu-item--danger',
-        className,
-      )}
+      className={cn('pk-menu-item', variant === 'danger' && 'pk-menu-item--danger', className)}
       clipClassName="pk-menu-item__clip"
     >
       <span className="pk-menu-item__lead">
@@ -748,9 +713,7 @@ function ActionListItem({
           </span>
         )}
         <span className="pk-menu-item__text">
-          <Text variant={selected ? 'body-3-strong' : 'body-3-regular'}>
-            {children}
-          </Text>
+          <Text variant={selected ? 'body-3-strong' : 'body-3-regular'}>{children}</Text>
           {description && (
             <Text variant="caption-1-regular" color="tertiary">
               {description}
@@ -763,11 +726,7 @@ function ActionListItem({
         {(selectionVariant || selected) && (
           <span className="pk-menu-item__check-slot" aria-hidden="true">
             {selected && (
-              <Icon
-                icon={CheckIcon}
-                size="sm"
-                style={{ color: 'var(--pk-color-brand-500)' }}
-              />
+              <Icon icon={CheckIcon} size="sm" style={{ color: 'var(--pk-color-brand-500)' }} />
             )}
           </span>
         )}
@@ -776,8 +735,7 @@ function ActionListItem({
   );
 }
 
-export interface ActionListLinkItemProps
-  extends Omit<ActionListItemProps, 'onSelect'> {
+export interface ActionListLinkItemProps extends Omit<ActionListItemProps, 'onSelect'> {
   href: string;
   target?: string;
   rel?: string;
@@ -811,11 +769,7 @@ function ActionListLinkItem({
         onClick?.(e);
         closeMenu?.();
       }}
-      className={cn(
-        'pk-menu-item',
-        variant === 'danger' && 'pk-menu-item--danger',
-        className,
-      )}
+      className={cn('pk-menu-item', variant === 'danger' && 'pk-menu-item--danger', className)}
       clipClassName="pk-menu-item__clip"
     >
       <span className="pk-menu-item__lead">

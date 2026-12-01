@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../../utils/cn';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
 
-const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+import { useIsomorphicLayoutEffect as useIsoLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 
 function canRunWebAnimations(): boolean {
   return (
@@ -198,9 +198,7 @@ export function AnchoredOverlay({
     computePosition();
 
     const raf =
-      typeof requestAnimationFrame === 'function'
-        ? requestAnimationFrame(computePosition)
-        : 0;
+      typeof requestAnimationFrame === 'function' ? requestAnimationFrame(computePosition) : 0;
     const ro =
       typeof ResizeObserver !== 'undefined' && panelRef.current
         ? new ResizeObserver(computePosition)

@@ -146,7 +146,12 @@ export function ToastStack({
   className?: string;
 }) {
   return (
-    <div role="region" aria-label="Notifications" aria-live="polite" className={cn('pk-toast-region', className)}>
+    <div
+      role="region"
+      aria-label="Notifications"
+      aria-live="polite"
+      className={cn('pk-toast-region', className)}
+    >
       {toasts.map((t) => {
         const cfg = TONE_MAP[t.tone ?? 'info'];
         return (
@@ -162,7 +167,9 @@ export function ToastStack({
             <div className="pk-toast__inner">
               <div className="pk-banner__lead">
                 <Icon icon={cfg.icon} size="md" style={{ color: cfg.fg }} />
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-0-5)' }}>
+                <div
+                  style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-0-5)' }}
+                >
                   <Text variant="body-3-strong" color="primary">
                     {t.title}
                   </Text>

@@ -1,12 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  FlameIcon,
-  PulseIcon,
-  RocketIcon,
-  TagIcon,
-  ZapIcon,
-} from '@primer/octicons-react';
+import { FlameIcon, PulseIcon, RocketIcon, TagIcon, ZapIcon } from '@primer/octicons-react';
 import {
   AnimatedNumber,
   DynamicText,
@@ -22,7 +16,10 @@ import { Heading, Text } from '../../components/Typography/Typography';
 const meta: Meta<typeof DynamicText> = {
   title: 'Playgrounds & Docs/DynamicText & NumberFlow',
   component: DynamicText,
-  subcomponents: { AnimatedNumber, MorphText, Text, Heading } as Record<string, React.ComponentType<unknown>>,
+  subcomponents: { AnimatedNumber, MorphText, Text, Heading } as Record<
+    string,
+    React.ComponentType<unknown>
+  >,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -42,12 +39,7 @@ const meta: Meta<typeof DynamicText> = {
 export default meta;
 type Story = StoryObj<typeof DynamicText>;
 
-const TITLES = [
-  'TitleA',
-  'TitleB',
-  'Fed Rate Cut Q2 Outlook',
-  'BTC Above $100k Friday',
-];
+const TITLES = ['TitleA', 'TitleB', 'Fed Rate Cut Q2 Outlook', 'BTC Above $100k Friday'];
 
 const LABELS = ['Buy Contract', 'Confirm Order', 'Processing...', 'Position Filled'];
 
@@ -72,7 +64,12 @@ function DynamicPlaygroundView({
 
   return (
     <div className="pk-story-stack">
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Button variant="brand" depth leadingVisual={ZapIcon} onClick={cycleAll}>
             Cycle All Texts &amp; Numbers
@@ -91,10 +88,20 @@ function DynamicPlaygroundView({
 
         <NumberFlowGroup>
           <div className="pk-story-row">
-            <Badge variant="brand" leadingVisual={PulseIcon} animate={animate} continuous={continuous}>
+            <Badge
+              variant="brand"
+              leadingVisual={PulseIcon}
+              animate={animate}
+              continuous={continuous}
+            >
               {`${priceCents}%`}
             </Badge>
-            <CounterLabel count={count} variant="primary" continuous={continuous} animate={animate} />
+            <CounterLabel
+              count={count}
+              variant="primary"
+              continuous={continuous}
+              animate={animate}
+            />
             <Token
               text={TITLES[idx]}
               variant="brand"
@@ -102,9 +109,24 @@ function DynamicPlaygroundView({
               trailingVisual={<CounterLabel count={count} size="xs" variant="brand" />}
               animate={animate}
             />
-            <DeltaIndicator value={`${priceCents - 30}%`} direction={priceCents >= 50 ? 'up' : 'down'} />
-            <OutcomeButton label={idx % 2 === 0 ? 'Yes' : 'Buy Yes'} priceCents={priceCents} tone="yes" selected animate={animate} />
-            <Text variant="heading-3-strong" color="primary" tabular animate={animate} continuous={continuous}>
+            <DeltaIndicator
+              value={`${priceCents - 30}%`}
+              direction={priceCents >= 50 ? 'up' : 'down'}
+            />
+            <OutcomeButton
+              label={idx % 2 === 0 ? 'Yes' : 'Buy Yes'}
+              priceCents={priceCents}
+              tone="yes"
+              selected
+              animate={animate}
+            />
+            <Text
+              variant="heading-3-strong"
+              color="primary"
+              tabular
+              animate={animate}
+              continuous={continuous}
+            >
               {`$${volume.toLocaleString('en-US')}`}
             </Text>
           </div>
@@ -119,16 +141,19 @@ export const Playground: Story = {
     animate: true,
     continuous: true,
   },
-  render: (args) => (
-    <DynamicPlaygroundView animate={args.animate} continuous={args.continuous} />
-  ),
+  render: (args) => <DynamicPlaygroundView animate={args.animate} continuous={args.continuous} />,
 };
 
 export const PlainTextAndNumberTokens: Story = {
-  render: () => {
+  render: function Example() {
     const [mode, setMode] = useState<'a' | 'b'>('a');
     return (
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Button
             variant="primary"
@@ -150,4 +175,3 @@ export const PlainTextAndNumberTokens: Story = {
     );
   },
 };
-

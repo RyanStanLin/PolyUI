@@ -64,25 +64,53 @@ const SURFACE_SWATCHES = [
   { name: 'Surface', varName: '--pk-color-surface', token: 'var(--pk-color-surface)' },
   { name: 'Grouped', varName: '--pk-color-grouped', token: 'var(--pk-color-grouped)' },
   { name: 'Elevated', varName: '--pk-color-elevated', token: 'var(--pk-color-elevated)' },
-  { name: 'Grouped Elevated', varName: '--pk-color-grouped-elevated', token: 'var(--pk-color-grouped-elevated)' },
+  {
+    name: 'Grouped Elevated',
+    varName: '--pk-color-grouped-elevated',
+    token: 'var(--pk-color-grouped-elevated)',
+  },
   { name: 'Inverted', varName: '--pk-color-inverted', token: 'var(--pk-color-inverted)' },
   { name: 'Border', varName: '--pk-color-border-solid', token: 'var(--pk-color-border-solid)' },
 ];
 
 const ACCENT_SWATCHES = [
-  { name: 'Brand 500', varName: '--pk-color-buttons-brand', token: 'var(--pk-color-buttons-brand)' },
-  { name: 'Brand Subtle', varName: '--pk-color-brand-subtle', token: 'var(--pk-color-brand-subtle)' },
-  { name: 'Yes (Green 600)', varName: '--pk-color-buttons-yes', token: 'var(--pk-color-buttons-yes)' },
+  {
+    name: 'Brand 500',
+    varName: '--pk-color-buttons-brand',
+    token: 'var(--pk-color-buttons-brand)',
+  },
+  {
+    name: 'Brand Subtle',
+    varName: '--pk-color-brand-subtle',
+    token: 'var(--pk-color-brand-subtle)',
+  },
+  {
+    name: 'Yes (Green 600)',
+    varName: '--pk-color-buttons-yes',
+    token: 'var(--pk-color-buttons-yes)',
+  },
   { name: 'Yes Subtle', varName: '--pk-color-green-subtle', token: 'var(--pk-color-green-subtle)' },
   { name: 'No (Red 600)', varName: '--pk-color-buttons-no', token: 'var(--pk-color-buttons-no)' },
   { name: 'No Subtle', varName: '--pk-color-red-subtle', token: 'var(--pk-color-red-subtle)' },
-  { name: 'Critical / Live', varName: '--pk-color-buttons-critical', token: 'var(--pk-color-buttons-critical)' },
+  {
+    name: 'Critical / Live',
+    varName: '--pk-color-buttons-critical',
+    token: 'var(--pk-color-buttons-critical)',
+  },
   { name: 'Warning Gold', varName: '--pk-color-yellow-500', token: 'var(--pk-color-yellow-500)' },
   { name: 'Crypto BTC', varName: '--pk-color-chart-crypto', token: 'var(--pk-color-chart-crypto)' },
   { name: 'Chart 2 Purple', varName: '--pk-color-chart-2', token: 'var(--pk-color-chart-2)' },
   { name: 'Chart 3 Teal', varName: '--pk-color-chart-3', token: 'var(--pk-color-chart-3)' },
-  { name: 'Ask Depth Fill', varName: '--pk-color-orderbook-ask-fill', token: 'var(--pk-color-orderbook-ask-fill)' },
-  { name: 'Bid Depth Fill', varName: '--pk-color-orderbook-bid-fill', token: 'var(--pk-color-orderbook-bid-fill)' },
+  {
+    name: 'Ask Depth Fill',
+    varName: '--pk-color-orderbook-ask-fill',
+    token: 'var(--pk-color-orderbook-ask-fill)',
+  },
+  {
+    name: 'Bid Depth Fill',
+    varName: '--pk-color-orderbook-bid-fill',
+    token: 'var(--pk-color-orderbook-bid-fill)',
+  },
 ];
 
 function ColorMatrixPanel({ theme }: { theme: 'light' | 'dark' }) {
@@ -195,22 +223,66 @@ const TYPOGRAPHY_ROWS: Array<{
   sample: string;
   spec: string;
 }> = [
-    { variant: 'display-4-condensed', sample: 'US ELECTION 2026 · 64%', spec: '40px / 1.0 / Condensed 700' },
-    { variant: 'heading-1-condensed', sample: 'GOVERNMENT SHUTDOWN?', spec: '32px / 1.0 / Condensed 700' },
-    { variant: 'heading-2-condensed', sample: 'GAMEDAY SEA VS SF', spec: '24px / 1.0 / Condensed 700' },
-    { variant: 'heading-3-condensed', sample: 'BTC UP OR DOWN 5M', spec: '20px / 1.0 / Condensed 700' },
-    { variant: 'heading-2-strong', sample: 'Federal Reserve Rate Decision', spec: '24px / 1.17 / Inter 580' },
-    { variant: 'heading-3-strong', sample: 'Multi-Outcome Order Book', spec: '20px / 1.20 / Inter 580' },
-    { variant: 'body-1-strong', sample: 'Primary Contract Title', spec: '16px / 1.38 / Inter 580' },
-    { variant: 'body-2-strong', sample: 'Trade Ticket Summary', spec: '15px / 1.33 / Inter 580' },
-    { variant: 'body-3-regular', sample: 'Market rules and contract settlement terms.', spec: '14px / 1.43 / Inter 480' },
-    { variant: 'body-3-strong', sample: 'Buy Yes 64¢ · $100.00', spec: '14px / 1.43 / Inter 580' },
-    { variant: 'body-4-regular', sample: 'Secondary supporting metadata line.', spec: '13px / 1.23 / Inter 480' },
-    { variant: 'body-4-strong', sample: 'Limit Order · Good Til Cancelled', spec: '13px / 1.23 / Inter 580' },
-    { variant: 'caption-1-condensed', sample: 'ORDER BOOK · TRENDING', spec: '12px / 1.0 / Condensed 700' },
-    { variant: 'caption-1-regular', sample: '2.4M contracts traded today', spec: '12px / 1.50 / Inter 480' },
-    { variant: 'caption-2-regular', sample: 'UPDATED JUST NOW', spec: '11px / 1.43 / Inter 480' },
-  ];
+  {
+    variant: 'display-4-condensed',
+    sample: 'US ELECTION 2026 · 64%',
+    spec: '40px / 1.0 / Condensed 700',
+  },
+  {
+    variant: 'heading-1-condensed',
+    sample: 'GOVERNMENT SHUTDOWN?',
+    spec: '32px / 1.0 / Condensed 700',
+  },
+  {
+    variant: 'heading-2-condensed',
+    sample: 'GAMEDAY SEA VS SF',
+    spec: '24px / 1.0 / Condensed 700',
+  },
+  {
+    variant: 'heading-3-condensed',
+    sample: 'BTC UP OR DOWN 5M',
+    spec: '20px / 1.0 / Condensed 700',
+  },
+  {
+    variant: 'heading-2-strong',
+    sample: 'Federal Reserve Rate Decision',
+    spec: '24px / 1.17 / Inter 580',
+  },
+  {
+    variant: 'heading-3-strong',
+    sample: 'Multi-Outcome Order Book',
+    spec: '20px / 1.20 / Inter 580',
+  },
+  { variant: 'body-1-strong', sample: 'Primary Contract Title', spec: '16px / 1.38 / Inter 580' },
+  { variant: 'body-2-strong', sample: 'Trade Ticket Summary', spec: '15px / 1.33 / Inter 580' },
+  {
+    variant: 'body-3-regular',
+    sample: 'Market rules and contract settlement terms.',
+    spec: '14px / 1.43 / Inter 480',
+  },
+  { variant: 'body-3-strong', sample: 'Buy Yes 64¢ · $100.00', spec: '14px / 1.43 / Inter 580' },
+  {
+    variant: 'body-4-regular',
+    sample: 'Secondary supporting metadata line.',
+    spec: '13px / 1.23 / Inter 480',
+  },
+  {
+    variant: 'body-4-strong',
+    sample: 'Limit Order · Good Til Cancelled',
+    spec: '13px / 1.23 / Inter 580',
+  },
+  {
+    variant: 'caption-1-condensed',
+    sample: 'ORDER BOOK · TRENDING',
+    spec: '12px / 1.0 / Condensed 700',
+  },
+  {
+    variant: 'caption-1-regular',
+    sample: '2.4M contracts traded today',
+    spec: '12px / 1.50 / Inter 480',
+  },
+  { variant: 'caption-2-regular', sample: 'UPDATED JUST NOW', spec: '11px / 1.43 / Inter 480' },
+];
 
 export const Typography: Story = {
   render: () => (
@@ -222,7 +294,12 @@ export const Typography: Story = {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-fnd-type-table">
           {TYPOGRAPHY_ROWS.map((row) => (
             <div key={row.variant} className="pk-fnd-type-row">
@@ -282,7 +359,12 @@ export const SizeAndSpacing: Story = {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-2-strong">Spacing Scale</Text>
         <div className="pk-fnd-space-list">
           {SPACE_SAMPLES.map((item) => (
@@ -302,7 +384,12 @@ export const SizeAndSpacing: Story = {
         </div>
       </SmoothSurface>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-2-strong">Control Heights (--pk-control-*)</Text>
         <div className="pk-story-row">
           {CONTROL_HEIGHTS.map((ctrl) => (
@@ -352,11 +439,17 @@ function SmoothCurvePlayground() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Apple Smooth-Curve 100% Geometry</Text>
         <Text variant="body-3-regular" color="secondary">
-          Continuous G2 superellipse SVG clip-path and inset crisp stroke locked at cornerSmoothing = 1.0 (100%).
+          Continuous G2 superellipse SVG clip-path and inset crisp stroke locked at cornerSmoothing
+          = 1.0 (100%).
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div style={{ maxInlineSize: 'var(--pk-popover-search-width)' }}>
           <Slider
             label="Corner Smoothing"
@@ -414,7 +507,12 @@ function SmoothCurvePlayground() {
         </div>
       </SmoothSurface>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-2-strong">Full Smooth-Curve 100% Radius Scale</Text>
         <div className="pk-fnd-radius-grid">
           {RADIUS_SCALE.map((r) => (
@@ -494,9 +592,19 @@ function MotionAndIconsDemo() {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-2-strong">Interactive Spring State</Text>
-        <SmoothSurface radius="lg" border background="var(--pk-color-grouped)" clipClassName="pk-fnd-motion-track">
+        <SmoothSurface
+          radius="lg"
+          border
+          background="var(--pk-color-grouped)"
+          clipClassName="pk-fnd-motion-track"
+        >
           <Button variant="primary" size="md" onClick={() => setSprung((s) => !s)}>
             {sprung ? 'Reset Spring' : 'Trigger Spring'}
           </Button>
@@ -514,7 +622,12 @@ function MotionAndIconsDemo() {
         </SmoothSurface>
       </SmoothSurface>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-2-strong">GitHub Octicons (@primer/octicons-react)</Text>
         <div className="pk-fnd-icon-grid">
           {OCTICON_CATALOG.map((item) => (

@@ -73,12 +73,7 @@ export function Avatar({
       }}
     >
       {src && !imgFailed ? (
-        <img
-          src={src}
-          alt={alt}
-          className="pk-avatar__img"
-          onError={() => setImgFailed(true)}
-        />
+        <img src={src} alt={alt} className="pk-avatar__img" onError={() => setImgFailed(true)} />
       ) : (
         <span aria-label={alt}>{initials}</span>
       )}

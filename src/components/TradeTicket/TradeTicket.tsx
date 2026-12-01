@@ -119,10 +119,7 @@ export function TradeTicket({
   const marketToWin = Math.max(0, marketContracts - marketEstFees);
   const limitCost = shares * (limitPrice / 100) * (1 + feeRate * 0.5);
 
-  const ctaVariant =
-    variant === 'binary-split' && (yesTeamColor || noTeamColor)
-      ? 'team'
-      : 'brand';
+  const ctaVariant = variant === 'binary-split' && (yesTeamColor || noTeamColor) ? 'team' : 'brand';
   const ctaTeamColor = side === 'yes' ? yesTeamColor : noTeamColor;
 
   return (
@@ -302,9 +299,7 @@ export function TradeTicket({
                           onClick={() => setEstimateOpen((o) => !o)}
                           className="pk-ticket__dotted-btn"
                         >
-                          <Text variant="body-4-regular">
-                            Odds {activePriceCents}%
-                          </Text>
+                          <Text variant="body-4-regular">Odds {activePriceCents}%</Text>
                         </button>
 
                         {estimateOpen && (
@@ -605,12 +600,7 @@ export function ChatPanel({
         )}
 
         <form onSubmit={handleSubmit} className="pk-chat-card__compose">
-          <IconButton
-            icon={PlusIcon}
-            variant="ghost"
-            size="sm"
-            aria-label="Attach position"
-          />
+          <IconButton icon={PlusIcon} variant="ghost" size="sm" aria-label="Attach position" />
           <TextInput
             size="sm"
             value={draft}

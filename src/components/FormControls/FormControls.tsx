@@ -69,12 +69,7 @@ export function Checkbox({
           className="pk-checkbox-native"
         />
         <span className="pk-checkbox-glyph" data-visible={active ? 'true' : 'false'}>
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            className="pk-checkbox-svg"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 16 16" fill="none" className="pk-checkbox-svg" aria-hidden="true">
             {indeterminate ? (
               <path
                 d="M3.5 8H12.5"
@@ -140,11 +135,7 @@ export function RadioGroup({
 }: RadioGroupProps) {
   return (
     <fieldset
-      className={cn(
-        'pk-radio-group',
-        orientation === 'row' && 'pk-radio-group--row',
-        className,
-      )}
+      className={cn('pk-radio-group', orientation === 'row' && 'pk-radio-group--row', className)}
     >
       {legend && (
         <legend className="pk-radio-legend">
@@ -163,9 +154,7 @@ export function RadioGroup({
               as="span"
               radius="max"
               border
-              borderColor={
-                checked ? 'var(--pk-color-brand-500)' : 'var(--pk-color-border-strong)'
-              }
+              borderColor={checked ? 'var(--pk-color-brand-500)' : 'var(--pk-color-border-strong)'}
               background="var(--pk-color-surface)"
               inline
               className="pk-radio-ring"

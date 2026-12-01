@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  FlameIcon,
-  PulseIcon,
-  TagIcon,
-} from '@primer/octicons-react';
+import { FlameIcon, PulseIcon, TagIcon } from '@primer/octicons-react';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge, CounterLabel, DeltaIndicator, Token } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
@@ -14,7 +10,10 @@ import { Text } from '../../components/Typography/Typography';
 const meta: Meta<typeof Token> = {
   title: 'Playgrounds & Docs/Badge, CounterLabel & Token',
   component: Token,
-  subcomponents: { Badge, CounterLabel, DeltaIndicator } as Record<string, React.ComponentType<unknown>>,
+  subcomponents: { Badge, CounterLabel, DeltaIndicator } as Record<
+    string,
+    React.ComponentType<unknown>
+  >,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -55,7 +54,12 @@ export const Playground: Story = {
     animate: true,
   },
   render: (args) => (
-    <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+    <SmoothSurface
+      radius="xl"
+      border
+      background="var(--pk-color-elevated)"
+      clipClassName="pk-fnd-card"
+    >
       <div className="pk-story-row">
         <Token
           {...args}
@@ -68,7 +72,7 @@ export const Playground: Story = {
 };
 
 export const DynamicTokensAndCounters: Story = {
-  render: () => {
+  render: function Example() {
     const [tags, setTags] = useState([
       { id: 'fed', label: 'Federal Reserve', count: 14 },
       { id: 'btc', label: 'Bitcoin ETF', count: 32 },
@@ -77,7 +81,12 @@ export const DynamicTokensAndCounters: Story = {
     const [selectedId, setSelectedId] = useState('fed');
 
     return (
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Button
             variant="outline"
@@ -123,12 +132,7 @@ export const DynamicTokensAndCounters: Story = {
               text={tag.label}
               selected={selectedId === tag.id}
               leadingVisual={
-                <Avatar
-                  alt={tag.label}
-                  fallback={tag.label.slice(0, 1)}
-                  size="xs"
-                  shape="circle"
-                />
+                <Avatar alt={tag.label} fallback={tag.label.slice(0, 1)} size="xs" shape="circle" />
               }
               trailingVisual={
                 <CounterLabel
@@ -163,4 +167,3 @@ export const DynamicTokensAndCounters: Story = {
     );
   },
 };
-

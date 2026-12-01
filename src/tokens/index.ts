@@ -3,19 +3,7 @@ export type PolyTheme = 'light' | 'dark' | 'system';
 export type OddsFormat = 'percentage' | 'price' | 'decimal';
 
 export type RadiusToken =
-  | 'no'
-  | '5xs'
-  | '4xs'
-  | '3xs'
-  | '2xs'
-  | 'xs'
-  | 'sm'
-  | 'sm-h'
-  | 'md'
-  | 'lg'
-  | 'xl'
-  | '2xl'
-  | 'max';
+  'no' | '5xs' | '4xs' | '3xs' | '2xs' | 'xs' | 'sm' | 'sm-h' | 'md' | 'lg' | 'xl' | '2xl' | 'max';
 
 export type TypographyVariant =
   | 'display-4-condensed'
@@ -61,13 +49,7 @@ export type SpaceToken =
   | '24';
 
 export type ShadowToken =
-  | 'none'
-  | 'flat'
-  | 'minimal-soft'
-  | 'minimal'
-  | 'middle'
-  | 'strong'
-  | 'dialog';
+  'none' | 'flat' | 'minimal-soft' | 'minimal' | 'middle' | 'strong' | 'dialog';
 
 export const RADIUS_VAR_MAP: Record<RadiusToken, string> = {
   no: 'var(--pk-radius-no)',
@@ -129,4 +111,23 @@ export const SHADOW_DROP_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string> =
   middle: 'var(--pk-shadow-middle-drop)',
   strong: 'var(--pk-shadow-strong-drop)',
   dialog: 'var(--pk-shadow-dialog-drop)',
+};
+
+/** Ambient filters applied to the actual continuous contour, never its bounding box. */
+export const SHADOW_FILTER_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string> = {
+  flat: 'none',
+  'minimal-soft': 'var(--pk-shadow-filter-minimal-soft)',
+  minimal: 'var(--pk-shadow-filter-minimal)',
+  middle: 'var(--pk-shadow-filter-middle)',
+  strong: 'var(--pk-shadow-filter-strong)',
+  dialog: 'var(--pk-shadow-filter-dialog)',
+};
+
+export const SHADOW_OUTLINE_VAR_MAP: Record<Exclude<ShadowToken, 'none'>, string> = {
+  flat: 'var(--pk-color-border)',
+  'minimal-soft': 'var(--pk-color-border-light)',
+  minimal: 'color-mix(in srgb, var(--pk-color-content-primary-solid) 8%, transparent)',
+  middle: 'color-mix(in srgb, var(--pk-color-content-primary-solid) 10%, transparent)',
+  strong: 'var(--pk-color-border-light)',
+  dialog: 'var(--pk-color-border-light)',
 };

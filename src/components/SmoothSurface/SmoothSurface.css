@@ -16,15 +16,45 @@
 }
 
 @supports (corner-shape: squircle) {
-
   .pk-squircle,
   .pk-squircle__clip,
   .pk-squircle__depth-shell,
   .pk-squircle__depth-plate,
   .pk-squircle__face-cap,
   .pk-squircle__face-clip {
-    corner-shape: squircle;
+    /* SVG already clips continuous contours; do not clip them a second time. */
+    corner-shape: round;
   }
+}
+
+.pk-squircle[data-shape='smooth'][data-geometry='ready']:not([data-depth='true']) {
+  box-shadow: none;
+}
+
+.pk-squircle[data-shape='round'] > .pk-squircle__shell::after,
+.pk-squircle[data-shape='round'] .pk-squircle__face-cap::after,
+.pk-squircle[data-shape='round'] .pk-squircle__depth-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--pk-surface-border-width) var(--pk-surface-border-color);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pk-squircle__shadow {
+  position: absolute;
+  inset: 0;
+  filter: var(--pk-surface-shadow-filter-active, var(--pk-surface-shadow-filter));
+  pointer-events: none;
+}
+
+.pk-squircle__shadow-shape {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--pk-surface-bg);
 }
 
 .pk-squircle__shell {

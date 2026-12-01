@@ -122,7 +122,7 @@ describe('DataTable & Overlays (Modal / ComboModal)', () => {
       <PolyThemeProvider>
         <ComboModal
           open
-          onClose={() => { }}
+          onClose={() => {}}
           onSubmitCombo={onSubmitCombo}
           markets={[
             {
@@ -166,7 +166,7 @@ describe('DataTable & Overlays (Modal / ComboModal)', () => {
     try {
       const { rerender } = render(
         <PolyThemeProvider>
-          <AuthModal open onClose={() => { }} />
+          <AuthModal open onClose={() => {}} />
         </PolyThemeProvider>,
       );
 
@@ -176,7 +176,7 @@ describe('DataTable & Overlays (Modal / ComboModal)', () => {
 
       rerender(
         <PolyThemeProvider>
-          <AuthModal open={false} onClose={() => { }} />
+          <AuthModal open={false} onClose={() => {}} />
         </PolyThemeProvider>,
       );
       expect(authDialog).toHaveAttribute('open');
@@ -190,7 +190,7 @@ describe('DataTable & Overlays (Modal / ComboModal)', () => {
 
       rerender(
         <PolyThemeProvider>
-          <ComboModal open onClose={() => { }} markets={[]} />
+          <ComboModal open onClose={() => {}} markets={[]} />
         </PolyThemeProvider>,
       );
       const comboDialog = document.querySelector('dialog')!;
@@ -198,7 +198,7 @@ describe('DataTable & Overlays (Modal / ComboModal)', () => {
 
       rerender(
         <PolyThemeProvider>
-          <ComboModal open={false} onClose={() => { }} markets={[]} />
+          <ComboModal open={false} onClose={() => {}} markets={[]} />
         </PolyThemeProvider>,
       );
       expect(comboDialog).toHaveAttribute('open');

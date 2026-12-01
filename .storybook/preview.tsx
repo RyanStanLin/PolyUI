@@ -58,7 +58,13 @@ const preview: Preview = {
           'Docs',
           ['Introduction'],
           'Playgrounds & Docs',
-          ['DynamicText & NumberFlow', 'Button & IconButton', 'Badge, CounterLabel & Token', 'ActionMenu & Select', 'DataTable & MobileBottomNav'],
+          [
+            'DynamicText & NumberFlow',
+            'Button & IconButton',
+            'Badge, CounterLabel & Token',
+            'ActionMenu & Select',
+            'DataTable & MobileBottomNav',
+          ],
           'Foundations',
           ['Colors', 'Typography', 'Size & Spacing', 'Smooth Curve 100%', 'Motion & Octicons'],
           'Primitives',
@@ -82,8 +88,8 @@ const preview: Preview = {
       const layout = context.parameters.layout ?? 'padded';
       const resolvedTheme =
         theme === 'system' &&
-          typeof window !== 'undefined' &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
           ? 'dark'
           : theme === 'system'
             ? 'light'

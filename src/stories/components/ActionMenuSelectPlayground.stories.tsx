@@ -9,12 +9,7 @@ import {
   TrashIcon,
   ZapIcon,
 } from '@primer/octicons-react';
-import {
-  ActionList,
-  ActionMenu,
-  DropdownMenu,
-  Select,
-} from '../../components/Select/Select';
+import { ActionList, ActionMenu, DropdownMenu, Select } from '../../components/Select/Select';
 import { Badge, CounterLabel } from '../../components/Badge/Badge';
 import { SmoothSurface } from '../../components/SmoothSurface/SmoothSurface';
 import { Text } from '../../components/Typography/Typography';
@@ -22,7 +17,10 @@ import { Text } from '../../components/Typography/Typography';
 const meta: Meta<typeof Select> = {
   title: 'Playgrounds & Docs/ActionMenu & Select',
   component: Select,
-  subcomponents: { ActionMenu, ActionList, DropdownMenu } as Record<string, React.ComponentType<unknown>>,
+  subcomponents: { ActionMenu, ActionList, DropdownMenu } as Record<
+    string,
+    React.ComponentType<unknown>
+  >,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -64,15 +62,40 @@ export const Playground: Story = {
     ariaLabel: 'Time in force',
     value: 'gtc',
     options: [
-      { value: 'gtc', label: 'Good Til Cancelled', description: 'Stays active until filled or cancelled', leadingVisual: ClockIcon, trailingVisual: <Badge variant="brand" size="xs">DEFAULT</Badge> },
-      { value: 'day', label: 'End of Day', description: 'Expires at midnight ET', leadingVisual: GlobeIcon },
-      { value: 'ioc', label: 'Immediate or Cancel', description: 'Executes partial/full fill right away', leadingVisual: ZapIcon },
+      {
+        value: 'gtc',
+        label: 'Good Til Cancelled',
+        description: 'Stays active until filled or cancelled',
+        leadingVisual: ClockIcon,
+        trailingVisual: (
+          <Badge variant="brand" size="xs">
+            DEFAULT
+          </Badge>
+        ),
+      },
+      {
+        value: 'day',
+        label: 'End of Day',
+        description: 'Expires at midnight ET',
+        leadingVisual: GlobeIcon,
+      },
+      {
+        value: 'ioc',
+        label: 'Immediate or Cancel',
+        description: 'Executes partial/full fill right away',
+        leadingVisual: ZapIcon,
+      },
     ],
   },
-  render: (args) => {
+  render: function Playground(args) {
     const [val, setVal] = useState(args.value || 'gtc');
     return (
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <div className="pk-story-row">
           <Select {...args} value={val} onChange={setVal} />
         </div>
@@ -82,14 +105,21 @@ export const Playground: Story = {
 };
 
 export const PrimerActionMenuAndUnifiedMenus: Story = {
-  render: () => {
+  render: function Example() {
     const [mode, setMode] = useState('market');
     const [expiry, setExpiry] = useState('gtc');
     const [sortBy, setSortBy] = useState('volume');
 
     return (
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
-        <Text variant="body-2-strong">All Menus Share Unified Overlay Chrome &amp; Item Geometry</Text>
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
+        <Text variant="body-2-strong">
+          All Menus Share Unified Overlay Chrome &amp; Item Geometry
+        </Text>
         <div className="pk-story-row">
           <Select
             variant="inline"
@@ -146,7 +176,12 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
                 <ActionList.Item leadingVisual={CopyIcon} trailingVisual="⌘C" onSelect={() => {}}>
                   Copy View URL
                 </ActionList.Item>
-                <ActionList.Item variant="danger" leadingVisual={TrashIcon} trailingVisual="⌘⌫" onSelect={() => {}}>
+                <ActionList.Item
+                  variant="danger"
+                  leadingVisual={TrashIcon}
+                  trailingVisual="⌘⌫"
+                  onSelect={() => {}}
+                >
                   Reset Filters
                 </ActionList.Item>
               </ActionList>
@@ -157,4 +192,3 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
     );
   },
 };
-

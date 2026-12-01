@@ -160,10 +160,7 @@ function BrowserNumberFlow({
 }: AnimatedNumberProps) {
   const supported = useIsSupported();
   const canAnimate = useCanAnimate({ respectMotionPreference: true });
-  const plugins = useMemo(
-    () => (continuous ? [numberFlowContinuous] : undefined),
-    [continuous],
-  );
+  const plugins = useMemo(() => (continuous ? [numberFlowContinuous] : undefined), [continuous]);
   const fallbackFormatted = useMemo(() => {
     try {
       return new Intl.NumberFormat(locales, format).format(value);
@@ -183,22 +180,30 @@ function BrowserNumberFlow({
   }
 
   return (
-    <NumberFlow
-      value={value}
-      locales={locales}
-      format={format}
-      prefix={prefix}
-      suffix={suffix}
-      trend={trend}
-      plugins={plugins}
-      animated={animated && canAnimate}
-      transformTiming={DEFAULT_TRANSFORM_TIMING}
-      spinTiming={DEFAULT_SPIN_TIMING}
-      opacityTiming={DEFAULT_OPACITY_TIMING}
-      willChange
-      className={cn('pk-number-flow', className)}
-      style={style}
-    />
+    <>
+      <NumberFlow
+        aria-hidden="true"
+        value={value}
+        locales={locales}
+        format={format}
+        prefix={prefix}
+        suffix={suffix}
+        trend={trend}
+        plugins={plugins}
+        animated={animated && canAnimate}
+        transformTiming={DEFAULT_TRANSFORM_TIMING}
+        spinTiming={DEFAULT_SPIN_TIMING}
+        opacityTiming={DEFAULT_OPACITY_TIMING}
+        willChange
+        className={cn('pk-number-flow', className)}
+        style={style}
+      />
+      <span className="pk-visually-hidden">
+        {prefix}
+        {fallbackFormatted}
+        {suffix}
+      </span>
+    </>
   );
 }
 
@@ -207,15 +212,7 @@ function BrowserNumberFlow({
  * for non-WAAPI / JSDOM test environments.
  */
 export function AnimatedNumber(props: AnimatedNumberProps) {
-  const {
-    value,
-    format,
-    locales = 'en-US',
-    prefix,
-    suffix,
-    className,
-    style,
-  } = props;
+  const { value, format, locales = 'en-US', prefix, suffix, className, style } = props;
 
   const fallbackFormatted = useMemo(() => {
     try {

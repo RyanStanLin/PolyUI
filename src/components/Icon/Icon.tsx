@@ -60,13 +60,7 @@ export function renderVisualSlot(
 /**
  * Standardized GitHub Octicons wrapper bound exclusively to global CSS size tokens.
  */
-export function Icon({
-  icon: OcticonComponent,
-  size = 'md',
-  label,
-  className,
-  style,
-}: IconProps) {
+export function Icon({ icon: OcticonComponent, size = 'md', label, className, style }: IconProps) {
   return (
     <span
       className={cn('pk-icon', className)}

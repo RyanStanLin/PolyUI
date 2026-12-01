@@ -10,8 +10,10 @@ import './OutcomeButton.css';
 
 export type OutcomeTone = 'yes' | 'no' | 'neutral' | 'team';
 
-export interface OutcomeButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface OutcomeButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'children'
+> {
   label?: React.ReactNode;
   priceCents: number | null;
   tone?: OutcomeTone;
@@ -92,8 +94,10 @@ export function OutcomeButton({
   );
 }
 
-export interface QuickPresetChipProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface QuickPresetChipProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'children'
+> {
   label: string;
   active?: boolean;
 }

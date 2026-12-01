@@ -33,7 +33,8 @@ export function ProgressBar({
   className,
 }: ProgressBarProps) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
-  const fillColor = tone === 'custom' && color ? color : TONE_COLOR[tone === 'custom' ? 'brand' : tone];
+  const fillColor =
+    tone === 'custom' && color ? color : TONE_COLOR[tone === 'custom' ? 'brand' : tone];
 
   return (
     <span

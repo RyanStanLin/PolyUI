@@ -1,17 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  CountdownRing,
-  LivePriceChart,
-  PriceChart,
-  Sparkline,
-} from '../components/Charts/Charts';
+import { CountdownRing, LivePriceChart, PriceChart, Sparkline } from '../components/Charts/Charts';
 import { OrderBook } from '../components/OrderBook/OrderBook';
-import {
-  DataTable,
-  Pagination,
-  PopularLeagues,
-} from '../components/DataTable/DataTable';
+import { DataTable, Pagination, PopularLeagues } from '../components/DataTable/DataTable';
 import { Badge } from '../components/Badge/Badge';
 import { Button } from '../components/Button/Button';
 import { SegmentedControl } from '../components/Tabs/Tabs';
@@ -40,7 +31,12 @@ export const SparklinesAndCountdown: Story = {
       </div>
 
       <div className="pk-story-grid">
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <Text variant="body-3-strong">BTC 5m Uptrend</Text>
           <Sparkline
             data={[94120, 94180, 94150, 94230, 94310, 94290, 94420]}
@@ -49,7 +45,12 @@ export const SparklinesAndCountdown: Story = {
           />
         </SmoothSurface>
 
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <Text variant="body-3-strong">ETH Volatility</Text>
           <Sparkline
             data={[3320, 3310, 3295, 3315, 3280, 3265, 3258]}
@@ -58,7 +59,12 @@ export const SparklinesAndCountdown: Story = {
           />
         </SmoothSurface>
 
-        <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
           <Text variant="body-3-strong">Settlement Timers</Text>
           <div className="pk-story-row">
             <CountdownRing remainingSeconds={218} totalSeconds={300} />
@@ -83,7 +89,12 @@ function PriceChartDemo() {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <PriceChart
           size="md"
           closeDateLabel="Resolves Oct 1, 2026"
@@ -129,7 +140,12 @@ function LiveCryptoChartDemo() {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <LivePriceChart
           priceToBeat={94215.5}
           currentPrice={94348.2}
@@ -140,9 +156,7 @@ function LiveCryptoChartDemo() {
           activeTimeframe={tf}
           onTimeframeChange={setTf}
           pastOutcomes={['down', 'up', 'up', 'down', 'up']}
-          points={[
-            94190, 94210, 94205, 94235, 94228, 94262, 94290, 94275, 94312, 94348.2,
-          ]}
+          points={[94190, 94210, 94205, 94235, 94228, 94262, 94290, 94275, 94312, 94348.2]}
         />
       </SmoothSurface>
     </div>
@@ -212,20 +226,80 @@ function TableAndLeaguesDemo() {
 
   const datasets: Record<'all' | 'crypto' | 'macro', LeaderboardRow[]> = {
     all: [
-      { id: '1', contract: 'US Government Shutdown 2026', category: 'Politics', yesPct: 35 + (tick % 4), volumeUsd: 2418920 + tick * 15200 },
-      { id: '2', contract: 'Fed Rate Cut Q2', category: 'Economics', yesPct: 64 - (tick % 3), volumeUsd: 4892100 + tick * 21400 },
-      { id: '3', contract: 'BTC Above $100k Friday', category: 'Crypto', yesPct: 54 + (tick % 5), volumeUsd: 3150400 + tick * 18900 },
-      { id: '4', contract: 'Seahawks Spread -3.5', category: 'Sports', yesPct: 58 - (tick % 2), volumeUsd: 1290850 + tick * 9400 },
+      {
+        id: '1',
+        contract: 'US Government Shutdown 2026',
+        category: 'Politics',
+        yesPct: 35 + (tick % 4),
+        volumeUsd: 2418920 + tick * 15200,
+      },
+      {
+        id: '2',
+        contract: 'Fed Rate Cut Q2',
+        category: 'Economics',
+        yesPct: 64 - (tick % 3),
+        volumeUsd: 4892100 + tick * 21400,
+      },
+      {
+        id: '3',
+        contract: 'BTC Above $100k Friday',
+        category: 'Crypto',
+        yesPct: 54 + (tick % 5),
+        volumeUsd: 3150400 + tick * 18900,
+      },
+      {
+        id: '4',
+        contract: 'Seahawks Spread -3.5',
+        category: 'Sports',
+        yesPct: 58 - (tick % 2),
+        volumeUsd: 1290850 + tick * 9400,
+      },
     ],
     crypto: [
-      { id: 'c1', contract: 'BTC Above $100k Friday', category: 'Crypto', yesPct: 54 + (tick % 5), volumeUsd: 3150400 + tick * 18900 },
-      { id: 'c2', contract: 'ETH Flippening 2026', category: 'Crypto', yesPct: 18 + (tick % 3), volumeUsd: 1940200 + tick * 12400 },
-      { id: 'c3', contract: 'SOL All-Time High Q3', category: 'Crypto', yesPct: 49 + (tick % 4), volumeUsd: 1620800 + tick * 8800 },
+      {
+        id: 'c1',
+        contract: 'BTC Above $100k Friday',
+        category: 'Crypto',
+        yesPct: 54 + (tick % 5),
+        volumeUsd: 3150400 + tick * 18900,
+      },
+      {
+        id: 'c2',
+        contract: 'ETH Flippening 2026',
+        category: 'Crypto',
+        yesPct: 18 + (tick % 3),
+        volumeUsd: 1940200 + tick * 12400,
+      },
+      {
+        id: 'c3',
+        contract: 'SOL All-Time High Q3',
+        category: 'Crypto',
+        yesPct: 49 + (tick % 4),
+        volumeUsd: 1620800 + tick * 8800,
+      },
     ],
     macro: [
-      { id: 'm1', contract: 'Fed Rate Cut Q2', category: 'Economics', yesPct: 64 - (tick % 3), volumeUsd: 4892100 + tick * 21400 },
-      { id: 'm2', contract: 'US CPI Under 2.5%', category: 'Economics', yesPct: 47 + (tick % 4), volumeUsd: 2110450 + tick * 11200 },
-      { id: 'm3', contract: 'US Government Shutdown 2026', category: 'Politics', yesPct: 35 + (tick % 4), volumeUsd: 2418920 + tick * 15200 },
+      {
+        id: 'm1',
+        contract: 'Fed Rate Cut Q2',
+        category: 'Economics',
+        yesPct: 64 - (tick % 3),
+        volumeUsd: 4892100 + tick * 21400,
+      },
+      {
+        id: 'm2',
+        contract: 'US CPI Under 2.5%',
+        category: 'Economics',
+        yesPct: 47 + (tick % 4),
+        volumeUsd: 2110450 + tick * 11200,
+      },
+      {
+        id: 'm3',
+        contract: 'US Government Shutdown 2026',
+        category: 'Politics',
+        yesPct: 35 + (tick % 4),
+        volumeUsd: 2418920 + tick * 15200,
+      },
     ],
   };
 
@@ -236,7 +310,8 @@ function TableAndLeaguesDemo() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">DataTable, Pagination &amp; PopularLeagues</Text>
         <Text variant="body-3-regular" color="secondary">
-          Aligned column headers, FLIP sort reorder animation, smooth dataset switching, and live NumberFlow cell updates inside 100% squircles.
+          Aligned column headers, FLIP sort reorder animation, smooth dataset switching, and live
+          NumberFlow cell updates inside 100% squircles.
         </Text>
       </div>
 
@@ -245,7 +320,16 @@ function TableAndLeaguesDemo() {
         transitionKey={`${board}-${page}`}
         rows={rows}
         toolbar={
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--pk-space-3)', inlineSize: '100%' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 'var(--pk-space-3)',
+              inlineSize: '100%',
+            }}
+          >
             <SegmentedControl
               size="sm"
               value={board}
@@ -312,9 +396,27 @@ function TableAndLeaguesDemo() {
       <div style={{ maxInlineSize: 'var(--pk-ticket-width)' }}>
         <PopularLeagues
           items={[
-            { id: 'nfl', sport: 'Football', league: 'NFL', eventsCount: 16, color: 'var(--pk-color-brand-500)' },
-            { id: 'nba', sport: 'Basketball', league: 'NBA', eventsCount: 11, color: 'var(--pk-color-buttons-critical)' },
-            { id: 'cfb', sport: 'College Football', league: 'NCAAF', eventsCount: 24, color: 'var(--pk-color-chart-3)' },
+            {
+              id: 'nfl',
+              sport: 'Football',
+              league: 'NFL',
+              eventsCount: 16,
+              color: 'var(--pk-color-brand-500)',
+            },
+            {
+              id: 'nba',
+              sport: 'Basketball',
+              league: 'NBA',
+              eventsCount: 11,
+              color: 'var(--pk-color-buttons-critical)',
+            },
+            {
+              id: 'cfb',
+              sport: 'College Football',
+              league: 'NCAAF',
+              eventsCount: 24,
+              color: 'var(--pk-color-chart-3)',
+            },
           ]}
         />
       </div>

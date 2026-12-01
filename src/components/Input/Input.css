@@ -37,7 +37,8 @@
 }
 
 .pk-input-shell--invalid:focus-within {
-  box-shadow: 0 0 0 var(--pk-focus-ring-width) color-mix(in srgb, var(--pk-color-red-500) var(--pk-color-focus-ring-alpha), transparent);
+  box-shadow: 0 0 0 var(--pk-focus-ring-width)
+    color-mix(in srgb, var(--pk-color-red-500) var(--pk-color-focus-ring-alpha), transparent);
 }
 
 .pk-input-row {
@@ -123,7 +124,6 @@
 }
 
 @supports (corner-shape: squircle) {
-
   .pk-search-keycap,
   .pk-search-clear,
   .pk-stepper__btn {
@@ -297,7 +297,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .pk-input-shell,
   .pk-stepper,
   .pk-stepper__btn,

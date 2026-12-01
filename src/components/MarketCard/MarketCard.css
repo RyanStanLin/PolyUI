@@ -4,6 +4,7 @@
 }
 
 .pk-market-card:hover {
+  --pk-surface-shadow-filter-active: var(--pk-shadow-filter-minimal);
   box-shadow: var(--pk-shadow-minimal);
 }
 

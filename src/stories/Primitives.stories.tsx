@@ -13,12 +13,7 @@ import {
 } from '@primer/octicons-react';
 import { Button, IconButton } from '../components/Button/Button';
 import { OutcomeButton, QuickPresetChip } from '../components/OutcomeButton/OutcomeButton';
-import {
-  Badge,
-  DeltaIndicator,
-  LiveBadge,
-  StreakPills,
-} from '../components/Badge/Badge';
+import { Badge, DeltaIndicator, LiveBadge, StreakPills } from '../components/Badge/Badge';
 import { Avatar, AvatarStack } from '../components/Avatar/Avatar';
 import { CapsuleFilterBar, CapsulePill } from '../components/CapsulePill/CapsulePill';
 import { ProgressBar } from '../components/ProgressBar/ProgressBar';
@@ -59,7 +54,8 @@ export const ButtonsAndIconButtons: Story = {
         <div className="pk-story-section-head">
           <Text variant="heading-2-strong">Button &amp; IconButton</Text>
           <Text variant="body-3-regular" color="secondary">
-            All 11 semantic variants, 6 sizes, 100% squircle geometry, Primer visual slots, and optional 3D bottom lip.
+            All 11 semantic variants, 6 sizes, 100% squircle geometry, Primer visual slots, and
+            optional 3D bottom lip.
           </Text>
         </div>
 
@@ -192,9 +188,21 @@ function OutcomePlayground() {
 
         <Text variant="body-2-strong">Format Override Comparison</Text>
         <div className="pk-story-row">
-          <OutcomeButton label="Yes" priceCents={64} tone="yes" alwaysColored oddsFormat="percentage" />
+          <OutcomeButton
+            label="Yes"
+            priceCents={64}
+            tone="yes"
+            alwaysColored
+            oddsFormat="percentage"
+          />
           <OutcomeButton label="Yes" priceCents={64} tone="yes" alwaysColored oddsFormat="price" />
-          <OutcomeButton label="Yes" priceCents={64} tone="yes" alwaysColored oddsFormat="decimal" />
+          <OutcomeButton
+            label="Yes"
+            priceCents={64}
+            tone="yes"
+            alwaysColored
+            oddsFormat="decimal"
+          />
           <OutcomeButton label="Settled" priceCents={null} tone="neutral" disabled />
         </div>
 

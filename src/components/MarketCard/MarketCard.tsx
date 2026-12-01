@@ -161,12 +161,7 @@ export function MarketCard({
                 <div key={o.id} className="pk-market-card__outcome-row">
                   <div className="pk-market-card__outcome-left">
                     {(o.avatarSrc || o.avatarColor) && (
-                      <Avatar
-                        src={o.avatarSrc}
-                        alt={o.label}
-                        size="md"
-                        bgColor={o.avatarColor}
-                      />
+                      <Avatar src={o.avatarSrc} alt={o.label} size="md" bgColor={o.avatarColor} />
                     )}
                     <div className="pk-market-card__outcome-text">
                       <Text variant="body-3-strong" color="primary" truncate>
@@ -218,7 +213,9 @@ export function MarketCard({
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}>
             {(onCarouselPrev || onCarouselNext) && (
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--pk-space-1)' }}>
+              <div
+                style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--pk-space-1)' }}
+              >
                 <IconButton
                   icon={ChevronLeftIcon}
                   variant="ghost"
@@ -236,12 +233,7 @@ export function MarketCard({
               </div>
             )}
             {heroSeries && (
-              <PriceChart
-                series={heroSeries}
-                timeframes={[]}
-                showWatermark={false}
-                size="md"
-              />
+              <PriceChart series={heroSeries} timeframes={[]} showWatermark={false} size="md" />
             )}
           </div>
         </div>
@@ -341,11 +333,7 @@ export function MarketCard({
                     <Text variant="body-3-strong" color="primary" truncate>
                       {o.label}
                     </Text>
-                    <ProgressBar
-                      value={o.priceCents}
-                      tone={barTone}
-                      color={o.teamColor}
-                    />
+                    <ProgressBar value={o.priceCents} tone={barTone} color={o.teamColor} />
                   </div>
                 </div>
 
@@ -368,7 +356,9 @@ export function MarketCard({
 
         {marketCountLabel && (
           <div className="pk-market-card__footer">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1-5)' }}>
+            <span
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1-5)' }}
+            >
               <Icon icon={GraphIcon} size="xs" />
               <Text variant="caption-1-regular" color="tertiary">
                 {marketCountLabel}
@@ -432,9 +422,7 @@ export function OutcomeRow({
           <Text variant="heading-3-strong" color="primary" tabular>
             {probabilityPercent}%
           </Text>
-          {deltaPercent && (
-            <DeltaIndicator value={deltaPercent} direction={deltaDirection} />
-          )}
+          {deltaPercent && <DeltaIndicator value={deltaPercent} direction={deltaDirection} />}
         </div>
 
         <div className="pk-outcome-detail-row__btns">

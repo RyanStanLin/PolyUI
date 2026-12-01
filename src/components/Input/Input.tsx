@@ -70,8 +70,7 @@ export function FormField({
   );
 }
 
-export interface TextInputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+export interface TextInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   size?: 'sm' | 'md' | 'lg';
   invalid?: boolean;
   /** Semantic validation state matching Primer TextInput. */
@@ -94,121 +93,114 @@ export interface TextInputProps
   trailingSlot?: React.ReactNode;
 }
 
-export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
-  function TextInput(
-    {
-      size = 'md',
-      invalid = false,
-      validationStatus,
-      block = true,
-      monospace = false,
-      characterLimit,
-      leadingVisual,
-      trailingVisual,
-      trailingAction,
-      leadingIcon,
-      trailingSlot,
-      className,
-      disabled,
-      value,
-      defaultValue,
-      ...rest
-    },
-    ref,
-  ) {
-    const resolvedInvalid = invalid || validationStatus === 'error';
-    const resolvedSuccess = !resolvedInvalid && validationStatus === 'success';
-    const resolvedLeading = leadingVisual ?? leadingIcon;
-    const resolvedTrailingAction = trailingAction ?? trailingSlot;
-    const currentLen =
-      typeof value === 'string'
-        ? value.length
-        : typeof defaultValue === 'string'
-          ? defaultValue.length
-          : 0;
-
-    return (
-      <SmoothSurface
-        radius="sm"
-        border
-        inline={!block}
-        borderColor={
-          resolvedInvalid
-            ? 'var(--pk-color-red-500)'
-            : resolvedSuccess
-              ? 'var(--pk-color-green-600)'
-              : 'var(--pk-color-border)'
-        }
-        background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
-        className={cn(
-          'pk-input-shell',
-          resolvedInvalid && 'pk-input-shell--invalid',
-          className,
-        )}
-      >
-        <div className={cn('pk-input-row', `pk-input-row--${size}`)}>
-          {renderVisualSlot(resolvedLeading, 'md', 'pk-input__visual', {
-            color: 'var(--pk-color-content-tertiary)',
-          })}
-          <input
-            ref={ref}
-            disabled={disabled}
-            aria-invalid={resolvedInvalid || undefined}
-            value={value}
-            defaultValue={defaultValue}
-            className="pk-input-control"
-            style={monospace ? { fontFamily: 'var(--pk-font-mono)' } : undefined}
-            {...rest}
-          />
-          {characterLimit !== undefined && (
-            <CounterLabel
-              count={`${currentLen}/${characterLimit}`}
-              size="xs"
-              variant={currentLen > characterLimit ? 'critical' : 'secondary'}
-            />
-          )}
-          {renderVisualSlot(trailingVisual, 'sm', 'pk-input__visual', {
-            color: 'var(--pk-color-content-tertiary)',
-          })}
-          {resolvedTrailingAction}
-        </div>
-      </SmoothSurface>
-    );
+export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
+  {
+    size = 'md',
+    invalid = false,
+    validationStatus,
+    block = true,
+    monospace = false,
+    characterLimit,
+    leadingVisual,
+    trailingVisual,
+    trailingAction,
+    leadingIcon,
+    trailingSlot,
+    className,
+    disabled,
+    value,
+    defaultValue,
+    ...rest
   },
-);
+  ref,
+) {
+  const resolvedInvalid = invalid || validationStatus === 'error';
+  const resolvedSuccess = !resolvedInvalid && validationStatus === 'success';
+  const resolvedLeading = leadingVisual ?? leadingIcon;
+  const resolvedTrailingAction = trailingAction ?? trailingSlot;
+  const currentLen =
+    typeof value === 'string'
+      ? value.length
+      : typeof defaultValue === 'string'
+        ? defaultValue.length
+        : 0;
+
+  return (
+    <SmoothSurface
+      radius="sm"
+      border
+      inline={!block}
+      borderColor={
+        resolvedInvalid
+          ? 'var(--pk-color-red-500)'
+          : resolvedSuccess
+            ? 'var(--pk-color-green-600)'
+            : 'var(--pk-color-border)'
+      }
+      background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
+      className={cn('pk-input-shell', resolvedInvalid && 'pk-input-shell--invalid', className)}
+    >
+      <div className={cn('pk-input-row', `pk-input-row--${size}`)}>
+        {renderVisualSlot(resolvedLeading, 'md', 'pk-input__visual', {
+          color: 'var(--pk-color-content-tertiary)',
+        })}
+        <input
+          ref={ref}
+          disabled={disabled}
+          aria-invalid={resolvedInvalid || undefined}
+          value={value}
+          defaultValue={defaultValue}
+          className="pk-input-control"
+          style={monospace ? { fontFamily: 'var(--pk-font-mono)' } : undefined}
+          {...rest}
+        />
+        {characterLimit !== undefined && (
+          <CounterLabel
+            count={`${currentLen}/${characterLimit}`}
+            size="xs"
+            variant={currentLen > characterLimit ? 'critical' : 'secondary'}
+          />
+        )}
+        {renderVisualSlot(trailingVisual, 'sm', 'pk-input__visual', {
+          color: 'var(--pk-color-content-tertiary)',
+        })}
+        {resolvedTrailingAction}
+      </div>
+    </SmoothSurface>
+  );
+});
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   invalid?: boolean;
 }
 
-export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  function Textarea({ invalid = false, disabled, className, ...rest }, ref) {
-    return (
-      <SmoothSurface
-        radius="sm"
-        border
-        borderColor={invalid ? 'var(--pk-color-red-500)' : 'var(--pk-color-border)'}
-        background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
-        className={cn(
-          'pk-input-shell',
-          invalid && 'pk-input-shell--invalid',
-          className,
-        )}
-      >
-        <textarea
-          ref={ref}
-          disabled={disabled}
-          aria-invalid={invalid || undefined}
-          className="pk-textarea-control"
-          {...rest}
-        />
-      </SmoothSurface>
-    );
-  },
-);
+export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
+  { invalid = false, disabled, className, ...rest },
+  ref,
+) {
+  return (
+    <SmoothSurface
+      radius="sm"
+      border
+      borderColor={invalid ? 'var(--pk-color-red-500)' : 'var(--pk-color-border)'}
+      background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
+      className={cn('pk-input-shell', invalid && 'pk-input-shell--invalid', className)}
+    >
+      <textarea
+        ref={ref}
+        disabled={disabled}
+        aria-invalid={invalid || undefined}
+        className="pk-textarea-control"
+        {...rest}
+      />
+    </SmoothSurface>
+  );
+});
 
-export interface SearchInputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'> {
+export interface SearchInputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'size' | 'onChange'
+> {
   value: string;
   onChange: (value: string) => void;
   onClear?: () => void;
@@ -324,21 +316,12 @@ export function CurrencyInput({
   const displayValue = rawText || '0';
 
   return (
-    <div
-      className={cn('pk-currency', isZero && 'pk-currency--zero', className)}
-      onClick={() => inputRef.current?.focus()}
-    >
-      <span
-        className="pk-currency__symbol pk-text-display-4-condensed"
-        aria-hidden="true"
-      >
+    <label className={cn('pk-currency', isZero && 'pk-currency--zero', className)}>
+      <span className="pk-currency__symbol pk-text-display-4-condensed" aria-hidden="true">
         {currencySymbol}
       </span>
       <span className="pk-currency__sizer">
-        <span
-          className="pk-currency__mirror pk-text-display-4-condensed"
-          aria-hidden="true"
-        >
+        <span className="pk-currency__mirror pk-text-display-4-condensed" aria-hidden="true">
           {displayValue}
         </span>
         <input
@@ -362,9 +345,7 @@ export function CurrencyInput({
             }
             const dotParts = cleaned.split('.');
             const normalized =
-              dotParts.length > 2
-                ? `${dotParts[0]}.${dotParts.slice(1).join('')}`
-                : cleaned;
+              dotParts.length > 2 ? `${dotParts[0]}.${dotParts.slice(1).join('')}` : cleaned;
             const stripped = normalized.replace(/^0+(?=\d)/, '');
             const num = stripped === '.' ? 0 : Number(stripped);
             if (!Number.isNaN(num)) {
@@ -376,7 +357,7 @@ export function CurrencyInput({
           className="pk-currency__native pk-text-display-4-condensed"
         />
       </span>
-    </div>
+    </label>
   );
 }
 

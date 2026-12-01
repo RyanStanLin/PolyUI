@@ -156,7 +156,12 @@ export const RowScorebugAndHub: Story = {
         </Text>
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <MatchupScorebug
           awayAbbr="SEA"
           awayRecord="11-4"

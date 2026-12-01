@@ -118,9 +118,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   },
   ref,
 ) {
-  const effectiveRadius: RadiusToken = pill
-    ? 'max'
-    : radius ?? DEFAULT_RADIUS_BY_SIZE[size];
+  const effectiveRadius: RadiusToken = pill ? 'max' : (radius ?? DEFAULT_RADIUS_BY_SIZE[size]);
   const hasBorder = variant !== 'ghost';
   const effectiveDepth = depth && !disabled && !loading && !inactive && variant !== 'ghost';
   const iconSize = size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md';
@@ -184,7 +182,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
               count={count}
               size="xs"
               variant={
-                variant === 'brand' || variant === 'primary' || variant === 'yes' || variant === 'no'
+                variant === 'brand' ||
+                variant === 'primary' ||
+                variant === 'yes' ||
+                variant === 'no'
                   ? 'secondary'
                   : 'primary'
               }
@@ -202,30 +203,36 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   );
 });
 
-export interface IconButtonProps
-  extends Omit<
-    ButtonProps,
-    'leadingIcon' | 'trailingIcon' | 'leadingVisual' | 'trailingVisual' | 'trailingAction' | 'children' | 'fullWidth'
-  > {
+export interface IconButtonProps extends Omit<
+  ButtonProps,
+  | 'leadingIcon'
+  | 'trailingIcon'
+  | 'leadingVisual'
+  | 'trailingVisual'
+  | 'trailingAction'
+  | 'children'
+  | 'fullWidth'
+> {
   /** Octicon component or custom ReactNode icon. */
   icon: VisualSlot;
   /** Accessible button label. Required for icon-only controls. */
   'aria-label': string;
 }
 
-export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
-  function IconButton({ icon, size = 'md', className, ...rest }, ref) {
-    const iconSize = size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : size === '2xl' ? 'lg' : 'md';
-    return (
-      <Button
-        ref={ref}
-        size={size}
-        animateText={false}
-        className={cn('pk-btn--icon-only', className)}
-        {...rest}
-      >
-        {renderVisualSlot(icon, iconSize)}
-      </Button>
-    );
-  },
-);
+export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  { icon, size = 'md', className, ...rest },
+  ref,
+) {
+  const iconSize = size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : size === '2xl' ? 'lg' : 'md';
+  return (
+    <Button
+      ref={ref}
+      size={size}
+      animateText={false}
+      className={cn('pk-btn--icon-only', className)}
+      {...rest}
+    >
+      {renderVisualSlot(icon, iconSize)}
+    </Button>
+  );
+});

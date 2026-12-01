@@ -16,14 +16,7 @@ import { Text } from '../Typography/Typography';
 import './Badge.css';
 
 export type BadgeVariant =
-  | 'brand'
-  | 'neutral'
-  | 'inverted'
-  | 'yes'
-  | 'no'
-  | 'critical'
-  | 'warning'
-  | 'media';
+  'brand' | 'neutral' | 'inverted' | 'yes' | 'no' | 'critical' | 'warning' | 'media';
 
 const BADGE_STYLE: Record<
   BadgeVariant,
@@ -104,7 +97,7 @@ export function Badge({
   className,
 }: BadgeProps) {
   const palette = BADGE_STYLE[variant];
-  const r: RadiusToken = pill ? 'max' : radius ?? (size === 'xs' ? '4xs' : '3xs');
+  const r: RadiusToken = pill ? 'max' : (radius ?? (size === 'xs' ? '4xs' : '3xs'));
   const resolvedLeading = leadingVisual ?? icon;
 
   return (
@@ -231,7 +224,10 @@ export const Counter = CounterLabel;
 
 export type TokenVariant = 'default' | 'brand' | 'subtle' | 'yes' | 'no' | 'critical' | 'outline';
 
-const TOKEN_STYLE: Record<TokenVariant, { bg: string; fg: string; border: boolean; borderColor: string }> = {
+const TOKEN_STYLE: Record<
+  TokenVariant,
+  { bg: string; fg: string; border: boolean; borderColor: string }
+> = {
   default: {
     bg: 'var(--pk-color-grouped)',
     fg: 'var(--pk-color-content-primary)',
@@ -339,11 +335,14 @@ export function Token({
   const palette = TOKEN_STYLE[active && variant === 'default' ? 'brand' : variant];
   const labelContent = text !== undefined ? text : children;
   const interactive = !disabled && (as === 'button' || as === 'a' || Boolean(onClick));
-  const rootTag: 'span' | 'button' | 'a' =
-    as !== 'span' ? as : onClick ? 'button' : 'span';
-  const resolvedLabel = typeof labelContent === 'string' || typeof labelContent === 'number'
-    ? String(labelContent)
-    : 'token';
+  const actionTag = as !== 'span' ? as : onClick ? 'button' : 'span';
+  const separateAction = Boolean(onRemove && !hideRemoveButton && actionTag !== 'span');
+  const rootTag = separateAction ? 'span' : actionTag;
+  const Action = actionTag === 'a' ? 'a' : 'button';
+  const resolvedLabel =
+    typeof labelContent === 'string' || typeof labelContent === 'number'
+      ? String(labelContent)
+      : 'token';
 
   return (
     <SmoothSurface
@@ -356,7 +355,7 @@ export function Token({
       border={palette.border}
       borderColor={active ? 'var(--pk-color-brand-500)' : palette.borderColor}
       inline
-      onClick={!disabled ? onClick : undefined}
+      onClick={!separateAction && !disabled ? onClick : undefined}
       onKeyDown={(e: React.KeyboardEvent) => {
         if (!disabled && onRemove && (e.key === 'Backspace' || e.key === 'Delete')) {
           e.preventDefault();
@@ -366,23 +365,41 @@ export function Token({
       data-selected={active ? 'true' : undefined}
       data-interactive={interactive ? 'true' : undefined}
       clipClassName="pk-token__inner"
-      className={cn(
-        'pk-token',
-        `pk-token--${size}`,
-        disabled && 'pk-token--disabled',
-        className,
-      )}
+      className={cn('pk-token', `pk-token--${size}`, disabled && 'pk-token--disabled', className)}
       style={{ color: palette.fg }}
     >
-      {renderVisualSlot(leadingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
-      <Text
-        variant={size === 'lg' ? 'body-3-strong' : 'body-4-strong'}
-        animate={animate}
-        className="pk-token__label"
-      >
-        {labelContent}
-      </Text>
-      {renderVisualSlot(trailingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+      {separateAction ? (
+        <Action
+          type={actionTag === 'button' ? 'button' : undefined}
+          href={actionTag === 'a' && !disabled ? href : undefined}
+          disabled={actionTag === 'button' ? disabled : undefined}
+          aria-disabled={disabled || undefined}
+          onClick={!disabled ? onClick : undefined}
+          className="pk-token__action"
+        >
+          {renderVisualSlot(leadingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+          <Text
+            variant={size === 'lg' ? 'body-3-strong' : 'body-4-strong'}
+            animate={animate}
+            className="pk-token__label"
+          >
+            {labelContent}
+          </Text>
+          {renderVisualSlot(trailingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+        </Action>
+      ) : (
+        <>
+          {renderVisualSlot(leadingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+          <Text
+            variant={size === 'lg' ? 'body-3-strong' : 'body-4-strong'}
+            animate={animate}
+            className="pk-token__label"
+          >
+            {labelContent}
+          </Text>
+          {renderVisualSlot(trailingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+        </>
+      )}
       {onRemove && !hideRemoveButton && (
         <button
           type="button"
@@ -416,7 +433,11 @@ export function LiveBadge({
 }) {
   return (
     <span className={cn('pk-badge', className)} style={{ gap: 'var(--pk-space-1-5)' }}>
-      {leadingVisual !== undefined ? renderVisualSlot(leadingVisual, 'xs') : <span className="pk-live-dot" aria-hidden="true" />}
+      {leadingVisual !== undefined ? (
+        renderVisualSlot(leadingVisual, 'xs')
+      ) : (
+        <span className="pk-live-dot" aria-hidden="true" />
+      )}
       <Text variant="body-3-strong" color="red" animate={animate}>
         {label}
       </Text>
@@ -492,11 +513,7 @@ export function StreakPills({
             as="span"
             radius="max"
             inline
-            background={
-              dir === 'up'
-                ? 'var(--pk-color-green-600)'
-                : 'var(--pk-color-red-500)'
-            }
+            background={dir === 'up' ? 'var(--pk-color-green-600)' : 'var(--pk-color-red-500)'}
             clipClassName="pk-streak__item-clip"
             className="pk-streak__item"
             aria-label={dir === 'up' ? 'Up' : 'Down'}

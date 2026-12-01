@@ -38,15 +38,13 @@ export function OrderBook({
   className,
 }: OrderBookProps) {
   const [activeTab, setActiveTab] = useState<'yes' | 'no' | 'graph' | 'about'>('yes');
-  const maxTotal = Math.max(
-    1,
-    ...asks.map((a) => a.totalUsd),
-    ...bids.map((b) => b.totalUsd),
-  );
+  const maxTotal = Math.max(1, ...asks.map((a) => a.totalUsd), ...bids.map((b) => b.totalUsd));
 
   const renderLadder = (side: 'yes' | 'no') => {
-    const displayedAsks = side === 'yes' ? asks : asks.map((a) => ({ ...a, priceCents: 100 - a.priceCents }));
-    const displayedBids = side === 'yes' ? bids : bids.map((b) => ({ ...b, priceCents: 100 - b.priceCents }));
+    const displayedAsks =
+      side === 'yes' ? asks : asks.map((a) => ({ ...a, priceCents: 100 - a.priceCents }));
+    const displayedBids =
+      side === 'yes' ? bids : bids.map((b) => ({ ...b, priceCents: 100 - b.priceCents }));
 
     return (
       <div>
@@ -85,10 +83,20 @@ export function OrderBook({
               <Text variant="body-4-strong" color="red" tabular className="pk-orderbook__cell-end">
                 {lvl.priceCents}¢
               </Text>
-              <Text variant="body-4-regular" color="primary" tabular className="pk-orderbook__cell-end">
+              <Text
+                variant="body-4-regular"
+                color="primary"
+                tabular
+                className="pk-orderbook__cell-end"
+              >
                 {lvl.shares.toFixed(2)}
               </Text>
-              <Text variant="body-4-regular" color="primary" tabular className="pk-orderbook__cell-end">
+              <Text
+                variant="body-4-regular"
+                color="primary"
+                tabular
+                className="pk-orderbook__cell-end"
+              >
                 {formatCurrency(lvl.totalUsd)}
               </Text>
             </button>
@@ -99,7 +107,12 @@ export function OrderBook({
           <Text variant="caption-1-regular" color="tertiary" tabular>
             Last: {side === 'yes' ? lastPriceCents : 100 - lastPriceCents}¢
           </Text>
-          <Text variant="caption-1-regular" color="tertiary" tabular className="pk-orderbook__cell-end">
+          <Text
+            variant="caption-1-regular"
+            color="tertiary"
+            tabular
+            className="pk-orderbook__cell-end"
+          >
             Spread: {spreadCents !== null ? `${spreadCents}¢` : '—'}
           </Text>
           <span />
@@ -125,13 +138,28 @@ export function OrderBook({
                 }}
               />
               <span />
-              <Text variant="body-4-strong" color="green" tabular className="pk-orderbook__cell-end">
+              <Text
+                variant="body-4-strong"
+                color="green"
+                tabular
+                className="pk-orderbook__cell-end"
+              >
                 {lvl.priceCents}¢
               </Text>
-              <Text variant="body-4-regular" color="primary" tabular className="pk-orderbook__cell-end">
+              <Text
+                variant="body-4-regular"
+                color="primary"
+                tabular
+                className="pk-orderbook__cell-end"
+              >
                 {lvl.shares.toFixed(2)}
               </Text>
-              <Text variant="body-4-regular" color="primary" tabular className="pk-orderbook__cell-end">
+              <Text
+                variant="body-4-regular"
+                color="primary"
+                tabular
+                className="pk-orderbook__cell-end"
+              >
                 {formatCurrency(lvl.totalUsd)}
               </Text>
             </button>

@@ -43,11 +43,10 @@ function computeCornerParams(
   }
 
   const arcMeasure = 90 * (1 - cornerSmoothing);
-  const arcSectionLength =
-    Math.sin(((arcMeasure / 2) * Math.PI) / 180) * cornerRadius * Math.SQRT2;
+  const arcSectionLength = Math.sin(((arcMeasure / 2) * Math.PI) / 180) * cornerRadius * Math.SQRT2;
   const angleAlpha = ((90 - arcMeasure) / 2) * (Math.PI / 180);
   const p3ToP4Distance = cornerRadius * Math.tan(angleAlpha / 2);
-  const angleBeta = ((45 * cornerSmoothing) * Math.PI) / 180;
+  const angleBeta = (45 * cornerSmoothing * Math.PI) / 180;
   const c = p3ToP4Distance * Math.cos(angleBeta);
   const d = c * Math.tan(angleBeta);
   const b = (p - arcSectionLength - c - d) / 3;
@@ -75,14 +74,15 @@ export function getSmoothCornerPath({
   const h = Math.max(0, height - inset * 2);
   if (w <= 0 || h <= 0) return '';
 
-  const base = typeof radius === 'number'
-    ? { topLeft: radius, topRight: radius, bottomRight: radius, bottomLeft: radius }
-    : {
-      topLeft: radius.topLeft ?? 0,
-      topRight: radius.topRight ?? 0,
-      bottomRight: radius.bottomRight ?? 0,
-      bottomLeft: radius.bottomLeft ?? 0,
-    };
+  const base =
+    typeof radius === 'number'
+      ? { topLeft: radius, topRight: radius, bottomRight: radius, bottomLeft: radius }
+      : {
+          topLeft: radius.topLeft ?? 0,
+          topRight: radius.topRight ?? 0,
+          bottomRight: radius.bottomRight ?? 0,
+          bottomLeft: radius.bottomLeft ?? 0,
+        };
 
   const adj = (r: number) => Math.max(0, r - inset);
   const tlR = adj(base.topLeft);

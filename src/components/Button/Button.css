@@ -91,8 +91,16 @@
 .pk-btn--brand {
   --pk-btn-bg: var(--pk-color-buttons-brand);
   --pk-btn-fg: var(--pk-color-fixed-white);
-  --pk-btn-border: color-mix(in srgb, var(--pk-color-fixed-black) 30%, var(--pk-color-buttons-brand));
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-fixed-black) 24%, var(--pk-color-buttons-brand));
+  --pk-btn-border: color-mix(
+    in srgb,
+    var(--pk-color-fixed-black) 30%,
+    var(--pk-color-buttons-brand)
+  );
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-fixed-black) 24%,
+    var(--pk-color-buttons-brand)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-lighter);
   --pk-btn-focus-base: var(--pk-color-buttons-brand);
 }
@@ -100,8 +108,16 @@
 .pk-btn--primary {
   --pk-btn-bg: var(--pk-color-buttons-primary);
   --pk-btn-fg: var(--pk-color-buttons-primary-label);
-  --pk-btn-border: color-mix(in srgb, var(--pk-color-buttons-primary-label) 18%, var(--pk-color-buttons-primary));
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-fixed-black) 22%, var(--pk-color-buttons-primary));
+  --pk-btn-border: color-mix(
+    in srgb,
+    var(--pk-color-buttons-primary-label) 18%,
+    var(--pk-color-buttons-primary)
+  );
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-fixed-black) 22%,
+    var(--pk-color-buttons-primary)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-lighter);
   --pk-btn-focus-base: var(--pk-color-content-primary);
 }
@@ -110,7 +126,11 @@
   --pk-btn-bg: var(--pk-color-elevated);
   --pk-btn-fg: var(--pk-color-content-primary);
   --pk-btn-border: var(--pk-color-border-strong);
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-gray-200-solid) 65%, var(--pk-color-elevated));
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-gray-200-solid) 65%,
+    var(--pk-color-elevated)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-darker);
   --pk-btn-focus-base: var(--pk-color-content-primary);
 }
@@ -119,7 +139,11 @@
   --pk-btn-bg: var(--pk-color-surface);
   --pk-btn-fg: var(--pk-color-content-primary);
   --pk-btn-border: var(--pk-color-border-strong);
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-gray-200-solid) 65%, var(--pk-color-surface));
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-gray-200-solid) 65%,
+    var(--pk-color-surface)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-darker);
   --pk-btn-focus-base: var(--pk-color-content-primary);
 }
@@ -146,7 +170,11 @@
   --pk-btn-bg: var(--pk-color-buttons-yes);
   --pk-btn-fg: var(--pk-color-fixed-white);
   --pk-btn-border: color-mix(in srgb, var(--pk-color-fixed-black) 30%, var(--pk-color-buttons-yes));
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-fixed-black) 24%, var(--pk-color-buttons-yes));
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-fixed-black) 24%,
+    var(--pk-color-buttons-yes)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-lighter);
   --pk-btn-focus-base: var(--pk-color-buttons-yes);
 }
@@ -156,7 +184,11 @@
   --pk-btn-bg: var(--pk-color-buttons-no);
   --pk-btn-fg: var(--pk-color-fixed-white);
   --pk-btn-border: color-mix(in srgb, var(--pk-color-fixed-black) 30%, var(--pk-color-buttons-no));
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-fixed-black) 24%, var(--pk-color-buttons-no));
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-fixed-black) 24%,
+    var(--pk-color-buttons-no)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-lighter);
   --pk-btn-focus-base: var(--pk-color-buttons-no);
 }
@@ -164,8 +196,16 @@
 .pk-btn--combo {
   --pk-btn-bg: var(--pk-color-elevated);
   --pk-btn-fg: var(--pk-color-content-primary);
-  --pk-btn-border: color-mix(in srgb, var(--pk-color-combo-stop-1) 50%, var(--pk-color-combo-stop-2));
-  --pk-btn-depth-color: color-mix(in srgb, var(--pk-color-combo-stop-1) 36%, var(--pk-color-elevated));
+  --pk-btn-border: color-mix(
+    in srgb,
+    var(--pk-color-combo-stop-1) 50%,
+    var(--pk-color-combo-stop-2)
+  );
+  --pk-btn-depth-color: color-mix(
+    in srgb,
+    var(--pk-color-combo-stop-1) 36%,
+    var(--pk-color-elevated)
+  );
   --pk-btn-hover-overlay: var(--pk-color-hover-overlay-darker);
   --pk-btn-focus-base: var(--pk-color-purple-500);
 }
@@ -246,7 +286,8 @@
 
 .pk-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 var(--pk-focus-ring-width) color-mix(in srgb, var(--pk-btn-focus-base) var(--pk-color-focus-ring-alpha), transparent);
+  box-shadow: 0 0 0 var(--pk-focus-ring-width)
+    color-mix(in srgb, var(--pk-btn-focus-base) var(--pk-color-focus-ring-alpha), transparent);
 }
 
 .pk-btn:disabled,

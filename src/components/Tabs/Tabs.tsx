@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
+import { useActiveIndicator } from '../../hooks/useActiveIndicator';
 import { cn } from '../../utils/cn';
 import { Badge, CounterLabel } from '../Badge/Badge';
 import { renderVisualSlot, type OcticonProps, type VisualSlot } from '../Icon/Icon';
@@ -30,8 +31,6 @@ export interface TabsProps {
   className?: string;
 }
 
-const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
-
 export function Tabs({
   items,
   value: controlledValue,
@@ -45,24 +44,8 @@ export function Tabs({
 }: TabsProps) {
   const [uncontrolled, setUncontrolled] = useState(defaultValue ?? items[0]?.id ?? '');
   const activeId = controlledValue ?? uncontrolled;
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const listRef = useRef<HTMLDivElement>(null);
-  const [glide, setGlide] = useState<{ x: number; w: number }>({ x: 0, w: 0 });
+  const { itemRefs: tabRefs, trackRef: listRef, geometry: glide } = useActiveIndicator(activeId);
   const baseId = useId();
-
-  const updateGlide = useCallback(() => {
-    const activeEl = tabRefs.current[activeId];
-    if (!activeEl) return;
-    setGlide({ x: activeEl.offsetLeft, w: activeEl.offsetWidth });
-  }, [activeId]);
-
-  useIsoLayoutEffect(() => {
-    updateGlide();
-    if (typeof ResizeObserver === 'undefined' || !listRef.current) return;
-    const ro = new ResizeObserver(updateGlide);
-    ro.observe(listRef.current);
-    return () => ro.disconnect();
-  }, [updateGlide, items]);
 
   const selectTab = (id: string) => {
     if (controlledValue === undefined) setUncontrolled(id);
@@ -77,7 +60,8 @@ export function Tabs({
 
     let nextIdx: number | null = null;
     if (e.key === 'ArrowRight') nextIdx = (currentEnabledIdx + 1) % enabled.length;
-    else if (e.key === 'ArrowLeft') nextIdx = (currentEnabledIdx - 1 + enabled.length) % enabled.length;
+    else if (e.key === 'ArrowLeft')
+      nextIdx = (currentEnabledIdx - 1 + enabled.length) % enabled.length;
     else if (e.key === 'Home') nextIdx = 0;
     else if (e.key === 'End') nextIdx = enabled.length - 1;
 
@@ -93,18 +77,8 @@ export function Tabs({
 
   return (
     <div className={cn('pk-tabs-root', className)}>
-      <div
-        className={cn(
-          'pk-tabs-list-wrap',
-          size === 'md' && 'pk-tabs-list-wrap--md',
-        )}
-      >
-        <div
-          ref={listRef}
-          role="tablist"
-          aria-label={ariaLabel}
-          className="pk-tabs-list"
-        >
+      <div className={cn('pk-tabs-list-wrap', size === 'md' && 'pk-tabs-list-wrap--md')}>
+        <div ref={listRef} role="tablist" aria-label={ariaLabel} className="pk-tabs-list">
           {items.map((item, idx) => {
             const selected = item.id === activeId;
             return (
@@ -124,13 +98,15 @@ export function Tabs({
                 className="pk-tab"
               >
                 {renderVisualSlot(item.leadingVisual ?? item.icon, 'sm')}
-                <Text
-                  variant={variant === 'condensed' ? 'heading-2-condensed' : 'body-3-strong'}
-                >
+                <Text variant={variant === 'condensed' ? 'heading-2-condensed' : 'body-3-strong'}>
                   {item.label}
                 </Text>
                 {item.count !== undefined && (
-                  <CounterLabel count={item.count} variant={selected ? 'primary' : 'secondary'} size="xs" />
+                  <CounterLabel
+                    count={item.count}
+                    variant={selected ? 'primary' : 'secondary'}
+                    size="xs"
+                  />
                 )}
                 {item.badge && (
                   <Badge variant="brand" size="xs">
@@ -198,23 +174,7 @@ export function SegmentedControl({
   ariaLabel = 'Segmented switch',
   className,
 }: SegmentedControlProps) {
-  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [thumb, setThumb] = useState<{ x: number; w: number }>({ x: 0, w: 0 });
-
-  const measure = useCallback(() => {
-    const el = itemRefs.current[value];
-    if (!el) return;
-    setThumb({ x: el.offsetLeft, w: el.offsetWidth });
-  }, [value]);
-
-  useIsoLayoutEffect(() => {
-    measure();
-    if (typeof ResizeObserver === 'undefined' || !trackRef.current) return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(trackRef.current);
-    return () => ro.disconnect();
-  }, [measure, options]);
+  const { itemRefs, trackRef, geometry: thumb } = useActiveIndicator(value);
 
   const activeOpt = options.find((o) => o.id === value);
   const thumbBg =
@@ -237,12 +197,7 @@ export function SegmentedControl({
       )}
       clipClassName="pk-segmented__clip"
     >
-      <div
-        ref={trackRef}
-        role="radiogroup"
-        aria-label={ariaLabel}
-        className="pk-segmented__track"
-      >
+      <div ref={trackRef} role="radiogroup" aria-label={ariaLabel} className="pk-segmented__track">
         {thumb.w > 0 && (
           <SmoothSurface
             radius={shape === 'rounded' ? 'md' : 'max'}
@@ -266,15 +221,35 @@ export function SegmentedControl({
               type="button"
               role="radio"
               aria-checked={selected}
+              tabIndex={
+                selected || (!activeOpt && opt.id === options.find((item) => !item.disabled)?.id)
+                  ? 0
+                  : -1
+              }
+              onKeyDown={(event) => {
+                const enabled = options.filter((item) => !item.disabled);
+                const index = enabled.findIndex((item) => item.id === opt.id);
+                let next = index;
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown')
+                  next = (index + 1) % enabled.length;
+                else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp')
+                  next = (index - 1 + enabled.length) % enabled.length;
+                else if (event.key === 'Home') next = 0;
+                else if (event.key === 'End') next = enabled.length - 1;
+                else return;
+                event.preventDefault();
+                if (enabled[next]) {
+                  onChange(enabled[next].id);
+                  itemRefs.current[enabled[next].id]?.focus();
+                }
+              }}
               data-tone={opt.tone ?? 'default'}
               disabled={opt.disabled}
               onClick={() => onChange(opt.id)}
               className="pk-segmented__item"
             >
               {renderVisualSlot(opt.leadingVisual ?? opt.icon, 'sm')}
-              <Text variant={size === 'md' ? 'body-3-strong' : 'body-4-strong'}>
-                {opt.label}
-              </Text>
+              <Text variant={size === 'md' ? 'body-3-strong' : 'body-4-strong'}>{opt.label}</Text>
               {opt.count !== undefined && (
                 <CounterLabel count={opt.count} variant="critical" size="xs" />
               )}

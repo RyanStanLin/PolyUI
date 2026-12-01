@@ -3,7 +3,10 @@ import type { OddsFormat } from '../tokens';
 /**
  * Formats a probability / price in cents (1..99) into Percentage, Cents Price, or Decimal Odds.
  */
-export function formatOdds(priceCents: number | null | undefined, format: OddsFormat = 'percentage'): string {
+export function formatOdds(
+  priceCents: number | null | undefined,
+  format: OddsFormat = 'percentage',
+): string {
   if (priceCents === null || priceCents === undefined || Number.isNaN(priceCents)) {
     return '—';
   }

@@ -70,11 +70,7 @@ function ModalsAndDrawersDemo() {
         </div>
       </Modal>
 
-      <Drawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        title="Position Details"
-      >
+      <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="Position Details">
         <div className="pk-story-stack">
           <Text variant="body-3-regular" color="secondary">
             Current open interest: 250 Yes contracts @ 35¢ average fill price.
@@ -187,7 +183,12 @@ function AuthAndComboDemo() {
         <Button variant="primary" size="lg" onClick={() => setAuthOpen(true)}>
           Open Auth Modal
         </Button>
-        <Button variant="combo" size="lg" leadingIcon={StackIcon} onClick={() => setComboOpen(true)}>
+        <Button
+          variant="combo"
+          size="lg"
+          leadingIcon={StackIcon}
+          onClick={() => setComboOpen(true)}
+        >
           Build a Combo
         </Button>
       </div>
@@ -254,7 +255,9 @@ function FeedbackDemo() {
   return (
     <div className="pk-story-stack">
       <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">Banners, Toasts, Skeletons, Spinners &amp; EmptyState</Text>
+        <Text variant="heading-2-strong">
+          Banners, Toasts, Skeletons, Spinners &amp; EmptyState
+        </Text>
         <Text variant="body-3-regular" color="secondary">
           Inline status banners, live notification cards, loading skeletons, and empty views.
         </Text>
@@ -270,10 +273,19 @@ function FeedbackDemo() {
         />
         <Banner tone="success" title="Order Confirmed" description="250 Yes shares added." />
         <Banner tone="warning" title="Thin Liquidity" description="Spread wider than 4¢." />
-        <Banner tone="critical" title="Trading Paused" description="Temporary circuit breaker active." />
+        <Banner
+          tone="critical"
+          title="Trading Paused"
+          description="Temporary circuit breaker active."
+        />
       </div>
 
-      <SmoothSurface radius="xl" border background="var(--pk-color-elevated)" clipClassName="pk-fnd-card">
+      <SmoothSurface
+        radius="xl"
+        border
+        background="var(--pk-color-elevated)"
+        clipClassName="pk-fnd-card"
+      >
         <Text variant="body-2-strong">Spinners &amp; Skeletons</Text>
         <div className="pk-story-row">
           <Spinner size="sm" />
