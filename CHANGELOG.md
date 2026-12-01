@@ -15,6 +15,8 @@
 
 ### Added
 
+- `AutoLayout` 默认平滑过渡 Frame 与子项几何和裁切边界，可用 `withoutanimation` 关闭。
+
 - 新增 `AutoLayout` 与 `AutoLayout.Item`，支持 Figma 新版 Frame 的尺寸、间距、换行、网格与子项约束。
 
 - Git 基线与分支维护流程、组件族入口及共享 hooks。

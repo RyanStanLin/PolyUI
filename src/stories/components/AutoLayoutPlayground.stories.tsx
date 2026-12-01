@@ -27,6 +27,7 @@ interface PlaygroundArgs {
   horizontalAlignment: NonNullable<AutoLayoutProps['horizontalAlignment']>;
   verticalAlignment: NonNullable<AutoLayoutProps['verticalAlignment']>;
   clipContent: boolean;
+  withoutanimation: boolean;
   firstOnTop: boolean;
   fillItems: boolean;
 }
@@ -50,6 +51,7 @@ const meta = {
     horizontalAlignment: 'leading',
     verticalAlignment: 'top',
     clipContent: false,
+    withoutanimation: false,
     firstOnTop: false,
     fillItems: true,
   },
@@ -428,3 +430,65 @@ function HugToFixedExample() {
 }
 
 export const HugToFixed: Story = { render: () => <HugToFixedExample /> };
+
+function LayoutMotionExample() {
+  const [layout, setLayout] = useState(0);
+  const [withoutanimation, setWithoutAnimation] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [vertical, setVertical] = useState(false);
+  const [clip, setClip] = useState(false);
+
+  return (
+    <>
+      <div>
+        <Button onClick={() => setLayout((step) => (step + 1) % 3)}>Change layout</Button>
+        <Button onClick={() => setVertical(!vertical)}>Change direction</Button>
+        <Button onClick={() => setExpanded(!expanded)}>Change content</Button>
+        <Button aria-pressed={clip} onClick={() => setClip(!clip)}>
+          Clip content
+        </Button>
+        <Button
+          aria-pressed={withoutanimation}
+          onClick={() => setWithoutAnimation(!withoutanimation)}
+        >
+          Disable layout motion
+        </Button>
+      </div>
+      <AutoLayout
+        data-testid="motion-frame"
+        withoutanimation={withoutanimation || undefined}
+        clipContent={clip}
+        width={layout === 0 ? 240 : layout === 1 ? 360 : 300}
+        height="hug"
+        direction={vertical ? 'vertical' : 'horizontal'}
+        gap={layout === 1 ? 'auto' : 12}
+        padding={layout === 0 ? 12 : layout === 1 ? 28 : 16}
+        verticalAlignment={layout === 1 ? 'center' : 'top'}
+        style={frameStyle}
+      >
+        <AutoLayout
+          data-testid="motion-nested"
+          direction="vertical"
+          width={layout === 1 ? 120 : 80}
+          padding={8}
+          style={tileStyle}
+        >
+          <Tile id="motion-label" width={40} />
+          {expanded && <Tile id="motion-extra" width={40} height={32} />}
+        </AutoLayout>
+        <Tile id="motion-last" width={80} height={20} />
+        <AutoLayout.Item
+          data-testid="motion-overflow"
+          width={96}
+          height={16}
+          absolute={{ left: 'calc(100% - 24px)', top: 12 }}
+          style={tileStyle}
+        >
+          Overflow
+        </AutoLayout.Item>
+      </AutoLayout>
+    </>
+  );
+}
+
+export const LayoutMotion: Story = { render: () => <LayoutMotionExample /> };

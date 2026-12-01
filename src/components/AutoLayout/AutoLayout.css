@@ -62,6 +62,10 @@
   overflow: clip;
 }
 
+.pk-auto-layout[data-pk-al-animating-clip] {
+  overflow: visible;
+}
+
 .pk-auto-layout > * {
   flex: none;
   isolation: isolate;

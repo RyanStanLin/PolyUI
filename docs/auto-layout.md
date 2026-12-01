@@ -43,6 +43,21 @@ import 'polyui/styles.css';
 
 Wrap 使用数值跨距时，交叉轴上全部流内子项都是 Fill 会让各行或各列拉伸，共同填满 Frame。使用 Auto 跨距时，行列按内容定尺寸，再均分剩余跨距。[Figma Wrap 跨轴行为](https://developers.figma.com/docs/plugins/api/properties/nodes-counteraxisaligncontent/)
 
+## 布局动画
+
+`withoutanimation` 的默认值为 `false`。更新尺寸、padding、gap、对齐、方向、换行、网格位置或子项时，Frame 和子项会在当前屏幕位置与新布局之间过渡。插入的子项淡入，移除子项时其余层和 Frame 会过渡到新位置。切换 `clipContent` 也会过渡裁切边界。
+
+布局动画默认使用 `--pk-duration-morph`（380ms）和 `--pk-ease-settle`。初次挂载直接显示当前布局。上一次过渡尚未完成时，新的过渡从当前画面接续。浏览器先计算最终布局，再对显示位置和大小插值，因此布局读数（如 `offsetWidth`）可立即用于下一次计算，屏幕上的动画位置可通过 `getBoundingClientRect()` 读取。
+
+```tsx
+<AutoLayout withoutanimation width={320} gap="auto">
+  <AutoLayout.Item>当前价格</AutoLayout.Item>
+  <AutoLayout.Item>实时数据</AutoLayout.Item>
+</AutoLayout>
+```
+
+设置 `withoutanimation` 会关闭该 Frame 和嵌套 Frame 的布局过渡。外部父级的动画仍可带动整块内容。系统的 `prefers-reduced-motion: reduce` 也会关闭布局过渡。Storybook 的 **Layout Motion** 示例可切换方向、内容和裁切，并在过程中关闭动画。
+
 ## Frame 与子项尺寸
 
 | 设置               | 用法                                                                                                                                                               |

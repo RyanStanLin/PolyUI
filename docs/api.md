@@ -401,6 +401,8 @@ interface AutoLayoutFrameOptions extends AutoLayoutItemOptions {
     verticalAlignment?: AutoLayoutVerticalAlignment;
     clipContent?: boolean;
     canvasStacking?: AutoLayoutCanvasStacking;
+    /** Disable layout motion for this frame and its descendants. Defaults to false. */
+    withoutanimation?: boolean;
 }
 export interface AutoLayoutStackOptions extends AutoLayoutFrameOptions {
     direction?: 'horizontal' | 'vertical';

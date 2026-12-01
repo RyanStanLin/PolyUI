@@ -17,6 +17,7 @@ import {
   type LayoutStyle,
 } from './layerStyles';
 import { useLayoutFrame } from './useLayoutFrame';
+import { useLayoutMotion } from './useLayoutMotion';
 import type {
   AutoLayoutGridOptions,
   AutoLayoutItemProps,
@@ -45,6 +46,7 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
     verticalAlignment: y = 'top',
     clipContent = false,
     canvasStacking = 'last-on-top',
+    withoutanimation = false,
     width,
     height,
     minWidth,
@@ -132,6 +134,7 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
     horizontal ? undefined : overlap,
     !grid && wrap && !automaticLines ? (horizontal ? 'height' : 'width') : undefined,
   );
+  useLayoutMotion(element, Tag);
 
   return (
     <Tag
@@ -142,6 +145,7 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
       data-pk-al-flow={direction}
       data-pk-al-wrap={!grid && wrap ? '' : undefined}
       data-pk-al-clip={clipContent ? '' : undefined}
+      data-pk-al-no-motion={withoutanimation ? '' : undefined}
       style={frameStyle}
     >
       {children}
