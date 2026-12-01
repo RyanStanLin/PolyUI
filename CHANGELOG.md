@@ -26,3 +26,9 @@
 - 原有公共导出保留；包版本保持 0.1.0，未发布。
 - 新增 SmoothSurface.shape 与 CapsulePill 原生 ref。
 - 预期视觉变化限于修正轮廓和阴影；不重新设计现有页面。
+
+## Live market and page layouts
+
+- 新增胶囊倒计时与实时价格区，并接入 `LivePriceChart`。
+- 为 `Button`、`OutcomeButton` 和交易票据提供自定义色板。YES/NO 切换时为底色、描边、底板及文字应用过渡。
+- 新增 `HeroHeading` 的图片边缘取色、分层插画与滚动遮罩，以及响应式 `SettingsView`。

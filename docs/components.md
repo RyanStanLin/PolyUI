@@ -97,3 +97,39 @@ Button 的 leadingVisual／trailingVisual／trailingAction 和元信息组件的
 - Tooltip 沿用触发元素已有的 aria-describedby 与键盘处理，并支持 Escape 关闭。
 - 横向滚动的数据表区域可通过 Tab 聚焦后用键盘滚动。
 - 用 prefers-reduced-motion 验证无动画环境，选择、关闭和焦点行为仍须有效。
+
+## 实时报价与倒计时
+
+参考参数及像素差异见 [实时报价和页面组件的参考核对](reference-components.md)。
+
+`LivePriceMetrics` 接收阈值和最新现价。更新这两个数值即可驱动滚动数字、涨跌方向和金额、百分比动画。默认差值相对于阈值计算。已有格式化数据可以分别传入 `deltaAmount` 和 `deltaPercent`。数值形式的 `deltaPercent` 使用百分点，例如 `0.02` 显示为 0.02%。`description`、`priceToBeatLabel` 和 `currentPriceLabel` 接受应用文案，字符串更新时可过渡。组件由调用方提供行情数据。
+
+`CountdownCapsule` 支持受控的 `remainingSeconds`，也支持 Unix 毫秒形式的 `endTime`，两种模式都需要 `totalSeconds`。使用绝对截止时间时，可以传入 `initialNow` 让服务端和客户端以同一个时间渲染。默认进度按剩余比例在 50% 和 25% 时切换警示色。传入 `color` 可以覆盖它。轨道、文字和底色分别由 `trackColor`、`textColor`、`background` 设置。`LivePriceChart` 使用这两个组件显示报价和计时。
+
+```tsx
+<LivePriceMetrics
+  priceToBeat={60748.54}
+  currentPrice={quote.price}
+  description={market.description}
+/>
+<CountdownCapsule
+  endTime={market.closesAtMs}
+  totalSeconds={300}
+  color="var(--pk-color-purple-500)"
+/>
+<OutcomeButton
+  label="Yes"
+  tone="yes"
+  selected={selected}
+  priceCents={quote.yesCents}
+  colors={{ background: '#2468be', foreground: '#fff', depth: '#174b8e' }}
+/>
+```
+
+`Button.colors` 可覆盖背景、文字、描边、底板、悬停和焦点色。`OutcomeButton.colors` 用于选中或 `alwaysColored` 的状态。`TradeTicket` 的 `binary-split` 模式通过 `yesColors` 和 `noColors` 向下传递两套色板。
+
+## HeroHeading 与 SettingsView
+
+`HeroHeading` 接受标题、眉题、图片、纹理和分层插画。`image` 或 `colorSource` 的不透明边缘用于提取底色。图片可渲染但无法读取像素时，使用 `fallbackColor`。`backgroundColor` 适合配置已知的品牌色。在带吸顶栏的页面里用 `stickyOffset` 指定遮罩开始的位置，用 `bleedTop` 将背景延伸到页头后面。
+
+`SettingsView` 放置标题、说明、标记及一个或多个 `SettingsGroup`。`SettingsRow` 支持链接、操作按钮、受控开关和静态行。开关使用 `checked` 和 `onChange`。是否保存偏好、如何保存以及如何处理失败由消费方决定。桌面使用分组卡片，窄屏使用无边框的原生交互行。
