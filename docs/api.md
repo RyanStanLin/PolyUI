@@ -6,7 +6,7 @@ Import public components, hooks, utilities, and types from `polyui`. Import `pol
 
 Defaults and usage contracts: [component guide](components.md). Architecture: [maintenance guide](architecture.md).
 
-The root entry exports 101 runtime values and 125 types.
+The root entry exports 107 runtime values and 134 types.
 
 | Export | Kind | Owning source |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ The root entry exports 101 runtime values and 125 types.
 | `Breadcrumb` | value | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
 | `BreadcrumbItem` | type | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
 | `Button` | value | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
+| `ButtonColors` | type | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
 | `ButtonProps` | type | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
 | `ButtonSize` | type | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
 | `ButtonVariant` | type | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
@@ -67,6 +68,8 @@ The root entry exports 101 runtime values and 125 types.
 | `CondensedEventHeaderProps` | type | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
 | `continuous` | value | Re-exported dependency |
 | `CornerRadii` | type | [src/utils/smoothCurve.ts](../src/utils/smoothCurve.ts) |
+| `CountdownCapsule` | value | [src/components/LiveMarket/CountdownCapsule.tsx](../src/components/LiveMarket/CountdownCapsule.tsx) |
+| `CountdownCapsuleProps` | type | [src/components/LiveMarket/CountdownCapsule.tsx](../src/components/LiveMarket/CountdownCapsule.tsx) |
 | `CountdownRing` | value | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `CountdownRingProps` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `Counter` | value | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
@@ -107,6 +110,9 @@ The root entry exports 101 runtime values and 125 types.
 | `getSmoothCornerPath` | value | [src/utils/smoothCurve.ts](../src/utils/smoothCurve.ts) |
 | `Heading` | value | [src/components/Typography/Typography.tsx](../src/components/Typography/Typography.tsx) |
 | `HeadingProps` | type | [src/components/Typography/Typography.tsx](../src/components/Typography/Typography.tsx) |
+| `HeroArtworkLayer` | type | [src/components/HeroHeading/HeroHeading.tsx](../src/components/HeroHeading/HeroHeading.tsx) |
+| `HeroHeading` | value | [src/components/HeroHeading/HeroHeading.tsx](../src/components/HeroHeading/HeroHeading.tsx) |
+| `HeroHeadingProps` | type | [src/components/HeroHeading/HeroHeading.tsx](../src/components/HeroHeading/HeroHeading.tsx) |
 | `Icon` | value | [src/components/Icon/Icon.tsx](../src/components/Icon/Icon.tsx) |
 | `IconButton` | value | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
 | `IconButtonProps` | type | [src/components/Button/Button.tsx](../src/components/Button/Button.tsx) |
@@ -117,6 +123,9 @@ The root entry exports 101 runtime values and 125 types.
 | `LiveBadge` | value | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
 | `LivePriceChart` | value | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `LivePriceChartProps` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
+| `LivePriceDirection` | type | [src/components/LiveMarket/LivePriceMetrics.tsx](../src/components/LiveMarket/LivePriceMetrics.tsx) |
+| `LivePriceMetrics` | value | [src/components/LiveMarket/LivePriceMetrics.tsx](../src/components/LiveMarket/LivePriceMetrics.tsx) |
+| `LivePriceMetricsProps` | type | [src/components/LiveMarket/LivePriceMetrics.tsx](../src/components/LiveMarket/LivePriceMetrics.tsx) |
 | `MarketCard` | value | [src/components/MarketCard/MarketCard.tsx](../src/components/MarketCard/MarketCard.tsx) |
 | `MarketCardProps` | type | [src/components/MarketCard/MarketCard.tsx](../src/components/MarketCard/MarketCard.tsx) |
 | `MarketOutcomeItem` | type | [src/components/MarketCard/MarketCard.tsx](../src/components/MarketCard/MarketCard.tsx) |
@@ -184,6 +193,12 @@ The root entry exports 101 runtime values and 125 types.
 | `Select` | value | [src/components/Select/Select.tsx](../src/components/Select/Select.tsx) |
 | `SelectOption` | type | [src/components/Select/Select.tsx](../src/components/Select/Select.tsx) |
 | `SelectProps` | type | [src/components/Select/Select.tsx](../src/components/Select/Select.tsx) |
+| `SettingsGroup` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsGroupProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsRow` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsRowProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsView` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsViewProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SHADOW_DROP_VAR_MAP` | value | [src/tokens/index.ts](../src/tokens/index.ts) |
 | `SHADOW_FILTER_VAR_MAP` | value | [src/tokens/index.ts](../src/tokens/index.ts) |
 | `SHADOW_OUTLINE_VAR_MAP` | value | [src/tokens/index.ts](../src/tokens/index.ts) |
@@ -453,6 +468,15 @@ import { type OcticonProps, type VisualSlot } from '../Icon/Icon';
 import './Button.css';
 export type ButtonVariant = 'brand' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'grouped' | 'yes' | 'no' | 'critical' | 'combo' | 'team';
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+/** Optional CSS colors overriding the chosen semantic variant. */
+export interface ButtonColors {
+    background: string;
+    foreground?: string;
+    border?: string;
+    depth?: string;
+    hoverOverlay?: string;
+    focus?: string;
+}
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     /** Render as a custom tag (`'button' | 'a'`, or custom router link). @default 'button' */
     as?: React.ElementType;
@@ -480,6 +504,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
     inactive?: boolean;
     /** Custom team accent color when `variant="team"`. */
     teamColor?: string;
+    /** Custom CSS palette. Border and depth default to shades of the background. */
+    colors?: ButtonColors;
     /** Custom visual slot rendered before label (Octicon, Avatar, Badge, etc.). */
     leadingVisual?: VisualSlot;
     /** Custom visual slot rendered immediately after label. */
@@ -558,6 +584,7 @@ export type { CapsuleFilterBarProps, CapsuleFilterOption, } from '../CapsuleFilt
 [Source](../src/components/Charts/Charts.tsx)
 
 ```ts
+import { type LivePriceMetricsProps } from '../LiveMarket';
 import './Charts.css';
 export interface SparklineProps {
     data: number[];
@@ -596,8 +623,13 @@ export declare function CountdownRing({ remainingSeconds, totalSeconds, classNam
 export interface LivePriceChartProps {
     priceToBeat: number;
     currentPrice: number;
-    deltaAmount: string;
-    deltaPercent: string;
+    deltaAmount?: string | number;
+    deltaPercent?: string | number;
+    description?: LivePriceMetricsProps['description'];
+    priceToBeatLabel?: string;
+    currentPriceLabel?: string;
+    countdownColor?: string;
+    animate?: boolean;
     remainingSeconds: number;
     totalSeconds?: number;
     points: number[];
@@ -607,7 +639,7 @@ export interface LivePriceChartProps {
     onTimeframeChange?: (tf: string) => void;
     className?: string;
 }
-export declare function LivePriceChart({ priceToBeat, currentPrice, deltaAmount, deltaPercent, remainingSeconds, totalSeconds, points, pastOutcomes, timeframes, activeTimeframe, onTimeframeChange, className, }: LivePriceChartProps): import("react").JSX.Element;
+export declare function LivePriceChart({ priceToBeat, currentPrice, deltaAmount, deltaPercent, description, priceToBeatLabel, currentPriceLabel, countdownColor, animate, remainingSeconds, totalSeconds, points, pastOutcomes, timeframes, activeTimeframe, onTimeframeChange, className, }: LivePriceChartProps): import("react").JSX.Element;
 ```
 
 ## components/DataTable/DataTable
@@ -887,6 +919,52 @@ export interface SliderProps {
 export declare function Slider({ id: providedId, label, value, onChange, min, max, step, formatValue, ticks, disabled, className, }: SliderProps): React.JSX.Element;
 ```
 
+## components/HeroHeading/HeroHeading
+
+[Source](../src/components/HeroHeading/HeroHeading.tsx)
+
+```ts
+import { type ReactNode } from 'react';
+import './HeroHeading.css';
+export interface HeroArtworkLayer {
+    src: string;
+    /** Coordinates and width in the artwork stage, e.g. '54%' or 'min(25vw, 356px)'. */
+    width: string;
+    top?: string;
+    left?: string;
+    right?: string;
+    frame?: 'band' | 'stage';
+    desktopOnly?: boolean;
+}
+export interface HeroHeadingProps {
+    title: string;
+    eyebrow?: ReactNode;
+    description?: ReactNode;
+    headingLevel?: 1 | 2 | 3;
+    /** Hero image displayed in the background and sampled for the surface color. */
+    image?: string;
+    artwork?: readonly HeroArtworkLayer[];
+    /** Optional horizontal texture behind the artwork. */
+    texture?: {
+        src: string;
+        size?: string;
+    };
+    /** Extend the solid band and artwork behind a header above the hero. */
+    bleedTop?: number;
+    /** Separate source for extracting the edge color of layered artwork. */
+    colorSource?: string;
+    /** Exact surface color. Overrides image sampling. */
+    backgroundColor?: string;
+    fallbackColor?: string;
+    /** Top edge, in CSS pixels, of a sticky toolbar covering the hero. */
+    stickyOffset?: number;
+    scrollFade?: boolean;
+    animate?: boolean;
+    className?: string;
+}
+export declare function HeroHeading({ title, eyebrow, description, headingLevel, image, artwork, texture, bleedTop, colorSource, backgroundColor, fallbackColor, stickyOffset, scrollFade, animate, className, }: HeroHeadingProps): import("react").JSX.Element;
+```
+
 ## components/Icon/Icon
 
 [Source](../src/components/Icon/Icon.tsx)
@@ -1003,6 +1081,74 @@ export interface StepperInputProps {
     className?: string;
 }
 export declare function StepperInput({ value, onChange, min, max, step, suffix, ariaLabel, decrementLabel, incrementLabel, className, }: StepperInputProps): React.JSX.Element;
+```
+
+## components/LiveMarket/CountdownCapsule
+
+[Source](../src/components/LiveMarket/CountdownCapsule.tsx)
+
+```ts
+import './LiveMarket.css';
+interface CountdownCapsuleAppearance {
+    /** CSS color for the progress stroke. Omit for the reference warning colors. */
+    color?: string;
+    trackColor?: string;
+    textColor?: string;
+    background?: string;
+    animate?: boolean;
+    /** Linear stroke transition in milliseconds, normally one feed tick. */
+    transitionMs?: number;
+    /** Localizes the timer name independently of its visible clock. */
+    label?: (clock: string) => string;
+    endedText?: string;
+    /** Formats the clock shown before the window implied by endTime and totalSeconds. */
+    futureLabel?: (clock: string) => string;
+    className?: string;
+}
+export type CountdownCapsuleProps = CountdownCapsuleAppearance & ({
+    remainingSeconds: number;
+    totalSeconds: number;
+    endTime?: never;
+    initialNow?: never;
+} | {
+    endTime: number;
+    totalSeconds: number;
+    initialNow?: number;
+    remainingSeconds?: never;
+});
+/** A phase-colored capsule clock with a continuous stroke and rolling digits. */
+export declare function CountdownCapsule({ remainingSeconds, endTime, initialNow, totalSeconds, color, trackColor, textColor, background, animate, transitionMs, label, endedText, futureLabel, className, }: CountdownCapsuleProps): import("react").JSX.Element;
+export {};
+```
+
+## components/LiveMarket/LivePriceMetrics
+
+[Source](../src/components/LiveMarket/LivePriceMetrics.tsx)
+
+```ts
+import { type ReactNode } from 'react';
+import './LiveMarket.css';
+export type LivePriceDirection = 'up' | 'down' | 'flat';
+export interface LivePriceMetricsProps {
+    priceToBeat: number | null;
+    currentPrice: number | null;
+    priceToBeatLabel?: string;
+    currentPriceLabel?: string;
+    /** Optional context or description. Strings crossfade when updated. */
+    description?: ReactNode;
+    /** Override the calculated relative movement. Numbers represent percentage points. */
+    deltaPercent?: number | string;
+    deltaAmount?: number | string;
+    direction?: LivePriceDirection;
+    currency?: string;
+    locale?: string;
+    decimals?: number;
+    animate?: boolean;
+    upColor?: string;
+    downColor?: string;
+    className?: string;
+}
+export declare function LivePriceMetrics({ priceToBeat, currentPrice, priceToBeatLabel, currentPriceLabel, description, deltaAmount, deltaPercent, direction, currency, locale, decimals, animate, upColor, downColor, className, }: LivePriceMetricsProps): import("react").JSX.Element;
 ```
 
 ## components/MarketCard/MarketCard
@@ -1286,7 +1432,7 @@ export declare function OrderBook({ yesLabel, noLabel, asks, bids, lastPriceCent
 ```ts
 import React from 'react';
 import type { OddsFormat } from '../../tokens';
-import { type ButtonSize } from '../Button/Button';
+import { type ButtonColors, type ButtonSize } from '../Button/Button';
 import { type VisualSlot } from '../Icon/Icon';
 import './OutcomeButton.css';
 export type OutcomeTone = 'yes' | 'no' | 'neutral' | 'team';
@@ -1297,6 +1443,8 @@ export interface OutcomeButtonProps extends Omit<React.ButtonHTMLAttributes<HTML
     selected?: boolean;
     alwaysColored?: boolean;
     teamColor?: string;
+    /** Custom CSS palette for the selected or always-colored state. */
+    colors?: ButtonColors;
     oddsFormat?: OddsFormat;
     size?: Extract<ButtonSize, 'md' | 'xl' | '2xl'>;
     widthMode?: 'auto' | 'row' | 'full';
@@ -1308,7 +1456,7 @@ export interface OutcomeButtonProps extends Omit<React.ButtonHTMLAttributes<HTML
     /** Enables animated price/label transitions via NumberFlow / MorphText. @default true */
     animate?: boolean;
 }
-export declare function OutcomeButton({ label, priceCents, tone, selected, alwaysColored, teamColor, oddsFormat: propFormat, size, widthMode, depth, leadingVisual, trailingVisual, animate, className, ...rest }: OutcomeButtonProps): React.JSX.Element;
+export declare function OutcomeButton({ label, priceCents, tone, selected, alwaysColored, teamColor, colors, oddsFormat: propFormat, size, widthMode, depth, leadingVisual, trailingVisual, animate, className, ...rest }: OutcomeButtonProps): React.JSX.Element;
 export interface QuickPresetChipProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
     label: string;
     active?: boolean;
@@ -1619,6 +1767,63 @@ export declare const ActionList: typeof ActionListRoot & {
 export {};
 ```
 
+## components/SettingsView/SettingsView
+
+[Source](../src/components/SettingsView/SettingsView.tsx)
+
+```ts
+import { type ReactNode } from 'react';
+import { type VisualSlot } from '../Icon/Icon';
+import './SettingsView.css';
+export interface SettingsViewProps {
+    title: ReactNode;
+    description?: ReactNode;
+    emblem?: ReactNode;
+    className?: string;
+    children: ReactNode;
+}
+export declare function SettingsView({ title, description, emblem, className, children, }: SettingsViewProps): import("react").JSX.Element;
+export interface SettingsGroupProps {
+    title?: ReactNode;
+    description?: ReactNode;
+    className?: string;
+    children: ReactNode;
+}
+export declare function SettingsGroup({ title, description, className, children }: SettingsGroupProps): import("react").JSX.Element;
+interface SettingsRowContent {
+    label: ReactNode;
+    description?: ReactNode;
+    icon?: VisualSlot;
+    detail?: ReactNode;
+    destructive?: boolean;
+    disabled?: boolean;
+    className?: string;
+}
+export type SettingsRowProps = SettingsRowContent & ({
+    href: string;
+    onClick?: never;
+    checked?: never;
+    onChange?: never;
+} | {
+    href?: never;
+    onClick: () => void;
+    checked?: never;
+    onChange?: never;
+} | {
+    href?: never;
+    onClick?: never;
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+} | {
+    href?: never;
+    onClick?: never;
+    checked?: never;
+    onChange?: never;
+});
+export declare function SettingsRow(props: SettingsRowProps): import("react").JSX.Element;
+export {};
+```
+
 ## components/SmoothSurface/SmoothSurface
 
 [Source](../src/components/SmoothSurface/SmoothSurface.tsx)
@@ -1760,6 +1965,7 @@ export declare function SegmentedControl({ options, value, onChange, size, shape
 [Source](../src/components/TradeTicket/TradeTicket.tsx)
 
 ```ts
+import { type ButtonColors } from '../Button/Button';
 import './TradeTicket.css';
 export interface TradeTicketProps {
     eventTitle: string;
@@ -1776,6 +1982,8 @@ export interface TradeTicketProps {
     noPriceCents?: number;
     yesTeamColor?: string;
     noTeamColor?: string;
+    yesColors?: ButtonColors;
+    noColors?: ButtonColors;
     bidCents?: number;
     askCents?: number;
     orderMode?: 'market' | 'limit';
@@ -1798,7 +2006,7 @@ export interface TradeTicketProps {
     }) => void;
     className?: string;
 }
-export declare function TradeTicket({ eventTitle, outcomeLabel, thumbnailSrc, thumbnailFallback, thumbnailBg, variant, side: controlledSide, onSideChange, yesLabel, noLabel, yesPriceCents, noPriceCents, yesTeamColor, noTeamColor, bidCents, askCents, orderMode: controlledMode, onOrderModeChange, showPositionsTab, showOrderBookButton, showComboButton, showTradeChatToggle, chatCount, ctaLabel, onOpenOrderBook, onBuildCombo, onSubmitOrder, className, }: TradeTicketProps): import("react").JSX.Element;
+export declare function TradeTicket({ eventTitle, outcomeLabel, thumbnailSrc, thumbnailFallback, thumbnailBg, variant, side: controlledSide, onSideChange, yesLabel, noLabel, yesPriceCents, noPriceCents, yesTeamColor, noTeamColor, yesColors, noColors, bidCents, askCents, orderMode: controlledMode, onOrderModeChange, showPositionsTab, showOrderBookButton, showComboButton, showTradeChatToggle, chatCount, ctaLabel, onOpenOrderBook, onBuildCombo, onSubmitOrder, className, }: TradeTicketProps): import("react").JSX.Element;
 export interface ChatMessage {
     id: string;
     user: string;

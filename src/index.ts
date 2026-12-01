@@ -33,3 +33,7 @@ export * from './components/TradeTicket';
 export * from './components/Overlays';
 export * from './components/Feedback';
 export * from './components/DataTable';
+
+export * from './components/LiveMarket';
+export * from './components/HeroHeading';
+export * from './components/SettingsView';

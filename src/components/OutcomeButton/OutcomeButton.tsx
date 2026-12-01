@@ -3,7 +3,7 @@ import { usePolyTheme } from '../../providers/PolyThemeProvider';
 import type { OddsFormat } from '../../tokens';
 import { cn } from '../../utils/cn';
 import { formatOdds } from '../../utils/odds';
-import { Button, type ButtonSize, type ButtonVariant } from '../Button/Button';
+import { Button, type ButtonColors, type ButtonSize, type ButtonVariant } from '../Button/Button';
 import { DynamicText } from '../DynamicContent/DynamicText';
 import { type VisualSlot } from '../Icon/Icon';
 import './OutcomeButton.css';
@@ -20,6 +20,8 @@ export interface OutcomeButtonProps extends Omit<
   selected?: boolean;
   alwaysColored?: boolean;
   teamColor?: string;
+  /** Custom CSS palette for the selected or always-colored state. */
+  colors?: ButtonColors;
   oddsFormat?: OddsFormat;
   size?: Extract<ButtonSize, 'md' | 'xl' | '2xl'>;
   widthMode?: 'auto' | 'row' | 'full';
@@ -39,6 +41,7 @@ export function OutcomeButton({
   selected = false,
   alwaysColored = false,
   teamColor,
+  colors,
   oddsFormat: propFormat,
   size = 'xl',
   widthMode = 'auto',
@@ -67,6 +70,7 @@ export function OutcomeButton({
       size={size}
       depth={depth}
       teamColor={isColored && tone === 'team' ? teamColor : undefined}
+      colors={isColored ? colors : undefined}
       fullWidth={widthMode === 'full'}
       leadingVisual={leadingVisual}
       trailingVisual={trailingVisual}
@@ -76,6 +80,7 @@ export function OutcomeButton({
         'pk-outcome-btn',
         widthMode === 'row' && 'pk-outcome-btn--row',
         selected && 'pk-outcome-btn--selected',
+        animate && 'pk-outcome-btn--animated',
         className,
       )}
       {...rest}

@@ -35,3 +35,27 @@
 .pk-quick-chip {
   min-inline-size: var(--pk-control-2xl);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pk-outcome-btn--animated {
+    transition:
+      color var(--pk-duration-reference-color) var(--pk-ease-out),
+      opacity var(--pk-duration-fast) var(--pk-ease-out),
+      transform var(--pk-duration-fast) var(--pk-ease-spring);
+  }
+
+  .pk-outcome-btn--animated
+    :is(.pk-squircle__clip, .pk-squircle__face-clip, .pk-squircle__depth-plate) {
+    transition: background-color var(--pk-duration-reference-color) var(--pk-ease-out);
+  }
+
+  .pk-outcome-btn--animated .pk-squircle__border-svg > path {
+    transition: stroke var(--pk-duration-reference-color) var(--pk-ease-out);
+  }
+
+  .pk-outcome-btn--animated .pk-outcome-btn__label {
+    transition:
+      opacity var(--pk-duration-reference-color) var(--pk-ease-out),
+      font-weight var(--pk-duration-reference-color) var(--pk-ease-out);
+  }
+}

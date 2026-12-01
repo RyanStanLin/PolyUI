@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import { ClockIcon, PulseIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
-import { DeltaIndicator, StreakPills } from '../Badge/Badge';
+import { StreakPills } from '../Badge/Badge';
+import { CountdownCapsule, LivePriceMetrics, type LivePriceMetricsProps } from '../LiveMarket';
 import { Icon } from '../Icon/Icon';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
 import { Text } from '../Typography/Typography';
@@ -348,8 +349,13 @@ export function CountdownRing({ remainingSeconds, totalSeconds, className }: Cou
 export interface LivePriceChartProps {
   priceToBeat: number;
   currentPrice: number;
-  deltaAmount: string;
-  deltaPercent: string;
+  deltaAmount?: string | number;
+  deltaPercent?: string | number;
+  description?: LivePriceMetricsProps['description'];
+  priceToBeatLabel?: string;
+  currentPriceLabel?: string;
+  countdownColor?: string;
+  animate?: boolean;
   remainingSeconds: number;
   totalSeconds?: number;
   points: number[];
@@ -365,6 +371,11 @@ export function LivePriceChart({
   currentPrice,
   deltaAmount,
   deltaPercent,
+  description,
+  priceToBeatLabel,
+  currentPriceLabel,
+  countdownColor,
+  animate,
   remainingSeconds,
   totalSeconds = 300,
   points,
@@ -407,32 +418,22 @@ export function LivePriceChart({
   return (
     <div className={cn('pk-chart', className)}>
       <div className="pk-live-chart-header">
-        <div className="pk-live-chart-metrics">
-          <div className="pk-live-chart-metric">
-            <Text variant="caption-1-regular" color="tertiary">
-              Price to beat
-            </Text>
-            <Text variant="heading-2-condensed" color="secondary" tabular>
-              {fmtUsd(priceToBeat)}
-            </Text>
-          </div>
-          <div className="pk-live-chart-metric">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2)' }}>
-              <Text variant="caption-1-regular" color="tertiary">
-                Current price
-              </Text>
-              <DeltaIndicator
-                value={`${deltaAmount} ${deltaPercent}`}
-                direction={isUp ? 'up' : 'down'}
-              />
-            </div>
-            <Text variant="heading-2-condensed" color={isUp ? 'green' : 'red'} tabular>
-              {fmtUsd(currentPrice)}
-            </Text>
-          </div>
-        </div>
-
-        <CountdownRing remainingSeconds={remainingSeconds} totalSeconds={totalSeconds} />
+        <LivePriceMetrics
+          priceToBeat={priceToBeat}
+          currentPrice={currentPrice}
+          deltaAmount={deltaAmount}
+          deltaPercent={deltaPercent}
+          description={description}
+          priceToBeatLabel={priceToBeatLabel}
+          currentPriceLabel={currentPriceLabel}
+          animate={animate}
+        />
+        <CountdownCapsule
+          remainingSeconds={remainingSeconds}
+          totalSeconds={totalSeconds}
+          color={countdownColor}
+          animate={animate}
+        />
       </div>
 
       <div className="pk-chart__canvas-wrap">

@@ -40,6 +40,16 @@ const DEPTH_BY_SIZE: Record<ButtonSize, string> = {
   '2xl': 'var(--pk-border-width-depth-lg)',
 };
 
+/** Optional CSS colors overriding the chosen semantic variant. */
+export interface ButtonColors {
+  background: string;
+  foreground?: string;
+  border?: string;
+  depth?: string;
+  hoverOverlay?: string;
+  focus?: string;
+}
+
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Render as a custom tag (`'button' | 'a'`, or custom router link). @default 'button' */
   as?: React.ElementType;
@@ -67,6 +77,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   inactive?: boolean;
   /** Custom team accent color when `variant="team"`. */
   teamColor?: string;
+  /** Custom CSS palette. Border and depth default to shades of the background. */
+  colors?: ButtonColors;
   /** Custom visual slot rendered before label (Octicon, Avatar, Badge, etc.). */
   leadingVisual?: VisualSlot;
   /** Custom visual slot rendered immediately after label. */
@@ -101,6 +113,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     loading = false,
     inactive = false,
     teamColor,
+    colors,
     leadingVisual,
     trailingVisual,
     trailingAction,
@@ -160,6 +173,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       )}
       style={{
         ...(teamColor ? { ['--pk-btn-team-color' as string]: teamColor } : null),
+        ...(colors
+          ? {
+              ['--pk-btn-bg' as string]: colors.background,
+              ['--pk-btn-fg' as string]: colors.foreground ?? 'var(--pk-color-fixed-white)',
+              ['--pk-btn-border' as string]:
+                colors.border ??
+                'color-mix(in srgb, var(--pk-color-fixed-black) 30%, var(--pk-btn-bg))',
+              ['--pk-btn-depth-color' as string]:
+                colors.depth ??
+                'color-mix(in srgb, var(--pk-color-fixed-black) 24%, var(--pk-btn-bg))',
+              ['--pk-btn-hover-overlay' as string]:
+                colors.hoverOverlay ?? 'var(--pk-color-hover-overlay-lighter)',
+              ['--pk-btn-focus-base' as string]: colors.focus ?? colors.background,
+            }
+          : null),
         ...style,
       }}
       {...(rest as Record<string, unknown>)}

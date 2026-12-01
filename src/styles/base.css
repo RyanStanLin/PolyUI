@@ -4,6 +4,20 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
 
+@font-face {
+  font-family: 'PolyUI Reference Inter';
+  src: url('./fonts/inter-reference-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PolyUI Instrument Sans Condensed';
+  src: url('./fonts/instrument-sans-condensed-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 @layer base, components, utilities;
 
 @layer base {

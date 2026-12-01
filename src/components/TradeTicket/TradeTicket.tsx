@@ -10,7 +10,7 @@ import { cn } from '../../utils/cn';
 import { formatCurrency } from '../../utils/odds';
 import { Avatar } from '../Avatar/Avatar';
 import { Badge } from '../Badge/Badge';
-import { Button, IconButton } from '../Button/Button';
+import { Button, IconButton, type ButtonColors } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
 import { CurrencyInput, StepperInput, TextInput } from '../Input/Input';
 import { OutcomeButton, QuickPresetChip } from '../OutcomeButton/OutcomeButton';
@@ -35,6 +35,8 @@ export interface TradeTicketProps {
   noPriceCents?: number;
   yesTeamColor?: string;
   noTeamColor?: string;
+  yesColors?: ButtonColors;
+  noColors?: ButtonColors;
   bidCents?: number;
   askCents?: number;
   orderMode?: 'market' | 'limit';
@@ -73,6 +75,8 @@ export function TradeTicket({
   noPriceCents = 65,
   yesTeamColor,
   noTeamColor,
+  yesColors,
+  noColors,
   bidCents = 35,
   askCents = 36,
   orderMode: controlledMode,
@@ -250,6 +254,7 @@ export function TradeTicket({
                     priceCents={yesPriceCents}
                     tone={yesTeamColor ? 'team' : 'yes'}
                     teamColor={yesTeamColor}
+                    colors={yesColors}
                     selected={side === 'yes'}
                     size="2xl"
                     widthMode="full"
@@ -260,6 +265,7 @@ export function TradeTicket({
                     priceCents={noPriceCents}
                     tone={noTeamColor ? 'team' : 'no'}
                     teamColor={noTeamColor}
+                    colors={noColors}
                     selected={side === 'no'}
                     size="2xl"
                     widthMode="full"

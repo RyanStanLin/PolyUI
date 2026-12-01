@@ -162,6 +162,11 @@
       "source": "src/components/Button/Button.tsx"
     },
     {
+      "name": "ButtonColors",
+      "kind": "type",
+      "source": "src/components/Button/Button.tsx"
+    },
+    {
       "name": "ButtonProps",
       "kind": "type",
       "source": "src/components/Button/Button.tsx"
@@ -285,6 +290,16 @@
       "name": "CornerRadii",
       "kind": "type",
       "source": "src/utils/smoothCurve.ts"
+    },
+    {
+      "name": "CountdownCapsule",
+      "kind": "value",
+      "source": "src/components/LiveMarket/CountdownCapsule.tsx"
+    },
+    {
+      "name": "CountdownCapsuleProps",
+      "kind": "type",
+      "source": "src/components/LiveMarket/CountdownCapsule.tsx"
     },
     {
       "name": "CountdownRing",
@@ -487,6 +502,21 @@
       "source": "src/components/Typography/Typography.tsx"
     },
     {
+      "name": "HeroArtworkLayer",
+      "kind": "type",
+      "source": "src/components/HeroHeading/HeroHeading.tsx"
+    },
+    {
+      "name": "HeroHeading",
+      "kind": "value",
+      "source": "src/components/HeroHeading/HeroHeading.tsx"
+    },
+    {
+      "name": "HeroHeadingProps",
+      "kind": "type",
+      "source": "src/components/HeroHeading/HeroHeading.tsx"
+    },
+    {
       "name": "Icon",
       "kind": "value",
       "source": "src/components/Icon/Icon.tsx"
@@ -535,6 +565,21 @@
       "name": "LivePriceChartProps",
       "kind": "type",
       "source": "src/components/Charts/Charts.tsx"
+    },
+    {
+      "name": "LivePriceDirection",
+      "kind": "type",
+      "source": "src/components/LiveMarket/LivePriceMetrics.tsx"
+    },
+    {
+      "name": "LivePriceMetrics",
+      "kind": "value",
+      "source": "src/components/LiveMarket/LivePriceMetrics.tsx"
+    },
+    {
+      "name": "LivePriceMetricsProps",
+      "kind": "type",
+      "source": "src/components/LiveMarket/LivePriceMetrics.tsx"
     },
     {
       "name": "MarketCard",
@@ -870,6 +915,36 @@
       "name": "SelectProps",
       "kind": "type",
       "source": "src/components/Select/Select.tsx"
+    },
+    {
+      "name": "SettingsGroup",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsGroupProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsRow",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsRowProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsView",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsViewProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
     },
     {
       "name": "SHADOW_DROP_VAR_MAP",

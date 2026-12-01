@@ -1,0 +1,38 @@
+.pk-reference-page {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1293px;
+  padding-inline: 16px;
+}
+.pk-reference-page--hero {
+  min-height: 150vh;
+}
+.pk-reference-page__body {
+  padding-block: 24px;
+}
+@media (min-width: 1024px) {
+  .pk-reference-page {
+    padding-inline: 24px;
+  }
+}
+
+.pk-reference-page__mobile-heading {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .pk-reference-page--tradesgiving {
+    padding-block-start: 106px;
+  }
+}
+@media (max-width: 1023px) {
+  .pk-reference-page--tradesgiving .pk-hero-heading,
+  .pk-reference-page__desktop-heading {
+    display: none;
+  }
+  .pk-reference-page__mobile-heading {
+    display: block;
+    margin: 0;
+    font: 700 40px/1 var(--pk-font-reference-condensed);
+    text-transform: uppercase;
+  }
+}

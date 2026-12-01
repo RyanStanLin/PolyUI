@@ -1,0 +1,140 @@
+.pk-hero-heading {
+  position: relative;
+  isolation: isolate;
+  --pk-hero-fog-y: 0%;
+  --pk-hero-scroll-opacity: 1;
+  color: var(--pk-color-fixed-white);
+}
+.pk-hero-heading__bleed {
+  position: absolute;
+  inset-block: calc(-1 * var(--pk-hero-bleed-top, 0%)) 0;
+  inset-inline: calc(50% - 50vw);
+  overflow: clip;
+  pointer-events: none;
+  background: var(--pk-hero-color, var(--pk-color-inverted));
+}
+.pk-hero-heading__masked {
+  --pk-hero-fog-y-value: var(--pk-hero-fog-y, 0%);
+  --pk-hero-fog-reach: min(var(--pk-hero-fog-max), var(--pk-hero-fog-y-value));
+  opacity: var(--pk-hero-scroll-opacity, 1);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent var(--pk-hero-fog-y-value),
+    var(--pk-hero-fog-step-1) calc(var(--pk-hero-fog-y-value) + 0.2 * var(--pk-hero-fog-reach)),
+    var(--pk-hero-fog-step-2) calc(var(--pk-hero-fog-y-value) + 0.4 * var(--pk-hero-fog-reach)),
+    var(--pk-hero-fog-step-3) calc(var(--pk-hero-fog-y-value) + 0.6 * var(--pk-hero-fog-reach)),
+    var(--pk-hero-fog-step-4) calc(var(--pk-hero-fog-y-value) + 0.8 * var(--pk-hero-fog-reach)),
+    var(--pk-color-fixed-black) calc(var(--pk-hero-fog-y-value) + var(--pk-hero-fog-reach))
+  );
+}
+.pk-hero-heading__bleed > .pk-hero-heading__masked {
+  position: absolute;
+  inset: 0;
+}
+.pk-hero-heading__texture {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+}
+.pk-hero-heading__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.pk-hero-heading__stage {
+  aspect-ratio: 1440 / 248;
+  inline-size: min(100%, var(--pk-hero-stage-width));
+  position: absolute;
+  inset-block-end: 0;
+  left: 50%;
+  translate: -50%;
+}
+.pk-hero-heading__layer {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+.pk-hero-heading__layer[data-desktop-only] {
+  display: none;
+}
+.pk-hero-heading__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--pk-space-2-5);
+  padding-block: var(--pk-space-10) var(--pk-space-12);
+}
+.pk-hero-heading__title {
+  margin: 0;
+  font-family: var(--pk-font-reference-condensed);
+  font-size: var(--pk-hero-size-mobile);
+  line-height: 1;
+  font-weight: var(--pk-font-weight-condensed);
+  text-transform: uppercase;
+  font-feature-settings: var(--pk-condensed-features);
+}
+.pk-hero-heading__words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--pk-hero-word-gap);
+}
+.pk-hero-heading__word {
+  display: inline-flex;
+}
+.pk-hero-heading__eyebrow,
+.pk-hero-heading__description {
+  font-family: var(--pk-font-reference);
+  font-size: var(--pk-hero-eyebrow-size);
+  line-height: var(--pk-hero-eyebrow-leading);
+  font-weight: var(--pk-hero-eyebrow-weight);
+  font-variation-settings: 'opsz' 14;
+  font-feature-settings: var(--pk-inter-features), 'cv09';
+  color: color-mix(in srgb, var(--pk-color-fixed-white) 70%, transparent);
+  letter-spacing: var(--pk-reference-number-mobile-tracking-negative);
+}
+.pk-hero-heading__description {
+  font-size: var(--pk-text-body-2-size);
+}
+@media (width >= 40rem) {
+  .pk-hero-heading__title {
+    font-size: var(--pk-hero-size-tablet);
+    line-height: var(--pk-hero-leading-tablet);
+  }
+}
+@media (width >= 64rem) {
+  .pk-hero-heading__title {
+    font-size: var(--pk-hero-size-desktop);
+    line-height: var(--pk-hero-leading-desktop);
+  }
+  .pk-hero-heading__content {
+    padding-block: var(--pk-hero-desktop-padding);
+  }
+}
+@media (width >= 80rem) {
+  .pk-hero-heading__layer[data-desktop-only] {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animated='true'] > .pk-hero-heading__content .pk-hero-heading__word > span {
+    animation: pk-hero-heading-in var(--pk-hero-text-enter-duration) var(--pk-ease-out) both;
+  }
+  [data-animated='true'] .pk-hero-heading__layer,
+  [data-animated='true'] .pk-hero-heading__eyebrow {
+    animation: pk-hero-heading-in var(--pk-hero-enter-duration) var(--pk-ease-out) both;
+  }
+}
+@keyframes pk-hero-heading-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--pk-hero-enter-distance);
+    scale: var(--pk-hero-art-initial-scale);
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
