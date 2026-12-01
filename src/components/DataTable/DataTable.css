@@ -188,6 +188,7 @@
   padding-block: var(--pk-space-2);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-sm);
+  corner-shape: squircle;
   background: transparent;
   cursor: pointer;
   inline-size: 100%;

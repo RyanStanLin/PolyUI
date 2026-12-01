@@ -115,6 +115,7 @@
   padding-inline: var(--pk-space-1-5);
   border: var(--pk-border-width-default) solid var(--pk-color-border);
   border-radius: var(--pk-radius-3xs);
+  corner-shape: squircle;
   color: var(--pk-color-content-tertiary);
   background: var(--pk-color-surface);
   font-family: var(--pk-font-mono);
@@ -140,6 +141,7 @@
   padding: var(--pk-space-0);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background: var(--pk-color-gray-300);
   color: var(--pk-color-content-primary);
   cursor: pointer;
@@ -231,6 +233,7 @@
   padding: var(--pk-space-0);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-3xs);
+  corner-shape: squircle;
   background: transparent;
   color: var(--pk-color-content-primary);
   cursor: pointer;

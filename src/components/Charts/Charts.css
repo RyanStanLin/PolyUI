@@ -30,6 +30,7 @@
   inline-size: var(--pk-live-dot-size);
   block-size: var(--pk-live-dot-size);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   flex-shrink: 0;
 }
 
@@ -112,6 +113,7 @@
   padding-inline: var(--pk-space-2);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-2xs);
+  corner-shape: squircle;
   background: transparent;
   color: var(--pk-color-content-tertiary);
   cursor: pointer;

@@ -312,6 +312,7 @@
   padding-inline: var(--pk-space-2-5);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-sm-h);
+  corner-shape: squircle;
   background: transparent;
   inline-size: 100%;
   text-align: start;

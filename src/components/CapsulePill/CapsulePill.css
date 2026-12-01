@@ -6,6 +6,7 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background: var(--pk-color-grouped-light);
 }
 
@@ -81,6 +82,7 @@
   block-size: var(--pk-control-md);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background: transparent;
   color: var(--pk-color-content-secondary);
   cursor: pointer;

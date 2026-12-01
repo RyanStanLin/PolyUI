@@ -17,6 +17,7 @@
   padding-block: var(--pk-space-0-5);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-2xs);
+  corner-shape: squircle;
   background: transparent;
   color: var(--pk-color-content-secondary);
   cursor: pointer;

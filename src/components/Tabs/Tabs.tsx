@@ -177,6 +177,8 @@ export function SegmentedControl({
   const { itemRefs, trackRef, geometry: thumb } = useActiveIndicator(value);
 
   const activeOpt = options.find((o) => o.id === value);
+  const focusableId =
+    activeOpt && !activeOpt.disabled ? activeOpt.id : options.find((item) => !item.disabled)?.id;
   const thumbBg =
     activeOpt?.tone === 'yes'
       ? 'var(--pk-color-buttons-yes)'
@@ -221,11 +223,7 @@ export function SegmentedControl({
               type="button"
               role="radio"
               aria-checked={selected}
-              tabIndex={
-                selected || (!activeOpt && opt.id === options.find((item) => !item.disabled)?.id)
-                  ? 0
-                  : -1
-              }
+              tabIndex={opt.id === focusableId ? 0 : -1}
               onKeyDown={(event) => {
                 const enabled = options.filter((item) => !item.disabled);
                 const index = enabled.findIndex((item) => item.id === opt.id);

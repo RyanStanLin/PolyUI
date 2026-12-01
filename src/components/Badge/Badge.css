@@ -40,6 +40,7 @@
   inline-size: var(--pk-live-dot-size);
   block-size: var(--pk-live-dot-size);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background-color: var(--pk-color-content-accent-red);
   flex-shrink: 0;
 }
@@ -49,6 +50,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background-color: var(--pk-color-content-accent-red);
   pointer-events: none;
   animation: pk-live-indicator-ping var(--pk-duration-ping) var(--pk-ease-out) infinite;
@@ -250,6 +252,7 @@
   margin-inline-end: calc(var(--pk-space-1) * -1);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background: transparent;
   color: inherit;
   opacity: var(--pk-opacity-muted);
@@ -290,6 +293,7 @@
   padding: var(--pk-space-0);
   border: var(--pk-border-width-0);
   border-radius: inherit;
+  corner-shape: inherit;
   background: transparent;
   color: inherit;
   font: inherit;

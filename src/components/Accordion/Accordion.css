@@ -23,6 +23,7 @@
   cursor: pointer;
   color: var(--pk-color-content-primary);
   border-radius: var(--pk-radius-2xs);
+  corner-shape: squircle;
   box-sizing: border-box;
   user-select: none;
   transition: color var(--pk-duration-fast) var(--pk-ease-out);
@@ -101,6 +102,7 @@
   inline-size: var(--pk-timeline-node-size);
   block-size: var(--pk-timeline-node-size);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   box-sizing: border-box;
   transition: transform var(--pk-duration-fast) var(--pk-ease-spring);
 }

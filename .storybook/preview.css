@@ -66,6 +66,7 @@
   background: var(--pk-color-surface);
   color: var(--pk-color-content-primary);
   border-radius: var(--pk-radius-xl);
+  corner-shape: squircle;
   border: var(--pk-border-width-default) solid var(--pk-color-border);
   display: flex;
   flex-direction: column;

@@ -153,6 +153,7 @@
   padding-block: var(--pk-space-0-5);
   margin-inline: calc(var(--pk-space-1-5) * -1);
   border-radius: var(--pk-radius-3xs);
+  corner-shape: squircle;
   color: var(--pk-color-content-tertiary);
   text-decoration: none;
   transition:
@@ -190,6 +191,7 @@
   align-items: center;
   min-block-size: var(--pk-sidebar-item-height);
   border-radius: var(--pk-radius-sm);
+  corner-shape: squircle;
   transition: transform var(--pk-duration-fast) var(--pk-ease-spring);
 }
 
@@ -238,6 +240,7 @@
   block-size: var(--pk-control-md);
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-2xs);
+  corner-shape: squircle;
   background: transparent;
   color: var(--pk-color-content-tertiary);
   cursor: pointer;
@@ -368,6 +371,7 @@
   justify-content: center;
   border: var(--pk-border-width-0);
   border-radius: var(--pk-radius-2xs);
+  corner-shape: squircle;
   background: transparent;
   color: var(--pk-color-content-tertiary);
   cursor: pointer;
@@ -607,6 +611,7 @@
   inset-inline-start: calc(50% + var(--pk-space-1-5));
   z-index: 2;
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   box-shadow: 0 0 0 var(--pk-border-width-thick) var(--pk-mobile-nav-cutout);
   transition:
     transform var(--pk-duration-spring) var(--pk-ease-spring),

@@ -4,6 +4,7 @@
   block-size: var(--pk-prob-bar-height);
   background: var(--pk-color-border-light);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   overflow: hidden;
 }
 
@@ -16,6 +17,7 @@
   block-size: 100%;
   inline-size: var(--pk-prob-value, 0%);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background: var(--pk-prob-color, var(--pk-color-brand-500));
   transition: inline-size var(--pk-duration-spring) var(--pk-ease-expand);
 }

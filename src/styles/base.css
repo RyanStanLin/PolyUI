@@ -35,39 +35,6 @@
       outline: var(--pk-focus-outline-width) solid Highlight;
     }
   }
-
-  @supports (corner-shape: squircle) {
-    :where([class*='pk-']) {
-      corner-shape: squircle;
-    }
-
-    :where(
-      .pk-radio-ring,
-      .pk-radio-dot,
-      .pk-switch,
-      .pk-switch-thumb,
-      .pk-slider__thumb,
-      .pk-slider__input::-webkit-slider-thumb,
-      .pk-slider__input::-moz-range-thumb,
-      .pk-live-dot,
-      .pk-live-dot::after,
-      .pk-streak__item,
-      .pk-timeline-inline__node,
-      .pk-avatar--circle,
-      .pk-spinner,
-      .pk-btn__spinner,
-      .pk-capsule-bar,
-      .pk-capsule-pill,
-      .pk-capsule-pill__inner,
-      .pk-prob-bar,
-      .pk-prob-bar__fill,
-      .pk-tabs-glide,
-      .pk-segmented__item,
-      [data-circle='true']
-    ) {
-      corner-shape: round;
-    }
-  }
 }
 
 /* Global Typography & Odds Utility Classes (Zero Hardcode) */

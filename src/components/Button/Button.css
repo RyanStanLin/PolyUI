@@ -311,6 +311,7 @@
   inline-size: var(--pk-icon-md);
   block-size: var(--pk-icon-md);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   border: var(--pk-border-width-thick) solid color-mix(in srgb, currentColor 28%, transparent);
   border-top-color: currentColor;
   animation: pk-spin var(--pk-duration-spin) linear infinite;

@@ -67,6 +67,7 @@
   outline: var(--pk-focus-outline-width) solid var(--pk-color-brand-500);
   outline-offset: calc(var(--pk-focus-outline-offset) * -1);
   border-radius: var(--pk-radius-3xs);
+  corner-shape: squircle;
 }
 
 .pk-tabs-glide {
@@ -77,6 +78,7 @@
   block-size: var(--pk-nav-underline-height);
   background: var(--pk-color-content-primary);
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   transform: translateX(var(--pk-tab-x, 0));
   pointer-events: none;
   transition:
@@ -138,6 +140,7 @@
   padding-inline: var(--pk-space-2-5);
   border: var(--pk-border-width-0) solid transparent;
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   background: transparent;
   color: var(--pk-color-content-secondary);
   cursor: pointer;

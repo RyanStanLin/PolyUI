@@ -56,6 +56,7 @@
   inline-size: var(--pk-spinner-size, var(--pk-spinner-md));
   block-size: var(--pk-spinner-size, var(--pk-spinner-md));
   border-radius: var(--pk-radius-max);
+  corner-shape: round;
   border: var(--pk-border-width-thick) solid color-mix(in srgb, currentColor 20%, transparent);
   border-top-color: currentColor;
   animation: pk-spin var(--pk-duration-spin) linear infinite;

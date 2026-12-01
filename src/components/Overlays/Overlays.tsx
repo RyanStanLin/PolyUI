@@ -284,13 +284,14 @@ export function Popover({
 
 export interface TooltipProps {
   content: string;
-  children: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
+  children: React.ReactElement;
   className?: string;
 }
 
 export function Tooltip({ content, children, className }: TooltipProps) {
   const [visible, setVisible] = useState(false);
   const tipId = useId();
+  const childProps = children.props as React.DOMAttributes<Element> & React.AriaAttributes;
 
   return (
     <span
@@ -302,12 +303,10 @@ export function Tooltip({ content, children, className }: TooltipProps) {
     >
       {React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         'aria-describedby':
-          [children.props['aria-describedby'], visible ? tipId : undefined]
-            .filter(Boolean)
-            .join(' ') || undefined,
+          [childProps['aria-describedby'], visible ? tipId : undefined].filter(Boolean).join(' ') ||
+          undefined,
         onKeyDown: (event: React.KeyboardEvent) => {
-          const handler = children.props.onKeyDown as React.KeyboardEventHandler | undefined;
-          handler?.(event);
+          childProps.onKeyDown?.(event);
           if (event.key === 'Escape') setVisible(false);
         },
       })}
