@@ -1,0 +1,729 @@
+import React, { useEffect, useId, useRef, useState } from 'react';
+import {
+  ChevronRightIcon,
+  LockIcon,
+  PersonIcon,
+  StackIcon,
+  TrashIcon,
+  XIcon,
+} from '@primer/octicons-react';
+import { cn } from '../../utils/cn';
+import { formatCurrency, formatMultiplier } from '../../utils/odds';
+import { Avatar } from '../Avatar/Avatar';
+import { Button, IconButton } from '../Button/Button';
+import { CapsuleFilterBar } from '../CapsulePill/CapsulePill';
+import { Icon } from '../Icon/Icon';
+import { CurrencyInput, SearchInput, TextInput } from '../Input/Input';
+import { OutcomeButton } from '../OutcomeButton/OutcomeButton';
+import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
+import { Tabs } from '../Tabs/Tabs';
+import { Text } from '../Typography/Typography';
+import { AnchoredOverlay } from '../Select/FloatingOverlay';
+import './Overlays.css';
+
+export interface ModalProps {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  closeOnBackdropClick?: boolean;
+  hideHeader?: boolean;
+  children: React.ReactNode;
+  className?: string;
+}
+
+const DIALOG_CLOSE_DURATION_MS = 220;
+
+function useDialogLifecycle(
+  dialogRef: React.RefObject<HTMLDialogElement | null>,
+  open: boolean,
+): boolean {
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open) {
+      setClosing(false);
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      return;
+    }
+
+    if (!dialog.open) {
+      setClosing(false);
+      return;
+    }
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion || typeof window === 'undefined') {
+      dialog.close();
+      setClosing(false);
+      return;
+    }
+
+    setClosing(true);
+    const timer = window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+      setClosing(false);
+    }, DIALOG_CLOSE_DURATION_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [dialogRef, open]);
+
+  return closing;
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  size = 'md',
+  closeOnBackdropClick = true,
+  hideHeader = false,
+  children,
+  className,
+}: ModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const pressedOutsideRef = useRef(false);
+  const closing = useDialogLifecycle(dialogRef, open);
+
+  const isOutside = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current;
+    if (!dialog) return false;
+    const r = dialog.getBoundingClientRect();
+    return (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    );
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : 'Dialog'}
+      data-closing={closing ? 'true' : undefined}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onPointerDown={(e) => {
+        pressedOutsideRef.current = closeOnBackdropClick && isOutside(e);
+      }}
+      onPointerUp={(e) => {
+        if (closeOnBackdropClick && pressedOutsideRef.current && isOutside(e)) {
+          onClose();
+        }
+        pressedOutsideRef.current = false;
+      }}
+      className={cn('pk-dialog', `pk-dialog--${size}`, className)}
+    >
+      <SmoothSurface
+        radius="xl"
+        border
+        borderColor="var(--pk-color-border-light)"
+        background="var(--pk-color-elevated)"
+        shadow="dialog"
+        className="pk-dialog__surface"
+      >
+        <div className="pk-dialog__body">
+          {!hideHeader ? (
+            <div className="pk-dialog__header">
+              {title ? (
+                <Text id={titleId} as="h1" variant="heading-2-strong" color="primary">
+                  {title}
+                </Text>
+              ) : (
+                <span />
+              )}
+              <IconButton
+                icon={XIcon}
+                variant="ghost"
+                size="md"
+                pill
+                aria-label="Close dialog"
+                onClick={onClose}
+              />
+            </div>
+          ) : (
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <IconButton
+                icon={XIcon}
+                variant="ghost"
+                size="md"
+                pill
+                aria-label="Close dialog"
+                onClick={onClose}
+              />
+            </div>
+          )}
+          {children}
+        </div>
+      </SmoothSurface>
+    </dialog>
+  );
+}
+
+export interface DrawerProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function Drawer({ open, onClose, title, children, className }: DrawerProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const pressedOutsideRef = useRef(false);
+  const closing = useDialogLifecycle(dialogRef, open);
+
+  const isOutside = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current;
+    if (!dialog) return false;
+    const r = dialog.getBoundingClientRect();
+    return (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    );
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      data-closing={closing ? 'true' : undefined}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onPointerDown={(e) => {
+        pressedOutsideRef.current = isOutside(e);
+      }}
+      onPointerUp={(e) => {
+        if (pressedOutsideRef.current && isOutside(e)) onClose();
+        pressedOutsideRef.current = false;
+      }}
+      className={cn('pk-drawer', className)}
+    >
+      <SmoothSurface
+        radius="xl"
+        border
+        borderColor="var(--pk-color-border-light)"
+        background="var(--pk-color-elevated)"
+        shadow="dialog"
+        className="pk-drawer__surface"
+      >
+        <div className="pk-drawer__inner">
+          <div className="pk-dialog__header">
+            <Text id={titleId} as="h1" variant="heading-3-strong" color="primary">
+              {title}
+            </Text>
+            <IconButton
+              icon={XIcon}
+              variant="ghost"
+              size="md"
+              pill
+              aria-label="Close drawer"
+              onClick={onClose}
+            />
+          </div>
+          {children}
+        </div>
+      </SmoothSurface>
+    </dialog>
+  );
+}
+
+export interface PopoverProps {
+  trigger: (props: {
+    open: boolean;
+    onClick: () => void;
+    'aria-expanded': boolean;
+  }) => React.ReactNode;
+  content: React.ReactNode;
+  align?: 'start' | 'end';
+  placement?: 'bottom' | 'top';
+  className?: string;
+}
+
+export function Popover({
+  trigger,
+  content,
+  align = 'start',
+  placement = 'bottom',
+  className,
+}: PopoverProps) {
+  const [open, setOpen] = useState(false);
+  const anchorRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={anchorRef} className={cn('pk-popover-anchor', className)}>
+      {trigger({
+        open,
+        onClick: () => setOpen((o) => !o),
+        'aria-expanded': open,
+      })}
+      <AnchoredOverlay
+        open={open}
+        onClose={() => setOpen(false)}
+        anchorRef={anchorRef}
+        align={align}
+        placement={placement}
+        widthMode="medium"
+        className="pk-popover-panel--floating"
+        contentClassName="pk-popover-panel__inner"
+      >
+        {content}
+      </AnchoredOverlay>
+    </div>
+  );
+}
+
+export interface TooltipProps {
+  content: string;
+  children: React.ReactElement;
+  className?: string;
+}
+
+export function Tooltip({ content, children, className }: TooltipProps) {
+  const [visible, setVisible] = useState(false);
+  const tipId = useId();
+
+  return (
+    <span
+      className={cn('pk-tooltip-wrap', className)}
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+      onFocus={() => setVisible(true)}
+      onBlur={() => setVisible(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setVisible(false);
+      }}
+    >
+      {React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
+        'aria-describedby': visible ? tipId : undefined,
+      })}
+      {visible && (
+        <SmoothSurface
+          id={tipId}
+          role="tooltip"
+          radius="xs"
+          background="var(--pk-color-inverted)"
+          shadow="minimal"
+          inline
+          className="pk-tooltip"
+        >
+          <span className="pk-tooltip__inner">
+            <Text variant="caption-1-regular" color="inverted">
+              {content}
+            </Text>
+          </span>
+        </SmoothSurface>
+      )}
+    </span>
+  );
+}
+
+export interface SearchResultItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  probabilityPercent: number;
+  avatarFallback?: string;
+  avatarColor?: string;
+}
+
+export interface SearchPopoverProps {
+  open: boolean;
+  query: string;
+  loading?: boolean;
+  topics?: Array<{ id: string; label: string }>;
+  results: SearchResultItem[];
+  onSelectTopic?: (id: string) => void;
+  onSelectResult?: (id: string) => void;
+  onSeeAll?: () => void;
+  className?: string;
+}
+
+export function SearchPopover({
+  open,
+  query,
+  loading = false,
+  topics = [
+    { id: 'econ', label: 'Econ' },
+    { id: 'fed', label: 'Fed' },
+    { id: 'nfl', label: 'NFL' },
+    { id: 'crypto', label: 'Crypto' },
+  ],
+  results,
+  onSelectTopic,
+  onSelectResult,
+  onSeeAll,
+  className,
+}: SearchPopoverProps) {
+  const [topic, setTopic] = useState(topics[0]?.id ?? '');
+  if (!open) return null;
+
+  return (
+    <SmoothSurface
+      radius="md"
+      border
+      borderColor="var(--pk-color-border)"
+      background="var(--pk-color-elevated)"
+      shadow="strong"
+      className={cn('pk-search-popover', className)}
+    >
+      <div className="pk-search-popover__inner" role="region" aria-label="Search results">
+        <CapsuleFilterBar
+          options={topics}
+          value={topic}
+          onChange={(id) => {
+            setTopic(id);
+            onSelectTopic?.(id);
+          }}
+        />
+
+        {loading || !query.trim() ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}>
+            <Text variant="caption-1-regular" color="tertiary">
+              Trending
+            </Text>
+            {[0, 1, 2].map((idx) => (
+              <SmoothSurface
+                key={idx}
+                radius="sm"
+                background="var(--pk-color-grouped)"
+                style={{ blockSize: 'var(--pk-control-xl)', animation: 'pk-shimmer var(--pk-duration-skeleton) infinite' }}
+              />
+            ))}
+          </div>
+        ) : results.length === 0 ? (
+          <div style={{ paddingBlock: 'var(--pk-space-4)', textAlign: 'center' }}>
+            <Text variant="body-3-regular" color="tertiary">
+              No markets matching "{query}"
+            </Text>
+          </div>
+        ) : (
+          <>
+            {results.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectResult?.(item.id)}
+                className="pk-search-popover__row"
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2-5)', minInlineSize: 0 }}>
+                  <Avatar
+                    alt={item.title}
+                    fallback={item.avatarFallback}
+                    bgColor={item.avatarColor}
+                    size="md"
+                  />
+                  <span style={{ display: 'flex', flexDirection: 'column', minInlineSize: 0 }}>
+                    <Text variant="body-3-strong" color="primary" truncate>
+                      {item.title}
+                    </Text>
+                    <Text variant="caption-1-regular" color="tertiary" truncate>
+                      {item.subtitle}
+                    </Text>
+                  </span>
+                </span>
+                <Text variant="body-3-strong" color="primary" tabular>
+                  {item.probabilityPercent}%
+                </Text>
+              </button>
+            ))}
+            {onSeeAll && (
+              <Button
+                variant="ghost"
+                size="md"
+                trailingIcon={ChevronRightIcon}
+                onClick={onSeeAll}
+              >
+                See all results
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+    </SmoothSurface>
+  );
+}
+
+export interface AuthModalProps {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  onContinueEmail?: (email: string) => void;
+  onContinueProvider?: (provider: 'google' | 'apple') => void;
+}
+
+export function AuthModal({
+  open,
+  onClose,
+  title = 'Welcome to Polymarket',
+  onContinueEmail,
+  onContinueProvider,
+}: AuthModalProps) {
+  const [email, setEmail] = useState('');
+
+  return (
+    <Modal open={open} onClose={onClose} size="sm" hideHeader>
+      <div className="pk-auth-modal">
+        <SmoothSurface
+          radius="md"
+          background="var(--pk-color-brand-500)"
+          inline
+          style={{
+            inlineSize: 'var(--pk-avatar-xl)',
+            blockSize: 'var(--pk-avatar-xl)',
+            color: 'var(--pk-color-fixed-white)',
+          }}
+        >
+          <Icon icon={LockIcon} size="lg" />
+        </SmoothSurface>
+
+        <Text as="h1" variant="heading-2-strong" color="primary">
+          {title}
+        </Text>
+
+        <div className="pk-auth-modal__actions">
+          <Button
+            variant="primary"
+            size="2xl"
+            fullWidth
+            leadingIcon={PersonIcon}
+            onClick={() => onContinueProvider?.('google')}
+          >
+            Continue with Google
+          </Button>
+          <Button
+            variant="outline"
+            size="2xl"
+            fullWidth
+            onClick={() => onContinueProvider?.('apple')}
+          >
+            Continue with Apple
+          </Button>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (email.trim()) onContinueEmail?.(email.trim());
+            }}
+            style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}
+          >
+            <TextInput
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email address"
+              aria-label="Email address"
+            />
+            <Button type="submit" variant="brand" size="2xl" depth fullWidth>
+              Continue
+            </Button>
+          </form>
+        </div>
+
+        <Text variant="caption-1-regular" color="tertiary">
+          By continuing, you agree to Polymarket&apos;s legal terms.
+        </Text>
+      </div>
+    </Modal>
+  );
+}
+
+export interface ComboLeg {
+  id: string;
+  eventTitle: string;
+  outcomeLabel: string;
+  priceCents: number;
+}
+
+export interface ComboCandidateMarket {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  options: Array<{ id: string; label: string; priceCents: number }>;
+}
+
+export interface ComboModalProps {
+  open: boolean;
+  onClose: () => void;
+  markets: ComboCandidateMarket[];
+  onSubmitCombo?: (legs: ComboLeg[], stakeUsd: number) => void;
+}
+
+export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModalProps) {
+  const [query, setQuery] = useState('');
+  const [cat, setCat] = useState('live');
+  const [legs, setLegs] = useState<ComboLeg[]>([]);
+  const [stake, setStake] = useState(10);
+
+  const filtered = markets.filter((m) =>
+    m.title.toLowerCase().includes(query.toLowerCase()),
+  );
+
+  const toggleLeg = (market: ComboCandidateMarket, opt: { id: string; label: string; priceCents: number }) => {
+    setLegs((prev) => {
+      const exists = prev.find((l) => l.id === opt.id);
+      if (exists) return prev.filter((l) => l.id !== opt.id);
+      const withoutSameMarket = prev.filter((l) => l.eventTitle !== market.title);
+      return [
+        ...withoutSameMarket,
+        {
+          id: opt.id,
+          eventTitle: market.title,
+          outcomeLabel: opt.label,
+          priceCents: opt.priceCents,
+        },
+      ];
+    });
+  };
+
+  const combinedProb = legs.reduce((acc, l) => acc * (l.priceCents / 100), 1);
+  const combinedCents = legs.length > 0 ? Math.max(1, Math.round(combinedProb * 100)) : 0;
+  const estPayout = legs.length >= 2 && combinedProb > 0 ? stake / combinedProb : 0;
+
+  return (
+    <Modal open={open} onClose={onClose} title="Build a Combo" size="xl">
+      <SearchInput value={query} onChange={setQuery} placeholder="Search events" />
+      <Tabs
+        value={cat}
+        onChange={setCat}
+        renderPanels={false}
+        items={[
+          { id: 'live', label: 'Live', count: 37 },
+          { id: 'nba', label: 'NBA' },
+          { id: 'nfl', label: 'NFL' },
+          { id: 'crypto', label: 'Crypto' },
+          { id: 'politics', label: 'Politics' },
+        ]}
+      />
+
+      <div className="pk-combo-layout">
+        <div className="pk-combo-legs">
+          {filtered.map((m) => (
+            <SmoothSurface
+              key={m.id}
+              radius="md"
+              border
+              borderColor="var(--pk-color-border)"
+              background="var(--pk-color-surface)"
+            >
+              <div style={{ padding: 'var(--pk-space-3-5)', display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2-5)' }}>
+                <div>
+                  <Text as="div" variant="body-2-strong" color="primary">
+                    {m.title}
+                  </Text>
+                  <Text variant="caption-1-regular" color="tertiary">
+                    {m.subtitle}
+                  </Text>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--pk-space-2)' }}>
+                  {m.options.map((opt) => (
+                    <OutcomeButton
+                      key={opt.id}
+                      label={opt.label}
+                      priceCents={opt.priceCents}
+                      selected={legs.some((l) => l.id === opt.id)}
+                      onClick={() => toggleLeg(m, opt)}
+                    />
+                  ))}
+                </div>
+              </div>
+            </SmoothSurface>
+          ))}
+        </div>
+
+        <SmoothSurface
+          radius="lg"
+          border
+          borderColor="color-mix(in srgb, var(--pk-color-combo-stop-1) 45%, var(--pk-color-combo-stop-2))"
+          background="var(--pk-color-surface)"
+        >
+          <div className="pk-combo-slip">
+            {legs.length < 2 ? (
+              <div style={{ paddingBlock: 'var(--pk-space-6)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--pk-space-2)', textAlign: 'center' }}>
+                <Icon icon={StackIcon} size="xl" style={{ color: 'var(--pk-color-purple-500)' }} />
+                <Text variant="body-3-strong" color="primary">
+                  Add 2+ markets to build a Combo
+                </Text>
+                <Text variant="caption-1-regular" color="tertiary">
+                  {legs.length}/2 legs selected
+                </Text>
+              </div>
+            ) : (
+              <>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text variant="body-3-strong" color="primary">
+                    {legs.length} Leg Combo
+                  </Text>
+                  <Text variant="body-3-strong" color="brand" tabular>
+                    {formatMultiplier(combinedCents)}
+                  </Text>
+                </div>
+                {legs.map((leg) => (
+                  <div
+                    key={leg.id}
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--pk-space-2)' }}
+                  >
+                    <div style={{ minInlineSize: 0 }}>
+                      <Text as="div" variant="caption-1-regular" color="tertiary" truncate>
+                        {leg.eventTitle}
+                      </Text>
+                      <Text variant="body-4-strong" color="primary">
+                        {leg.outcomeLabel} · {leg.priceCents}%
+                      </Text>
+                    </div>
+                    <IconButton
+                      icon={TrashIcon}
+                      variant="ghost"
+                      size="xs"
+                      aria-label={`Remove ${leg.outcomeLabel}`}
+                      onClick={() => setLegs((p) => p.filter((l) => l.id !== leg.id))}
+                    />
+                  </div>
+                ))}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Text variant="body-3-strong">Amount</Text>
+                  <CurrencyInput value={stake} onChange={setStake} />
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Text variant="body-3-strong">Est. payout</Text>
+                  <Text variant="heading-2-condensed" color="green" tabular>
+                    {formatCurrency(estPayout)}
+                  </Text>
+                </div>
+                <Button
+                  variant="brand"
+                  size="2xl"
+                  depth
+                  fullWidth
+                  onClick={() => onSubmitCombo?.(legs, stake)}
+                >
+                  Place Combo
+                </Button>
+              </>
+            )}
+          </div>
+        </SmoothSurface>
+      </div>
+    </Modal>
+  );
+}

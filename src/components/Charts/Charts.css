@@ -1,0 +1,206 @@
+.pk-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-3);
+  inline-size: 100%;
+}
+
+.pk-chart__watermark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pk-space-1-5);
+  color: var(--pk-color-content-quaternary);
+}
+
+.pk-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pk-space-4);
+}
+
+.pk-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pk-space-1-5);
+}
+
+.pk-chart__legend-dot {
+  inline-size: var(--pk-live-dot-size);
+  block-size: var(--pk-live-dot-size);
+  border-radius: var(--pk-radius-max);
+  flex-shrink: 0;
+}
+
+.pk-chart__canvas-wrap {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--pk-chart-height-md);
+}
+
+.pk-chart__canvas-wrap--sm {
+  block-size: var(--pk-chart-height-sm);
+}
+
+.pk-chart__canvas-wrap--lg {
+  block-size: var(--pk-chart-height-lg);
+}
+
+.pk-chart__svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pk-chart__grid-line {
+  stroke: var(--pk-color-chart-grid);
+  stroke-width: var(--pk-chart-grid-stroke);
+  stroke-dasharray: 2 3;
+}
+
+.pk-chart__axis-label {
+  fill: var(--pk-color-content-tertiary);
+  font-family: var(--pk-font-sans);
+  font-size: var(--pk-text-caption-2-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.pk-chart__tooltip {
+  position: absolute;
+  inset-block-start: var(--pk-space-2);
+  pointer-events: none;
+  z-index: var(--pk-z-base);
+}
+
+.pk-chart__tooltip-inner {
+  padding-inline: var(--pk-space-2-5);
+  padding-block: var(--pk-space-1-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-0-5);
+}
+
+.pk-chart__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pk-space-3);
+}
+
+.pk-chart__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pk-space-1-5);
+  color: var(--pk-color-content-tertiary);
+}
+
+.pk-chart__timeframes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pk-space-1);
+}
+
+.pk-tf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--pk-control-md);
+  min-block-size: var(--pk-control-md);
+  padding-inline: var(--pk-space-2);
+  border: var(--pk-border-width-0);
+  border-radius: var(--pk-radius-2xs);
+  background: transparent;
+  color: var(--pk-color-content-tertiary);
+  cursor: pointer;
+  transition:
+    color var(--pk-duration-fast) var(--pk-ease-out),
+    background-color var(--pk-duration-fast) var(--pk-ease-out);
+}
+
+.pk-tf-btn:hover {
+  background: var(--pk-color-hover-overlay-darker);
+  color: var(--pk-color-content-primary);
+}
+
+.pk-tf-btn[aria-pressed='true'] {
+  color: var(--pk-color-content-primary);
+}
+
+/* Live Price-to-Beat Chart Header */
+.pk-live-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pk-space-4);
+}
+
+.pk-live-chart-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--pk-space-6);
+}
+
+.pk-live-chart-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-1);
+}
+
+.pk-target-pill {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pk-target-pill__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pk-space-1-5);
+  padding-inline: var(--pk-space-2-5);
+  padding-block: var(--pk-space-1);
+}
+
+/* Countdown Ring */
+.pk-countdown-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--pk-countdown-ring-size);
+  block-size: var(--pk-countdown-ring-size);
+  flex-shrink: 0;
+}
+
+.pk-countdown-ring__svg {
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+}
+
+.pk-countdown-ring__track {
+  fill: none;
+  stroke: var(--pk-color-border);
+  stroke-width: var(--pk-chart-ring-stroke);
+}
+
+.pk-countdown-ring__fill {
+  fill: none;
+  stroke: var(--pk-color-red-500);
+  stroke-width: var(--pk-chart-ring-stroke);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--pk-duration-normal) var(--pk-ease-out);
+}
+
+.pk-countdown-ring__label {
+  position: absolute;
+  font-family: var(--pk-font-mono);
+  font-size: var(--pk-text-caption-2-size);
+  font-weight: var(--pk-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--pk-color-content-primary);
+}

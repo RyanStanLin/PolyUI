@@ -1,0 +1,25 @@
+.pk-text {
+  margin: var(--pk-space-0);
+  color: var(--pk-text-color, inherit);
+}
+
+.pk-text--truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pk-text--line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pk-text--balance {
+  text-wrap: balance;
+}
+
+.pk-text--pretty {
+  text-wrap: pretty;
+}

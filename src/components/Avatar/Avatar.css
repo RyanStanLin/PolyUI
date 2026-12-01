@@ -1,0 +1,30 @@
+.pk-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--pk-avatar-current, var(--pk-avatar-lg));
+  block-size: var(--pk-avatar-current, var(--pk-avatar-lg));
+  color: var(--pk-color-content-secondary);
+  font-family: var(--pk-font-condensed);
+  font-weight: var(--pk-font-weight-condensed);
+  font-size: calc(var(--pk-avatar-current, var(--pk-avatar-lg)) * 0.42);
+  user-select: none;
+}
+
+.pk-avatar__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pk-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pk-avatar-stack > .pk-avatar:not(:first-child) {
+  margin-inline-start: calc(var(--pk-space-1-5) * -1);
+  box-shadow: 0 0 0 var(--pk-border-width-thick) var(--pk-color-surface);
+}

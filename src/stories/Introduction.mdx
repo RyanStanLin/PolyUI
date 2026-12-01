@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Docs/Introduction" />
+
+# PolyUI Component Library
+
+**PolyUI** is a pixel-accurate React component system inspired by Polymarket US (PolyKit) with:
+
+- **100% Apple Continuous Smooth Geometry** (`cornerSmoothing = 1.0`, SVG G2 clip-path + crisp inset stroke + native CSS `corner-shape: squircle`).
+- **Zero Hardcoded Tokens**: Every color, border, elevation, radius, duration, easing, and dimension resolves from global CSS custom properties (`--pk-*`).
+- **Primer-Style Slot Composability**: First-class `leadingVisual`, `trailingVisual`, `trailingAction`, `count`, and compound primitives (`ActionMenu`, `ActionList`, `Token`, `CounterLabel`, `FormField`, `DataTable`).
+- **Universal Dynamic Text (`@number-flow/react` + `MorphText`)**: Numeric values, percentages, prices, and counters smoothly roll digits with `NumberFlow`, while arbitrary plain strings (e.g. `TitleA` to `TitleB`) crossfade-morph across buttons, tokens, badges, counters, headings, selects, and tables.
+- **GitHub Octicons (`@primer/octicons-react`)** bound directly to `--pk-icon-*` sizing tokens.
+
+## Slot Composability Pattern
+
+All interactive and metadata primitives accept flexible visuals via `VisualSlot` (either an Octicon component like `FlameIcon` or any React element such as `<Avatar />`, `<Badge />`, or text prefixes):
+
+```tsx
+<Button
+  variant="brand"
+  depth
+  leadingVisual={RocketIcon}
+  trailingAction={ChevronRightIcon}
+  count={12}
+>
+  {dynamicTitle}
+</Button>
+
+<Token
+  text={label}
+  leadingVisual={<Avatar alt="BTC" fallback="B" size="xs" shape="circle" />}
+  trailingVisual={<CounterLabel count={votes} size="xs" />}
+  onRemove={() => removeTag(id)}
+/>
+```
+
+## Compound Menu Pattern (`ActionMenu` + `ActionList`)
+
+```tsx
+<ActionMenu>
+  <ActionMenu.Button variant="outline" leadingVisual={SlidersIcon}>
+    Actions
+  </ActionMenu.Button>
+  <ActionMenu.Overlay align="start">
+    <ActionList selectionVariant="single">
+      <ActionList.Item leadingVisual={CheckCircleIcon} selected>
+        Market Order
+      </ActionList.Item>
+      <ActionList.Divider />
+      <ActionList.Item variant="danger" leadingVisual={TrashIcon} trailingVisual="⌘⌫">
+        Cancel Orders
+      </ActionList.Item>
+    </ActionList>
+  </ActionMenu.Overlay>
+</ActionMenu>
+```
+
+## Story Playgrounds
+
+Explore **Playgrounds & Docs** in the sidebar to test live `Controls`, toggle Light/Dark mode and Odds Formats from the toolbar above, and trigger dynamic text transitions interactively.
+

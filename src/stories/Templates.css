@@ -1,0 +1,68 @@
+.pk-tpl-page {
+  min-block-size: 100%;
+  background: var(--pk-color-surface);
+  color: var(--pk-color-content-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.pk-tpl-main {
+  box-sizing: border-box;
+  max-inline-size: var(--pk-container-max-width);
+  inline-size: 100%;
+  margin-inline: auto;
+  padding: var(--pk-space-6) var(--pk-space-4);
+  display: grid;
+  gap: var(--pk-space-6);
+}
+
+.pk-tpl-main--two-col {
+  grid-template-columns: minmax(0, 1fr) var(--pk-ticket-width);
+  align-items: start;
+}
+
+.pk-tpl-main--three-col {
+  grid-template-columns: var(--pk-sidebar-width) minmax(0, 1fr) var(--pk-ticket-width);
+  align-items: start;
+}
+
+.pk-tpl-main--event {
+  grid-template-columns: minmax(0, 1fr) var(--pk-ticket-width);
+  align-items: start;
+}
+
+.pk-tpl-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-5);
+  min-inline-size: var(--pk-space-0);
+}
+
+.pk-tpl-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--pk-card-min-width), 1fr));
+  gap: var(--pk-space-4);
+}
+
+.pk-tpl-sticky-rail {
+  position: sticky;
+  inset-block-start: var(--pk-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-4);
+}
+
+.pk-tpl-panel {
+  padding: var(--pk-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-3);
+}
+
+@media (max-width: 64rem) {
+  .pk-tpl-main--three-col,
+  .pk-tpl-main--two-col,
+  .pk-tpl-main--event {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,15 @@
+.pk-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--pk-icon-current-size, var(--pk-icon-md));
+  block-size: var(--pk-icon-current-size, var(--pk-icon-md));
+  color: inherit;
+}
+
+.pk-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}

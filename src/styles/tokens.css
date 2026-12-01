@@ -1,0 +1,1293 @@
+/* ==========================================================================
+   PolyUI Design System Tokens (1:1 Polymarket US / PolyKit Architecture)
+   - Light & Dark Color Tokens (via color-scheme + [data-theme] / system fallback)
+   - Typography Scale (Inter Variable, Barlow Condensed / Instrument Sans Condensed, JetBrains Mono)
+   - Global Size, Spacing, Radius, Smooth-Curve 100%, Elevation & Motion Tokens
+   ========================================================================== */
+
+:root,
+:host {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  /* ------------------------------------------------------------------------
+     1. Raw Palette Tokens (Light & Dark Pairs)
+     ------------------------------------------------------------------------ */
+  /* Gray Solid */
+  --pk-raw-gray-50-light: #ffffff;
+  --pk-raw-gray-50-dark: #0c0e13;
+  --pk-raw-gray-100-solid-light: #f4f5f7;
+  --pk-raw-gray-100-solid-dark: #1c1f27;
+  --pk-raw-gray-200-solid-light: #e6e8ec;
+  --pk-raw-gray-200-solid-dark: #2d3037;
+  --pk-raw-gray-300-solid-light: #d4d7dc;
+  --pk-raw-gray-300-solid-dark: #45474e;
+  --pk-raw-gray-400-solid-light: #bfc3ca;
+  --pk-raw-gray-400-solid-dark: #62646a;
+  --pk-raw-gray-500-solid-light: #abb2bb;
+  --pk-raw-gray-500-solid-dark: #7d8189;
+  --pk-raw-gray-600-solid-light: #8b929b;
+  --pk-raw-gray-600-solid-dark: #999ea7;
+  --pk-raw-gray-700-solid-light: #6b727b;
+  --pk-raw-gray-700-solid-dark: #b6bbc4;
+  --pk-raw-gray-800-solid-light: #454a52;
+  --pk-raw-gray-800-solid-dark: #d2d4d9;
+  --pk-raw-gray-900-solid-light: #23272d;
+  --pk-raw-gray-900-solid-dark: #edeff1;
+  --pk-raw-gray-950-light: #000000;
+  --pk-raw-gray-950-dark: #ffffff;
+
+  /* Gray Alpha */
+  --pk-raw-gray-100-alpha-light: #00153f0b;
+  --pk-raw-gray-100-alpha-dark: #d0d8ff15;
+  --pk-raw-gray-200-alpha-light: #00123719;
+  --pk-raw-gray-200-alpha-dark: #e8edff27;
+  --pk-raw-gray-300-alpha-light: #0014332b;
+  --pk-raw-gray-300-alpha-dark: #f3f5ff3f;
+  --pk-raw-gray-400-alpha-light: #00102a40;
+  --pk-raw-gray-400-alpha-dark: #f6f9ff5e;
+  --pk-raw-gray-500-alpha-light: #00152e54;
+  --pk-raw-gray-500-alpha-dark: #eef4ff80;
+  --pk-raw-gray-600-alpha-light: #000f2174;
+  --pk-raw-gray-600-alpha-dark: #eef4ff9f;
+  --pk-raw-gray-700-alpha-light: #000c1c94;
+  --pk-raw-gray-700-alpha-dark: #f0f5ffbf;
+  --pk-raw-gray-800-alpha-light: #000711ba;
+  --pk-raw-gray-800-alpha-dark: #f9fbffd6;
+  --pk-raw-gray-900-alpha-light: #00050cdc;
+  --pk-raw-gray-900-alpha-dark: #fbfdfff0;
+
+  /* Brand (Polymarket Blue) */
+  --pk-raw-brand-50-light: #f4fcff;
+  --pk-raw-brand-50-dark: #020041;
+  --pk-raw-brand-100-light: #cadfff;
+  --pk-raw-brand-100-dark: #060071;
+  --pk-raw-brand-200-light: #a0c1ff;
+  --pk-raw-brand-200-dark: #0d00a8;
+  --pk-raw-brand-300-light: #76a2ff;
+  --pk-raw-brand-300-dark: #1020c9;
+  --pk-raw-brand-400-light: #4e7fff;
+  --pk-raw-brand-400-dark: #1e44e7;
+  --pk-raw-brand-500-light: #2e5cff;
+  --pk-raw-brand-500-dark: #3262ff;
+  --pk-raw-brand-600-light: #1c3fe2;
+  --pk-raw-brand-600-dark: #5485ff;
+  --pk-raw-brand-700-light: #0f1ac6;
+  --pk-raw-brand-700-dark: #7ba5ff;
+  --pk-raw-brand-800-light: #0c00a4;
+  --pk-raw-brand-800-dark: #a1c0ff;
+  --pk-raw-brand-900-light: #06006f;
+  --pk-raw-brand-900-dark: #c7daff;
+  --pk-raw-brand-950-light: #02003e;
+  --pk-raw-brand-950-dark: #f6feff;
+
+  /* Green (Yes / Positive) */
+  --pk-raw-green-50-light: #e4ffe9;
+  --pk-raw-green-50-dark: #001300;
+  --pk-raw-green-100-light: #cdf3d7;
+  --pk-raw-green-100-dark: #002900;
+  --pk-raw-green-200-light: #8fe5a5;
+  --pk-raw-green-200-dark: #004108;
+  --pk-raw-green-300-light: #3ad26d;
+  --pk-raw-green-300-dark: #005b15;
+  --pk-raw-green-400-light: #04af52;
+  --pk-raw-green-400-dark: #007723;
+  --pk-raw-green-500-light: #009c39;
+  --pk-raw-green-500-dark: #009431;
+  --pk-raw-green-600-light: #007e26;
+  --pk-raw-green-600-dark: #00ae4b;
+  --pk-raw-green-700-light: #006118;
+  --pk-raw-green-700-dark: #2dca65;
+  --pk-raw-green-800-light: #00450a;
+  --pk-raw-green-800-dark: #53e67f;
+  --pk-raw-green-900-light: #002a01;
+  --pk-raw-green-900-dark: #97eba9;
+  --pk-raw-green-950-light: #001200;
+  --pk-raw-green-950-dark: #dafbe2;
+
+  /* Red (No / Negative / Live) */
+  --pk-raw-red-50-light: #fff6f2;
+  --pk-raw-red-50-dark: #260000;
+  --pk-raw-red-100-light: #ffcfc6;
+  --pk-raw-red-100-dark: #480000;
+  --pk-raw-red-200-light: #ffa597;
+  --pk-raw-red-200-dark: #5d0101;
+  --pk-raw-red-300-light: #ff7464;
+  --pk-raw-red-300-dark: #950000;
+  --pk-raw-red-400-light: #fe3d33;
+  --pk-raw-red-400-dark: #bf0000;
+  --pk-raw-red-500-light: #df0c10;
+  --pk-raw-red-500-dark: #df0b10;
+  --pk-raw-red-600-light: #bc0000;
+  --pk-raw-red-600-dark: #fe3d32;
+  --pk-raw-red-700-light: #930000;
+  --pk-raw-red-700-dark: #ff7767;
+  --pk-raw-red-800-light: #6b0000;
+  --pk-raw-red-800-dark: #ffa89a;
+  --pk-raw-red-900-light: #460000;
+  --pk-raw-red-900-dark: #ffcfc5;
+  --pk-raw-red-950-light: #240000;
+  --pk-raw-red-950-dark: #fff8f4;
+
+  /* Yellow (Attention / Gold) */
+  --pk-raw-yellow-50-light: #fefce8;
+  --pk-raw-yellow-50-dark: #422006;
+  --pk-raw-yellow-100-light: #fef9c3;
+  --pk-raw-yellow-100-dark: #713f12;
+  --pk-raw-yellow-200-light: #fef08a;
+  --pk-raw-yellow-200-dark: #854d0e;
+  --pk-raw-yellow-300-light: #fde047;
+  --pk-raw-yellow-300-dark: #a16207;
+  --pk-raw-yellow-400-light: #facc15;
+  --pk-raw-yellow-400-dark: #ca8a04;
+  --pk-raw-yellow-500-light: #eab308;
+  --pk-raw-yellow-500-dark: #eab308;
+  --pk-raw-yellow-600-light: #ca8a04;
+  --pk-raw-yellow-600-dark: #facc15;
+  --pk-raw-yellow-700-light: #a16207;
+  --pk-raw-yellow-700-dark: #fde047;
+
+  /* Teal, Purple, Magenta, Orange & Crypto */
+  --pk-raw-teal-500-light: #0088a7;
+  --pk-raw-teal-500-dark: #0087a6;
+  --pk-raw-teal-600-light: #006d89;
+  --pk-raw-teal-600-dark: #00a1c1;
+  --pk-raw-purple-400-light: #aa5bf6;
+  --pk-raw-purple-400-dark: #7d25c2;
+  --pk-raw-purple-500-light: #8f3dd7;
+  --pk-raw-purple-500-dark: #9645df;
+  --pk-raw-purple-600-light: #781dbc;
+  --pk-raw-purple-600-dark: #af61fc;
+  --pk-raw-magenta-500-light: #bb2187;
+  --pk-raw-magenta-500-dark: #c62e91;
+  --pk-raw-orange-500-light: #d97706;
+  --pk-raw-orange-500-dark: #f59e0b;
+  --pk-raw-crypto-btc: #f7931a;
+
+  /* Borders, Overlays & Shadow Primitives */
+  --pk-raw-border-light-mode: #0000000f;
+  --pk-raw-border-light-dark: #ffffff1f;
+  --pk-raw-overlay-light: #00000066;
+  --pk-raw-overlay-dark: #00000099;
+  --pk-raw-hover-lighter-light: #ffffff1a;
+  --pk-raw-hover-lighter-dark: #ffffff1a;
+  --pk-raw-hover-darker-light: #0000000d;
+  --pk-raw-hover-darker-dark: #ffffff14;
+  --pk-raw-shadow-ui-light: #00000006;
+  --pk-raw-shadow-ui-dark: #0000001a;
+  --pk-raw-shadow-ui-heavy-light: #0000000a;
+  --pk-raw-shadow-ui-heavy-dark: #0000002e;
+  --pk-raw-shadow-dialog-light: #0000000d;
+  --pk-raw-shadow-dialog-dark: #00000066;
+
+  /* Fixed Constants */
+  --pk-color-fixed-white: #ffffff;
+  --pk-color-fixed-black: #000000;
+  --pk-color-transparent: transparent;
+  --pk-color-combo-stop-1: #808eef;
+  --pk-color-combo-stop-2: #c96bef;
+
+  /* ------------------------------------------------------------------------
+     2. Adaptive Palette Scales (Default Light, Overridden in Dark)
+     ------------------------------------------------------------------------ */
+  --pk-color-gray-50: var(--pk-raw-gray-50-light);
+  --pk-color-gray-50-solid: var(--pk-raw-gray-50-light);
+  --pk-color-gray-100: var(--pk-raw-gray-100-alpha-light);
+  --pk-color-gray-100-solid: var(--pk-raw-gray-100-solid-light);
+  --pk-color-gray-200: var(--pk-raw-gray-200-alpha-light);
+  --pk-color-gray-200-solid: var(--pk-raw-gray-200-solid-light);
+  --pk-color-gray-300: var(--pk-raw-gray-300-alpha-light);
+  --pk-color-gray-300-solid: var(--pk-raw-gray-300-solid-light);
+  --pk-color-gray-400: var(--pk-raw-gray-400-alpha-light);
+  --pk-color-gray-400-solid: var(--pk-raw-gray-400-solid-light);
+  --pk-color-gray-500: var(--pk-raw-gray-500-alpha-light);
+  --pk-color-gray-500-solid: var(--pk-raw-gray-500-solid-light);
+  --pk-color-gray-600: var(--pk-raw-gray-600-alpha-light);
+  --pk-color-gray-600-solid: var(--pk-raw-gray-600-solid-light);
+  --pk-color-gray-700: var(--pk-raw-gray-700-alpha-light);
+  --pk-color-gray-700-solid: var(--pk-raw-gray-700-solid-light);
+  --pk-color-gray-800: var(--pk-raw-gray-800-alpha-light);
+  --pk-color-gray-800-solid: var(--pk-raw-gray-800-solid-light);
+  --pk-color-gray-900: var(--pk-raw-gray-900-alpha-light);
+  --pk-color-gray-900-solid: var(--pk-raw-gray-900-solid-light);
+  --pk-color-gray-950: var(--pk-raw-gray-950-light);
+  --pk-color-gray-950-solid: var(--pk-raw-gray-950-light);
+
+  --pk-color-brand-50: var(--pk-raw-brand-50-light);
+  --pk-color-brand-100: var(--pk-raw-brand-100-light);
+  --pk-color-brand-200: var(--pk-raw-brand-200-light);
+  --pk-color-brand-300: var(--pk-raw-brand-300-light);
+  --pk-color-brand-400: var(--pk-raw-brand-400-light);
+  --pk-color-brand-500: var(--pk-raw-brand-500-light);
+  --pk-color-brand-600: var(--pk-raw-brand-600-light);
+  --pk-color-brand-700: var(--pk-raw-brand-700-light);
+  --pk-color-brand-800: var(--pk-raw-brand-800-light);
+  --pk-color-brand-900: var(--pk-raw-brand-900-light);
+  --pk-color-brand-950: var(--pk-raw-brand-950-light);
+
+  --pk-color-green-50: var(--pk-raw-green-50-light);
+  --pk-color-green-100: var(--pk-raw-green-100-light);
+  --pk-color-green-200: var(--pk-raw-green-200-light);
+  --pk-color-green-300: var(--pk-raw-green-300-light);
+  --pk-color-green-400: var(--pk-raw-green-400-light);
+  --pk-color-green-500: var(--pk-raw-green-500-light);
+  --pk-color-green-600: var(--pk-raw-green-600-light);
+  --pk-color-green-700: var(--pk-raw-green-700-light);
+  --pk-color-green-800: var(--pk-raw-green-800-light);
+  --pk-color-green-900: var(--pk-raw-green-900-light);
+  --pk-color-green-950: var(--pk-raw-green-950-light);
+
+  --pk-color-red-50: var(--pk-raw-red-50-light);
+  --pk-color-red-100: var(--pk-raw-red-100-light);
+  --pk-color-red-200: var(--pk-raw-red-200-light);
+  --pk-color-red-300: var(--pk-raw-red-300-light);
+  --pk-color-red-400: var(--pk-raw-red-400-light);
+  --pk-color-red-500: var(--pk-raw-red-500-light);
+  --pk-color-red-600: var(--pk-raw-red-600-light);
+  --pk-color-red-700: var(--pk-raw-red-700-light);
+  --pk-color-red-800: var(--pk-raw-red-800-light);
+  --pk-color-red-900: var(--pk-raw-red-900-light);
+  --pk-color-red-950: var(--pk-raw-red-950-light);
+
+  --pk-color-yellow-50: var(--pk-raw-yellow-50-light);
+  --pk-color-yellow-100: var(--pk-raw-yellow-100-light);
+  --pk-color-yellow-200: var(--pk-raw-yellow-200-light);
+  --pk-color-yellow-300: var(--pk-raw-yellow-300-light);
+  --pk-color-yellow-400: var(--pk-raw-yellow-400-light);
+  --pk-color-yellow-500: var(--pk-raw-yellow-500-light);
+  --pk-color-yellow-600: var(--pk-raw-yellow-600-light);
+  --pk-color-yellow-700: var(--pk-raw-yellow-700-light);
+
+  --pk-color-teal-500: var(--pk-raw-teal-500-light);
+  --pk-color-teal-600: var(--pk-raw-teal-600-light);
+  --pk-color-purple-400: var(--pk-raw-purple-400-light);
+  --pk-color-purple-500: var(--pk-raw-purple-500-light);
+  --pk-color-purple-600: var(--pk-raw-purple-600-light);
+  --pk-color-magenta-500: var(--pk-raw-magenta-500-light);
+  --pk-color-orange-500: var(--pk-raw-orange-500-light);
+
+  --pk-color-border-light: var(--pk-raw-border-light-mode);
+  --pk-color-overlay: var(--pk-raw-overlay-light);
+  --pk-color-hover-overlay-lighter: var(--pk-raw-hover-lighter-light);
+  --pk-color-hover-overlay-darker: var(--pk-raw-hover-darker-light);
+  --pk-color-shadow-ui: var(--pk-raw-shadow-ui-light);
+  --pk-color-shadow-ui-heavy: var(--pk-raw-shadow-ui-heavy-light);
+  --pk-color-shadow-dialog: var(--pk-raw-shadow-dialog-light);
+  --pk-color-elevated: var(--pk-color-gray-50-solid);
+  --pk-color-elevated-light: var(--pk-color-gray-50-solid);
+  --pk-color-grouped-elevated: var(--pk-color-gray-100-solid);
+  --pk-color-border-elevated: var(--pk-color-gray-200);
+  --pk-color-border-elevated-solid: var(--pk-color-gray-200-solid);
+  --pk-color-brand-subtle: var(--pk-color-brand-50);
+  --pk-color-green-subtle: var(--pk-color-green-50);
+  --pk-color-red-subtle: var(--pk-color-red-50);
+  --pk-color-yellow-subtle: var(--pk-color-yellow-50);
+  --pk-color-content-accent-green: var(--pk-color-green-600);
+  --pk-color-buttons-primary: var(--pk-color-gray-900-solid);
+  --pk-color-buttons-label: var(--pk-color-fixed-white);
+  --pk-color-button-border-light: var(--pk-color-fixed-black);
+  --pk-button-border-light-amount: 6%;
+  --pk-hover-darker-amount: 5%;
+  --pk-hover-lighter-amount: 10%;
+  --pk-shadow-ring-opacity: 0.06;
+  --pk-shadow-blur-opacity: 0.06;
+
+  /* ------------------------------------------------------------------------
+     3. Semantic Color Tokens (Shared Across Themes)
+     ------------------------------------------------------------------------ */
+  --pk-color-surface: var(--pk-color-gray-50-solid);
+  --pk-color-grouped: var(--pk-color-gray-100-solid);
+  --pk-color-grouped-light: var(--pk-color-gray-100);
+  --pk-color-inverted: var(--pk-color-gray-900-solid);
+  --pk-color-inverted-secondary: var(--pk-color-gray-800-solid);
+
+  --pk-color-border: var(--pk-color-gray-200);
+  --pk-color-border-solid: var(--pk-color-gray-200-solid);
+  --pk-color-border-strong: var(--pk-color-gray-300);
+
+  --pk-color-content-primary: var(--pk-color-gray-900);
+  --pk-color-content-primary-solid: var(--pk-color-gray-900-solid);
+  --pk-color-content-secondary: var(--pk-color-gray-700);
+  --pk-color-content-secondary-solid: var(--pk-color-gray-700-solid);
+  --pk-color-content-tertiary: var(--pk-color-gray-600);
+  --pk-color-content-tertiary-solid: var(--pk-color-gray-600-solid);
+  --pk-color-content-quaternary: var(--pk-color-gray-400);
+  --pk-color-content-quaternary-solid: var(--pk-color-gray-400-solid);
+  --pk-color-content-disabled: var(--pk-color-gray-500);
+  --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
+  --pk-color-content-inverted: var(--pk-color-gray-50);
+  --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+  --pk-color-content-on-media: #ffffffb3;
+
+  --pk-color-brand-strong: var(--pk-color-brand-700);
+  --pk-color-green-strong: var(--pk-color-green-700);
+  --pk-color-red-strong: var(--pk-color-red-600);
+  --pk-color-yellow-strong: var(--pk-color-yellow-600);
+
+  --pk-color-content-accent-brand: var(--pk-color-brand-500);
+  --pk-color-content-accent-red: var(--pk-color-red-500);
+  --pk-color-content-accent-yellow: var(--pk-color-yellow-500);
+
+  --pk-color-buttons-brand: var(--pk-color-brand-500);
+  --pk-color-buttons-critical: var(--pk-color-red-500);
+  --pk-color-buttons-secondary: var(--pk-color-gray-50-solid);
+  --pk-color-buttons-primary-label: var(--pk-color-gray-50-solid);
+  --pk-color-buttons-yes: var(--pk-color-green-600);
+  --pk-color-buttons-no: var(--pk-color-red-600);
+  --pk-color-button-3d-overlay: #00000026;
+  --pk-color-focus-ring-alpha: 25%;
+  --pk-color-focus-ring: color-mix(in srgb, var(--pk-color-brand-500) 35%, transparent);
+
+  /* OrderBook Depth & Chart Series */
+  --pk-color-orderbook-ask-fill: color-mix(in srgb, var(--pk-color-red-500) 11%, transparent);
+  --pk-color-orderbook-bid-fill: color-mix(in srgb, var(--pk-color-green-600) 11%, transparent);
+  --pk-color-crypto-surface-tint: color-mix(in srgb, var(--pk-raw-crypto-btc) 7%, var(--pk-color-elevated));
+  --pk-color-chart-1: var(--pk-color-brand-500);
+  --pk-color-chart-2: var(--pk-color-purple-500);
+  --pk-color-chart-3: var(--pk-color-teal-500);
+  --pk-color-chart-4: var(--pk-color-yellow-500);
+  --pk-color-chart-5: var(--pk-color-orange-500);
+  --pk-color-chart-yes: var(--pk-color-green-600);
+  --pk-color-chart-no: var(--pk-color-red-500);
+  --pk-color-chart-crypto: var(--pk-raw-crypto-btc);
+  --pk-color-chart-grid: var(--pk-color-border-light);
+
+  /* ------------------------------------------------------------------------
+     4. Typography Tokens (All rem / unitless)
+     ------------------------------------------------------------------------ */
+  --pk-font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pk-font-condensed: 'Barlow Condensed', 'Instrument Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pk-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --pk-inter-features: 'cv02', 'cv07', 'ss04', 'cv15', 'calt';
+  --pk-condensed-features: 'case', 'cv09';
+
+  --pk-font-weight-regular: 480;
+  --pk-font-weight-medium: 500;
+  --pk-font-weight-strong: 580;
+  --pk-font-weight-semibold: 600;
+  --pk-font-weight-condensed: 700;
+
+  /* Sizes */
+  --pk-text-display-4-size: 2.5rem;
+  /* 40px */
+  --pk-text-heading-1-size: 2rem;
+  /* 32px */
+  --pk-text-heading-2-size: 1.5rem;
+  /* 24px */
+  --pk-text-heading-3-size: 1.25rem;
+  /* 20px */
+  --pk-text-body-1-size: 1rem;
+  /* 16px */
+  --pk-text-body-2-size: 0.9375rem;
+  /* 15px */
+  --pk-text-body-3-size: 0.875rem;
+  /* 14px */
+  --pk-text-body-4-size: 0.8125rem;
+  /* 13px */
+  --pk-text-caption-1-size: 0.75rem;
+  /* 12px */
+  --pk-text-caption-2-size: 0.6875rem;
+  /* 11px */
+
+  /* Unitless Line Heights */
+  --pk-leading-condensed: 1;
+  --pk-leading-tight: 1.1667;
+  --pk-leading-snug: 1.2;
+  --pk-leading-compact: 1.2308;
+  --pk-leading-body-2: 1.3333;
+  --pk-leading-body-1: 1.375;
+  --pk-leading-body-3: 1.4286;
+  --pk-leading-relaxed: 1.5;
+
+  /* Letter Spacing */
+  --pk-tracking-display-4: 0rem;
+  --pk-tracking-heading-1-condensed: 0.01875rem;
+  --pk-tracking-heading-2-condensed: 0.00625rem;
+  --pk-tracking-heading-3-condensed: 0.0125rem;
+  --pk-tracking-heading-2-strong: -0.01875rem;
+  --pk-tracking-heading-3-strong: -0.0125rem;
+  --pk-tracking-body-1: -0.01rem;
+  --pk-tracking-body-2: -0.00625rem;
+  --pk-tracking-body-3: -0.00625rem;
+  --pk-tracking-body-4: -0.00375rem;
+  --pk-tracking-caption-condensed: 0.009375rem;
+  --pk-tracking-normal: 0rem;
+
+  /* ------------------------------------------------------------------------
+     5. Size & Spacing Scale (Strict Zero Hardcode Token Registry)
+     ------------------------------------------------------------------------ */
+  --pk-space-0: 0rem;
+  --pk-space-px: 0.0625rem;
+  /* 1px */
+  --pk-space-0-5: 0.125rem;
+  /* 2px */
+  --pk-space-1: 0.25rem;
+  /* 4px */
+  --pk-space-1-5: 0.375rem;
+  /* 6px */
+  --pk-space-2: 0.5rem;
+  /* 8px */
+  --pk-space-2-5: 0.625rem;
+  /* 10px */
+  --pk-space-3: 0.75rem;
+  /* 12px */
+  --pk-space-3-5: 0.875rem;
+  /* 14px */
+  --pk-space-4: 1rem;
+  /* 16px */
+  --pk-space-5: 1.25rem;
+  /* 20px */
+  --pk-space-6: 1.5rem;
+  /* 24px */
+  --pk-space-7: 1.75rem;
+  /* 28px */
+  --pk-space-8: 2rem;
+  /* 32px */
+  --pk-space-9: 2.25rem;
+  /* 36px */
+  --pk-space-10: 2.5rem;
+  /* 40px */
+  --pk-space-11: 2.75rem;
+  /* 44px */
+  --pk-space-12: 3rem;
+  /* 48px */
+  --pk-space-14: 3.5rem;
+  /* 56px */
+  --pk-space-15: 3.75rem;
+  /* 60px */
+  --pk-space-16: 4rem;
+  /* 64px */
+  --pk-space-18: 4.5rem;
+  /* 72px */
+  --pk-space-20: 5rem;
+  /* 80px */
+  --pk-space-24: 6rem;
+  /* 96px */
+  --pk-space-30: 7.5rem;
+  /* 120px */
+
+  /* Control Heights */
+  --pk-control-2xs: 1.25rem;
+  /* 20px */
+  --pk-control-xs: 1.5rem;
+  /* 24px */
+  --pk-control-sm: 1.75rem;
+  /* 28px */
+  --pk-control-md: 2rem;
+  /* 32px */
+  --pk-control-lg: 2.25rem;
+  /* 36px */
+  --pk-control-xl: 2.5rem;
+  /* 40px */
+  --pk-control-2xl: 3rem;
+  /* 48px */
+  --pk-control-touch: 2.75rem;
+  /* 44px minimum accessible hit target */
+
+  /* Icon Sizes (Octicons) */
+  --pk-icon-2xs: 0.625rem;
+  /* 10px */
+  --pk-icon-xs: 0.75rem;
+  /* 12px */
+  --pk-icon-sm: 0.875rem;
+  /* 14px */
+  --pk-icon-md: 1rem;
+  /* 16px */
+  --pk-icon-lg: 1.25rem;
+  /* 20px */
+  --pk-icon-xl: 1.5rem;
+  /* 24px */
+
+  /* Avatar & Thumbnail Sizes */
+  --pk-avatar-xs: 1.25rem;
+  /* 20px */
+  --pk-avatar-sm: 1.5rem;
+  /* 24px */
+  --pk-avatar-md: 2rem;
+  /* 32px */
+  --pk-avatar-lg: 2.5rem;
+  /* 40px */
+  --pk-avatar-xl: 3rem;
+  /* 48px */
+  --pk-avatar-2xl: 3.5rem;
+  /* 56px */
+
+  /* Borders & Focus */
+  --pk-border-width-0: 0rem;
+  --pk-border-width-default: 0.0625rem;
+  /* 1px */
+  --pk-border-width-thick: 0.125rem;
+  /* 2px */
+  --pk-border-width-depth-sm: 0.125rem;
+  /* 2px */
+  --pk-border-width-depth: 0.1875rem;
+  /* 3px */
+  --pk-border-width-depth-lg: 0.25rem;
+  /* 4px */
+  --pk-focus-ring-width: 0.25rem;
+  /* 4px */
+  --pk-focus-outline-width: 0.125rem;
+  /* 2px */
+  --pk-focus-outline-offset: 0.125rem;
+  /* 2px */
+
+  /* Component Layout Dimensions */
+  --pk-container-max-width: 82.5rem;
+  /* 1320px */
+  --pk-container-shell-width: 80.8125rem;
+  /* 1293px */
+  --pk-navbar-top-height: 3.625rem;
+  /* 58px */
+  --pk-navbar-cat-height: 3rem;
+  /* 48px */
+  --pk-navbar-total-height: 6.625rem;
+  /* 106px */
+  --pk-mobile-nav-height: 4.375rem;
+  /* 70px */
+  --pk-sidebar-width: 11.25rem;
+  /* 180px */
+  --pk-sidebar-rail-width: 11.875rem;
+  /* 190px */
+  --pk-ticket-width: 21.875rem;
+  /* 350px */
+  --pk-rail-width: 25.25rem;
+  /* 404px */
+  --pk-popover-min-width: 12rem;
+  /* 192px */
+  --pk-popover-menu-width: 14.5rem;
+  /* 232px */
+  --pk-popover-search-width: 24.25rem;
+  /* 388px */
+  --pk-popover-max-width: 17.5rem;
+  /* 280px */
+  --pk-popover-max-height: min(calc(100dvh - var(--pk-space-16)), 40rem);
+  --pk-modal-width-sm: 24rem;
+  /* 384px */
+  --pk-modal-width-md: 26.25rem;
+  /* 420px */
+  --pk-modal-width-lg: 48rem;
+  /* 768px */
+  --pk-modal-width-xl: 64rem;
+  /* 1024px */
+  --pk-modal-max-height: calc(100dvh - var(--pk-space-12));
+  --pk-drawer-width: 26rem;
+  /* 416px */
+  --pk-toast-width: 22rem;
+  /* 352px */
+  --pk-search-input-width: 21.25rem;
+  /* 340px */
+  --pk-search-row-height: 3.875rem;
+  /* 62px */
+  --pk-outcome-btn-min-width: 6.25rem;
+  /* 100px */
+  --pk-outcome-btn-width: 7.5rem;
+  /* 120px */
+  --pk-orderbook-row-height: 2.25rem;
+  /* 36px */
+  --pk-orderbook-list-height: 16.5rem;
+  /* 264px */
+  --pk-accordion-trigger-height: 3.375rem;
+  /* 54px */
+  --pk-accordion-height: var(--pk-accordion-trigger-height);
+  --pk-tab-height-sm: 2.5rem;
+  /* 40px */
+  --pk-tab-height-md: 2.8125rem;
+  /* 45px */
+  --pk-tabs-height-sm: var(--pk-tab-height-sm);
+  --pk-tabs-height-md: var(--pk-tab-height-md);
+  --pk-segment-height-sm: 1.75rem;
+  /* 28px */
+  --pk-segment-height-md: 2.125rem;
+  /* 34px */
+  --pk-segmented-height-sm: var(--pk-segment-height-sm);
+  --pk-segmented-height-md: var(--pk-segment-height-md);
+  --pk-sidebar-item-height: var(--pk-control-md);
+  --pk-spread-cell-width: 4.5rem;
+  /* 72px */
+  --pk-table-cell-padding-x: var(--pk-space-3-5);
+  --pk-table-cell-padding-y: var(--pk-space-2-5);
+  --pk-game-card-width: 9.75rem;
+  /* 156px */
+  --pk-game-card-width-sm: 8rem;
+  /* 128px */
+  --pk-game-card-height: 4.25rem;
+  /* 68px */
+  --pk-card-featured-height: 12.375rem;
+  /* 198px */
+  --pk-card-hero-height: 21rem;
+  /* 336px */
+  --pk-chat-list-height: 14rem;
+  /* 224px */
+  --pk-chat-max-height: var(--pk-chat-list-height);
+  --pk-chat-fade-height: 2.75rem;
+  /* 44px */
+  --pk-countdown-ring-size: 2.75rem;
+  /* 44px */
+  --pk-chart-height-sm: 8.75rem;
+  /* 140px */
+  --pk-chart-height-md: 15.5rem;
+  /* 248px */
+  --pk-chart-height-lg: 19rem;
+  /* 304px */
+  --pk-prob-bar-height: 0.125rem;
+  /* 2px */
+  --pk-progress-bar-height: 0.375rem;
+  /* 6px */
+  --pk-switch-width: 2.75rem;
+  /* 44px */
+  --pk-switch-height: 1.5rem;
+  /* 24px */
+  --pk-switch-thumb-size: 1.125rem;
+  /* 18px */
+  --pk-checkbox-size: 1.25rem;
+  /* 20px */
+  --pk-slider-track-height: 0.375rem;
+  /* 6px */
+  --pk-slider-thumb-size: 1.125rem;
+  /* 18px */
+  --pk-spinner-sm: 1rem;
+  /* 16px */
+  --pk-spinner-md: 1.25rem;
+  /* 20px */
+  --pk-spinner-lg: 2rem;
+  /* 32px */
+  --pk-live-dot-size: 0.375rem;
+  /* 6px */
+  --pk-nav-underline-height: 0.125rem;
+  /* 2px */
+  --pk-timeline-dot-size: 1rem;
+  /* 16px */
+  --pk-timeline-node-size: 1.25rem;
+  /* 20px */
+  --pk-timeline-dot-sm: 0.5rem;
+  /* 8px */
+  --pk-timeline-line-width: 0.125rem;
+  /* 2px */
+  --pk-card-min-width: 17.5rem;
+  /* 280px */
+  --pk-tooltip-max-width: 18rem;
+  /* 288px */
+  --pk-negative-depth: -0.125rem;
+  /* -2px */
+  --pk-negative-space-1: -0.25rem;
+  /* -4px */
+  --pk-chart-grid-stroke: 1;
+  --pk-chart-ring-stroke: 2.5;
+
+  /* Opacities & Interactive Scales */
+  --pk-opacity-disabled: 0.45;
+  --pk-opacity-subtle: 0.92;
+  --pk-opacity-muted: 0.6;
+  --pk-opacity-ping: 0.6;
+  --pk-scale-press: 0.94;
+  --pk-scale-press-subtle: 0.97;
+  --pk-scale-popover-enter: 0.96;
+  --pk-scale-thumb-hover: 1.08;
+  --pk-scale-thumb-press: 0.85;
+  --pk-scale-thumb-unchecked: 0.84;
+  --pk-scale-currency-symbol: 0.775em;
+  --pk-space-currency-gap: 0.04em;
+  --pk-offset-condensed-optical: 0;
+  --pk-blur-morph: 0.125rem;
+  /* 2px */
+  --pk-text-shift-y: 35%;
+  --pk-menu-offset: var(--pk-space-1-5);
+  --pk-scale-capsule-squish-y: 0.82;
+  --pk-scale-capsule-squish-x: 1.06;
+  --pk-scale-ping-min: 0.001;
+  --pk-scale-ping-max: 3.75;
+  --pk-space-0-75: 0.1875rem;
+  /* 3px */
+  --pk-border-width-checkbox: 0.09375rem;
+  /* 1.5px */
+  --pk-segment-height-xs: 1.375rem;
+  /* 22px */
+  --pk-segmented-height-xs: var(--pk-segment-height-xs);
+
+  /* ------------------------------------------------------------------------
+     6. Apple Smooth-Curve 100% & Radii Scale
+     ------------------------------------------------------------------------ */
+  --pk-corner-smoothing: 1;
+  --pk-radius-no: 0rem;
+  --pk-radius-5xs: 0.125rem;
+  /* 2px */
+  --pk-radius-4xs: 0.25rem;
+  /* 4px */
+  --pk-radius-3xs: 0.375rem;
+  /* 6px */
+  --pk-radius-2xs: 0.5rem;
+  /* 8px */
+  --pk-radius-xs: 0.625rem;
+  /* 10px */
+  --pk-radius-sm: 0.75rem;
+  /* 12px */
+  --pk-radius-sm-h: 0.875rem;
+  /* 14px */
+  --pk-radius-md: 1rem;
+  /* 16px */
+  --pk-radius-lg: 1.25rem;
+  /* 20px */
+  --pk-radius-xl: 1.5rem;
+  /* 24px */
+  --pk-radius-2xl: 2rem;
+  /* 32px */
+  --pk-radius-max: 62.4375rem;
+  /* 999px */
+
+  /* ------------------------------------------------------------------------
+     7. Elevation & Shadow Tokens
+     ------------------------------------------------------------------------ */
+  --pk-shadow-flat: inset 0 0 0 var(--pk-border-width-default) var(--pk-color-border);
+  --pk-shadow-minimal-soft:
+    0 0 0 var(--pk-border-width-default) var(--pk-color-border-light),
+    0 0.125rem 0.375rem -0.03125rem var(--pk-color-shadow-ui),
+    0 0.125rem 0.625rem 0 var(--pk-color-shadow-ui);
+  --pk-shadow-minimal:
+    0 0 0 var(--pk-border-width-default) color-mix(in srgb, var(--pk-color-content-primary-solid) 8%, transparent),
+    0 0.0625rem 0.0625rem -0.03125rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity)),
+    0 0.1875rem 0.1875rem -0.09375rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity));
+  --pk-shadow-middle:
+    0 0 0 var(--pk-border-width-default) color-mix(in srgb, var(--pk-color-content-primary-solid) 10%, transparent),
+    0 0.0625rem 0.0625rem -0.03125rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity)),
+    0 0.1875rem 0.1875rem -0.09375rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity)),
+    0 0.375rem 0.375rem -0.1875rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity));
+  --pk-shadow-strong:
+    0 0 0 var(--pk-border-width-default) var(--pk-color-border-light),
+    0 0.0625rem 0.0625rem -0.03125rem var(--pk-color-shadow-ui),
+    0 0.1875rem 0.1875rem -0.09375rem var(--pk-color-shadow-ui),
+    0 0.375rem 0.875rem -0.1875rem var(--pk-color-shadow-ui),
+    0 1.25rem 1rem -0.625rem var(--pk-color-shadow-ui),
+    0 0.3125rem 1.5rem 0 var(--pk-color-shadow-ui-heavy);
+  --pk-shadow-dialog:
+    0 0.25rem 2.5rem 0 var(--pk-color-shadow-dialog),
+    0 0.25rem 1.5rem 0 var(--pk-color-shadow-dialog),
+    0 0.125rem 0.75rem 0 var(--pk-color-shadow-dialog),
+    0 0 0 var(--pk-border-width-default) var(--pk-color-border-light);
+  --pk-shadow-minimal-soft-drop:
+    0 0.125rem 0.375rem -0.03125rem var(--pk-color-shadow-ui),
+    0 0.125rem 0.625rem 0 var(--pk-color-shadow-ui);
+  --pk-shadow-minimal-drop:
+    0 0.0625rem 0.0625rem -0.03125rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity)),
+    0 0.1875rem 0.1875rem -0.09375rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity));
+  --pk-shadow-middle-drop:
+    0 0.0625rem 0.0625rem -0.03125rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity)),
+    0 0.1875rem 0.1875rem -0.09375rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity)),
+    0 0.375rem 0.375rem -0.1875rem rgba(0, 0, 0, var(--pk-shadow-blur-opacity));
+  --pk-shadow-strong-drop:
+    0 0.0625rem 0.0625rem -0.03125rem var(--pk-color-shadow-ui),
+    0 0.1875rem 0.1875rem -0.09375rem var(--pk-color-shadow-ui),
+    0 0.375rem 0.875rem -0.1875rem var(--pk-color-shadow-ui),
+    0 1.25rem 1rem -0.625rem var(--pk-color-shadow-ui),
+    0 0.3125rem 1.5rem 0 var(--pk-color-shadow-ui-heavy);
+  --pk-shadow-dialog-drop:
+    0 0.25rem 2.5rem 0 var(--pk-color-shadow-dialog),
+    0 0.25rem 1.5rem 0 var(--pk-color-shadow-dialog),
+    0 0.125rem 0.75rem 0 var(--pk-color-shadow-dialog);
+
+  /* ------------------------------------------------------------------------
+     8. Motion & Physics Easing Tokens
+     ------------------------------------------------------------------------ */
+  --pk-duration-micro: 0.05s;
+  --pk-duration-instant: 0.1s;
+  --pk-duration-fast: 0.15s;
+  --pk-duration-normal: 0.22s;
+  --pk-duration-spring: 0.3s;
+  --pk-duration-check: 0.3s;
+  --pk-duration-morph: 0.38s;
+  --pk-duration-slow: 0.5s;
+  --pk-duration-spin: 1s;
+  --pk-duration-ping: 1.5s;
+  --pk-duration-skeleton: 1.5s;
+  --pk-duration-pulse: 2s;
+
+  --pk-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --pk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --pk-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --pk-ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
+  --pk-ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --pk-ease-rise: cubic-bezier(0.18, 1.25, 0.32, 1);
+  --pk-ease-expand: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ------------------------------------------------------------------------
+     9. Layering (Z-Index)
+     ------------------------------------------------------------------------ */
+  --pk-z-base: 1;
+  --pk-z-sticky: 20;
+  --pk-z-header: 30;
+  --pk-z-floating: 90;
+  --pk-z-overlay: 100;
+  --pk-z-popup: 110;
+  --pk-z-toast: 120;
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+
+  :root,
+  :host {
+    --pk-ease-spring: linear(0, 0.062, 0.199, 0.362, 0.521, 0.659, 0.771, 0.856, 0.918, 0.96, 0.987,
+        1.003, 1.011, 1.014, 1.015, 1.013, 1.011, 1.008, 1.006, 1.004, 1.003,
+        1.002, 1.001, 1, 1);
+    --pk-ease-rise: linear(0, 0.046, 0.161, 0.312, 0.474, 0.629, 0.766, 0.88, 0.967, 1.029, 1.068,
+        1.089, 1.095, 1.091, 1.08, 1.066, 1.051, 1.036, 1.023, 1.012, 1.003,
+        0.997, 0.994, 0.992, 1);
+    --pk-ease-expand: linear(0, 0.059, 0.184, 0.327, 0.462, 0.58, 0.679, 0.757, 0.819, 0.866, 0.901,
+        0.928, 0.948, 0.963, 0.973, 0.981, 0.987, 0.991, 0.994, 0.996, 0.997,
+        0.998, 0.999, 1, 1);
+  }
+}
+
+/* ==========================================================================
+   Dark Theme Overrides (System Dark or Explicit [data-theme="dark"] / .dark)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not(.light) {
+    --pk-color-gray-50: var(--pk-raw-gray-50-dark);
+    --pk-color-gray-50-solid: var(--pk-raw-gray-50-dark);
+    --pk-color-gray-100: var(--pk-raw-gray-100-alpha-dark);
+    --pk-color-gray-100-solid: var(--pk-raw-gray-100-solid-dark);
+    --pk-color-gray-200: var(--pk-raw-gray-200-alpha-dark);
+    --pk-color-gray-200-solid: var(--pk-raw-gray-200-solid-dark);
+    --pk-color-gray-300: var(--pk-raw-gray-300-alpha-dark);
+    --pk-color-gray-300-solid: var(--pk-raw-gray-300-solid-dark);
+    --pk-color-gray-400: var(--pk-raw-gray-400-alpha-dark);
+    --pk-color-gray-400-solid: var(--pk-raw-gray-400-solid-dark);
+    --pk-color-gray-500: var(--pk-raw-gray-500-alpha-dark);
+    --pk-color-gray-500-solid: var(--pk-raw-gray-500-solid-dark);
+    --pk-color-gray-600: var(--pk-raw-gray-600-alpha-dark);
+    --pk-color-gray-600-solid: var(--pk-raw-gray-600-solid-dark);
+    --pk-color-gray-700: var(--pk-raw-gray-700-alpha-dark);
+    --pk-color-gray-700-solid: var(--pk-raw-gray-700-solid-dark);
+    --pk-color-gray-800: var(--pk-raw-gray-800-alpha-dark);
+    --pk-color-gray-800-solid: var(--pk-raw-gray-800-solid-dark);
+    --pk-color-gray-900: var(--pk-raw-gray-900-alpha-dark);
+    --pk-color-gray-900-solid: var(--pk-raw-gray-900-solid-dark);
+    --pk-color-gray-950: var(--pk-raw-gray-950-dark);
+    --pk-color-gray-950-solid: var(--pk-raw-gray-950-dark);
+
+    --pk-color-brand-50: var(--pk-raw-brand-50-dark);
+    --pk-color-brand-100: var(--pk-raw-brand-100-dark);
+    --pk-color-brand-200: var(--pk-raw-brand-200-dark);
+    --pk-color-brand-300: var(--pk-raw-brand-300-dark);
+    --pk-color-brand-400: var(--pk-raw-brand-400-dark);
+    --pk-color-brand-500: var(--pk-raw-brand-500-dark);
+    --pk-color-brand-600: var(--pk-raw-brand-600-dark);
+    --pk-color-brand-700: var(--pk-raw-brand-700-dark);
+    --pk-color-brand-800: var(--pk-raw-brand-800-dark);
+    --pk-color-brand-900: var(--pk-raw-brand-900-dark);
+    --pk-color-brand-950: var(--pk-raw-brand-950-dark);
+
+    --pk-color-green-50: var(--pk-raw-green-50-dark);
+    --pk-color-green-100: var(--pk-raw-green-100-dark);
+    --pk-color-green-200: var(--pk-raw-green-200-dark);
+    --pk-color-green-300: var(--pk-raw-green-300-dark);
+    --pk-color-green-400: var(--pk-raw-green-400-dark);
+    --pk-color-green-500: var(--pk-raw-green-500-dark);
+    --pk-color-green-600: var(--pk-raw-green-600-dark);
+    --pk-color-green-700: var(--pk-raw-green-700-dark);
+    --pk-color-green-800: var(--pk-raw-green-800-dark);
+    --pk-color-green-900: var(--pk-raw-green-900-dark);
+    --pk-color-green-950: var(--pk-raw-green-950-dark);
+
+    --pk-color-red-50: var(--pk-raw-red-50-dark);
+    --pk-color-red-100: var(--pk-raw-red-100-dark);
+    --pk-color-red-200: var(--pk-raw-red-200-dark);
+    --pk-color-red-300: var(--pk-raw-red-300-dark);
+    --pk-color-red-400: var(--pk-raw-red-400-dark);
+    --pk-color-red-500: var(--pk-raw-red-500-dark);
+    --pk-color-red-600: var(--pk-raw-red-600-dark);
+    --pk-color-red-700: var(--pk-raw-red-700-dark);
+    --pk-color-red-800: var(--pk-raw-red-800-dark);
+    --pk-color-red-900: var(--pk-raw-red-900-dark);
+    --pk-color-red-950: var(--pk-raw-red-950-dark);
+
+    --pk-color-yellow-50: var(--pk-raw-yellow-50-dark);
+    --pk-color-yellow-100: var(--pk-raw-yellow-100-dark);
+    --pk-color-yellow-200: var(--pk-raw-yellow-200-dark);
+    --pk-color-yellow-300: var(--pk-raw-yellow-300-dark);
+    --pk-color-yellow-400: var(--pk-raw-yellow-400-dark);
+    --pk-color-yellow-500: var(--pk-raw-yellow-500-dark);
+    --pk-color-yellow-600: var(--pk-raw-yellow-600-dark);
+    --pk-color-yellow-700: var(--pk-raw-yellow-700-dark);
+
+    --pk-color-teal-500: var(--pk-raw-teal-500-dark);
+    --pk-color-teal-600: var(--pk-raw-teal-600-dark);
+    --pk-color-purple-400: var(--pk-raw-purple-400-dark);
+    --pk-color-purple-500: var(--pk-raw-purple-500-dark);
+    --pk-color-purple-600: var(--pk-raw-purple-600-dark);
+    --pk-color-magenta-500: var(--pk-raw-magenta-500-dark);
+    --pk-color-orange-500: var(--pk-raw-orange-500-dark);
+
+    --pk-color-border-light: var(--pk-raw-border-light-dark);
+    --pk-color-overlay: var(--pk-raw-overlay-dark);
+    --pk-color-hover-overlay-lighter: var(--pk-raw-hover-lighter-dark);
+    --pk-color-hover-overlay-darker: var(--pk-raw-hover-darker-dark);
+    --pk-color-shadow-ui: var(--pk-raw-shadow-ui-dark);
+    --pk-color-shadow-ui-heavy: var(--pk-raw-shadow-ui-heavy-dark);
+    --pk-color-shadow-dialog: var(--pk-raw-shadow-dialog-dark);
+    --pk-color-elevated: var(--pk-color-gray-100-solid);
+    --pk-color-elevated-light: var(--pk-color-gray-100);
+    --pk-color-grouped-elevated: var(--pk-color-gray-200-solid);
+    --pk-color-border-elevated: var(--pk-color-gray-300);
+    --pk-color-border-elevated-solid: var(--pk-color-gray-300-solid);
+    --pk-color-brand-subtle: color-mix(in srgb, var(--pk-color-brand-500) 18%, var(--pk-color-elevated));
+    --pk-color-green-subtle: color-mix(in srgb, var(--pk-color-green-500) 18%, var(--pk-color-elevated));
+    --pk-color-red-subtle: color-mix(in srgb, var(--pk-color-red-500) 18%, var(--pk-color-elevated));
+    --pk-color-yellow-subtle: color-mix(in srgb, var(--pk-color-yellow-500) 18%, var(--pk-color-elevated));
+    --pk-color-surface: var(--pk-color-gray-50-solid);
+    --pk-color-grouped: var(--pk-color-gray-100-solid);
+    --pk-color-grouped-light: var(--pk-color-gray-100);
+    --pk-color-inverted: var(--pk-color-gray-900-solid);
+    --pk-color-inverted-secondary: var(--pk-color-gray-800-solid);
+    --pk-color-border: var(--pk-color-gray-200);
+    --pk-color-border-solid: var(--pk-color-gray-200-solid);
+    --pk-color-border-strong: var(--pk-color-gray-300);
+    --pk-color-content-primary: var(--pk-color-gray-900);
+    --pk-color-content-primary-solid: var(--pk-color-gray-900-solid);
+    --pk-color-content-secondary: var(--pk-color-gray-700);
+    --pk-color-content-secondary-solid: var(--pk-color-gray-700-solid);
+    --pk-color-content-tertiary: var(--pk-color-gray-600);
+    --pk-color-content-tertiary-solid: var(--pk-color-gray-600-solid);
+    --pk-color-content-quaternary: var(--pk-color-gray-400);
+    --pk-color-content-quaternary-solid: var(--pk-color-gray-400-solid);
+    --pk-color-content-disabled: var(--pk-color-gray-500);
+    --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
+    --pk-color-content-inverted: var(--pk-color-gray-50);
+    --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+    --pk-color-brand-strong: var(--pk-color-brand-700);
+    --pk-color-green-strong: var(--pk-color-green-700);
+    --pk-color-red-strong: var(--pk-color-red-600);
+    --pk-color-yellow-strong: var(--pk-color-yellow-600);
+    --pk-color-content-accent-brand: var(--pk-color-brand-600);
+    --pk-color-content-accent-green: var(--pk-color-green-700);
+    --pk-color-content-accent-red: var(--pk-color-red-600);
+    --pk-color-content-accent-yellow: var(--pk-color-yellow-600);
+    --pk-color-buttons-brand: var(--pk-color-brand-500);
+    --pk-color-buttons-critical: var(--pk-color-red-500);
+    --pk-color-buttons-secondary: var(--pk-color-gray-200-solid);
+    --pk-color-buttons-primary: var(--pk-color-gray-950-solid);
+    --pk-color-buttons-primary-label: var(--pk-color-gray-50-solid);
+    --pk-color-buttons-label: var(--pk-color-fixed-white);
+    --pk-color-buttons-yes: var(--pk-color-green-500);
+    --pk-color-buttons-no: var(--pk-color-red-500);
+    --pk-color-button-border-light: var(--pk-color-fixed-white);
+    --pk-color-focus-ring: color-mix(in srgb, var(--pk-color-brand-600) 40%, transparent);
+    --pk-color-orderbook-ask-fill: color-mix(in srgb, var(--pk-color-red-500) 16%, transparent);
+    --pk-color-orderbook-bid-fill: color-mix(in srgb, var(--pk-color-green-600) 16%, transparent);
+    --pk-color-crypto-surface-tint: color-mix(in srgb, var(--pk-raw-crypto-btc) 10%, var(--pk-color-elevated));
+    --pk-color-chart-1: var(--pk-color-brand-600);
+    --pk-color-chart-2: var(--pk-color-purple-600);
+    --pk-color-chart-3: var(--pk-color-teal-600);
+    --pk-color-chart-4: var(--pk-color-yellow-600);
+    --pk-color-chart-5: var(--pk-color-orange-500);
+    --pk-color-chart-yes: var(--pk-color-green-600);
+    --pk-color-chart-no: var(--pk-color-red-600);
+    --pk-color-chart-grid: var(--pk-color-border-light);
+    --pk-button-border-light-amount: 12%;
+    --pk-hover-darker-amount: 10%;
+    --pk-hover-lighter-amount: 10%;
+    --pk-shadow-ring-opacity: 0.1;
+    --pk-shadow-blur-opacity: 0.12;
+  }
+}
+
+[data-theme='dark'],
+.dark {
+  color-scheme: dark;
+  --pk-color-gray-50: var(--pk-raw-gray-50-dark);
+  --pk-color-gray-50-solid: var(--pk-raw-gray-50-dark);
+  --pk-color-gray-100: var(--pk-raw-gray-100-alpha-dark);
+  --pk-color-gray-100-solid: var(--pk-raw-gray-100-solid-dark);
+  --pk-color-gray-200: var(--pk-raw-gray-200-alpha-dark);
+  --pk-color-gray-200-solid: var(--pk-raw-gray-200-solid-dark);
+  --pk-color-gray-300: var(--pk-raw-gray-300-alpha-dark);
+  --pk-color-gray-300-solid: var(--pk-raw-gray-300-solid-dark);
+  --pk-color-gray-400: var(--pk-raw-gray-400-alpha-dark);
+  --pk-color-gray-400-solid: var(--pk-raw-gray-400-solid-dark);
+  --pk-color-gray-500: var(--pk-raw-gray-500-alpha-dark);
+  --pk-color-gray-500-solid: var(--pk-raw-gray-500-solid-dark);
+  --pk-color-gray-600: var(--pk-raw-gray-600-alpha-dark);
+  --pk-color-gray-600-solid: var(--pk-raw-gray-600-solid-dark);
+  --pk-color-gray-700: var(--pk-raw-gray-700-alpha-dark);
+  --pk-color-gray-700-solid: var(--pk-raw-gray-700-solid-dark);
+  --pk-color-gray-800: var(--pk-raw-gray-800-alpha-dark);
+  --pk-color-gray-800-solid: var(--pk-raw-gray-800-solid-dark);
+  --pk-color-gray-900: var(--pk-raw-gray-900-alpha-dark);
+  --pk-color-gray-900-solid: var(--pk-raw-gray-900-solid-dark);
+  --pk-color-gray-950: var(--pk-raw-gray-950-dark);
+  --pk-color-gray-950-solid: var(--pk-raw-gray-950-dark);
+
+  --pk-color-brand-50: var(--pk-raw-brand-50-dark);
+  --pk-color-brand-100: var(--pk-raw-brand-100-dark);
+  --pk-color-brand-200: var(--pk-raw-brand-200-dark);
+  --pk-color-brand-300: var(--pk-raw-brand-300-dark);
+  --pk-color-brand-400: var(--pk-raw-brand-400-dark);
+  --pk-color-brand-500: var(--pk-raw-brand-500-dark);
+  --pk-color-brand-600: var(--pk-raw-brand-600-dark);
+  --pk-color-brand-700: var(--pk-raw-brand-700-dark);
+  --pk-color-brand-800: var(--pk-raw-brand-800-dark);
+  --pk-color-brand-900: var(--pk-raw-brand-900-dark);
+  --pk-color-brand-950: var(--pk-raw-brand-950-dark);
+
+  --pk-color-green-50: var(--pk-raw-green-50-dark);
+  --pk-color-green-100: var(--pk-raw-green-100-dark);
+  --pk-color-green-200: var(--pk-raw-green-200-dark);
+  --pk-color-green-300: var(--pk-raw-green-300-dark);
+  --pk-color-green-400: var(--pk-raw-green-400-dark);
+  --pk-color-green-500: var(--pk-raw-green-500-dark);
+  --pk-color-green-600: var(--pk-raw-green-600-dark);
+  --pk-color-green-700: var(--pk-raw-green-700-dark);
+  --pk-color-green-800: var(--pk-raw-green-800-dark);
+  --pk-color-green-900: var(--pk-raw-green-900-dark);
+  --pk-color-green-950: var(--pk-raw-green-950-dark);
+
+  --pk-color-red-50: var(--pk-raw-red-50-dark);
+  --pk-color-red-100: var(--pk-raw-red-100-dark);
+  --pk-color-red-200: var(--pk-raw-red-200-dark);
+  --pk-color-red-300: var(--pk-raw-red-300-dark);
+  --pk-color-red-400: var(--pk-raw-red-400-dark);
+  --pk-color-red-500: var(--pk-raw-red-500-dark);
+  --pk-color-red-600: var(--pk-raw-red-600-dark);
+  --pk-color-red-700: var(--pk-raw-red-700-dark);
+  --pk-color-red-800: var(--pk-raw-red-800-dark);
+  --pk-color-red-900: var(--pk-raw-red-900-dark);
+  --pk-color-red-950: var(--pk-raw-red-950-dark);
+
+  --pk-color-yellow-50: var(--pk-raw-yellow-50-dark);
+  --pk-color-yellow-100: var(--pk-raw-yellow-100-dark);
+  --pk-color-yellow-200: var(--pk-raw-yellow-200-dark);
+  --pk-color-yellow-300: var(--pk-raw-yellow-300-dark);
+  --pk-color-yellow-400: var(--pk-raw-yellow-400-dark);
+  --pk-color-yellow-500: var(--pk-raw-yellow-500-dark);
+  --pk-color-yellow-600: var(--pk-raw-yellow-600-dark);
+  --pk-color-yellow-700: var(--pk-raw-yellow-700-dark);
+
+  --pk-color-teal-500: var(--pk-raw-teal-500-dark);
+  --pk-color-teal-600: var(--pk-raw-teal-600-dark);
+  --pk-color-purple-400: var(--pk-raw-purple-400-dark);
+  --pk-color-purple-500: var(--pk-raw-purple-500-dark);
+  --pk-color-purple-600: var(--pk-raw-purple-600-dark);
+  --pk-color-magenta-500: var(--pk-raw-magenta-500-dark);
+  --pk-color-orange-500: var(--pk-raw-orange-500-dark);
+
+  --pk-color-border-light: var(--pk-raw-border-light-dark);
+  --pk-color-overlay: var(--pk-raw-overlay-dark);
+  --pk-color-hover-overlay-lighter: var(--pk-raw-hover-lighter-dark);
+  --pk-color-hover-overlay-darker: var(--pk-raw-hover-darker-dark);
+  --pk-color-shadow-ui: var(--pk-raw-shadow-ui-dark);
+  --pk-color-shadow-ui-heavy: var(--pk-raw-shadow-ui-heavy-dark);
+  --pk-color-shadow-dialog: var(--pk-raw-shadow-dialog-dark);
+  --pk-color-elevated: var(--pk-color-gray-100-solid);
+  --pk-color-elevated-light: var(--pk-color-gray-100);
+  --pk-color-grouped-elevated: var(--pk-color-gray-200-solid);
+  --pk-color-border-elevated: var(--pk-color-gray-300);
+  --pk-color-border-elevated-solid: var(--pk-color-gray-300-solid);
+  --pk-color-brand-subtle: color-mix(in srgb, var(--pk-color-brand-500) 18%, var(--pk-color-elevated));
+  --pk-color-green-subtle: color-mix(in srgb, var(--pk-color-green-500) 18%, var(--pk-color-elevated));
+  --pk-color-red-subtle: color-mix(in srgb, var(--pk-color-red-500) 18%, var(--pk-color-elevated));
+  --pk-color-yellow-subtle: color-mix(in srgb, var(--pk-color-yellow-500) 18%, var(--pk-color-elevated));
+  --pk-color-surface: var(--pk-color-gray-50-solid);
+  --pk-color-grouped: var(--pk-color-gray-100-solid);
+  --pk-color-grouped-light: var(--pk-color-gray-100);
+  --pk-color-inverted: var(--pk-color-gray-900-solid);
+  --pk-color-inverted-secondary: var(--pk-color-gray-800-solid);
+  --pk-color-border: var(--pk-color-gray-200);
+  --pk-color-border-solid: var(--pk-color-gray-200-solid);
+  --pk-color-border-strong: var(--pk-color-gray-300);
+  --pk-color-content-primary: var(--pk-color-gray-900);
+  --pk-color-content-primary-solid: var(--pk-color-gray-900-solid);
+  --pk-color-content-secondary: var(--pk-color-gray-700);
+  --pk-color-content-secondary-solid: var(--pk-color-gray-700-solid);
+  --pk-color-content-tertiary: var(--pk-color-gray-600);
+  --pk-color-content-tertiary-solid: var(--pk-color-gray-600-solid);
+  --pk-color-content-quaternary: var(--pk-color-gray-400);
+  --pk-color-content-quaternary-solid: var(--pk-color-gray-400-solid);
+  --pk-color-content-disabled: var(--pk-color-gray-500);
+  --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
+  --pk-color-content-inverted: var(--pk-color-gray-50);
+  --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+  --pk-color-brand-strong: var(--pk-color-brand-700);
+  --pk-color-green-strong: var(--pk-color-green-700);
+  --pk-color-red-strong: var(--pk-color-red-600);
+  --pk-color-yellow-strong: var(--pk-color-yellow-600);
+  --pk-color-content-accent-brand: var(--pk-color-brand-600);
+  --pk-color-content-accent-green: var(--pk-color-green-700);
+  --pk-color-content-accent-red: var(--pk-color-red-600);
+  --pk-color-content-accent-yellow: var(--pk-color-yellow-600);
+  --pk-color-buttons-brand: var(--pk-color-brand-500);
+  --pk-color-buttons-critical: var(--pk-color-red-500);
+  --pk-color-buttons-secondary: var(--pk-color-gray-200-solid);
+  --pk-color-buttons-primary: var(--pk-color-gray-950-solid);
+  --pk-color-buttons-primary-label: var(--pk-color-gray-50-solid);
+  --pk-color-buttons-label: var(--pk-color-fixed-white);
+  --pk-color-buttons-yes: var(--pk-color-green-500);
+  --pk-color-buttons-no: var(--pk-color-red-500);
+  --pk-color-button-border-light: var(--pk-color-fixed-white);
+  --pk-color-focus-ring: color-mix(in srgb, var(--pk-color-brand-600) 40%, transparent);
+  --pk-color-orderbook-ask-fill: color-mix(in srgb, var(--pk-color-red-500) 16%, transparent);
+  --pk-color-orderbook-bid-fill: color-mix(in srgb, var(--pk-color-green-600) 16%, transparent);
+  --pk-color-crypto-surface-tint: color-mix(in srgb, var(--pk-raw-crypto-btc) 10%, var(--pk-color-elevated));
+  --pk-color-chart-1: var(--pk-color-brand-600);
+  --pk-color-chart-2: var(--pk-color-purple-600);
+  --pk-color-chart-3: var(--pk-color-teal-600);
+  --pk-color-chart-4: var(--pk-color-yellow-600);
+  --pk-color-chart-5: var(--pk-color-orange-500);
+  --pk-color-chart-yes: var(--pk-color-green-600);
+  --pk-color-chart-no: var(--pk-color-red-600);
+  --pk-color-chart-grid: var(--pk-color-border-light);
+  --pk-button-border-light-amount: 12%;
+  --pk-hover-darker-amount: 10%;
+  --pk-hover-lighter-amount: 10%;
+  --pk-shadow-ring-opacity: 0.1;
+  --pk-shadow-blur-opacity: 0.12;
+}
+
+[data-theme='light'],
+.light {
+  color-scheme: light;
+  --pk-color-gray-50: var(--pk-raw-gray-50-light);
+  --pk-color-gray-50-solid: var(--pk-raw-gray-50-light);
+  --pk-color-gray-100: var(--pk-raw-gray-100-alpha-light);
+  --pk-color-gray-100-solid: var(--pk-raw-gray-100-solid-light);
+  --pk-color-gray-200: var(--pk-raw-gray-200-alpha-light);
+  --pk-color-gray-200-solid: var(--pk-raw-gray-200-solid-light);
+  --pk-color-gray-300: var(--pk-raw-gray-300-alpha-light);
+  --pk-color-gray-300-solid: var(--pk-raw-gray-300-solid-light);
+  --pk-color-gray-400: var(--pk-raw-gray-400-alpha-light);
+  --pk-color-gray-400-solid: var(--pk-raw-gray-400-solid-light);
+  --pk-color-gray-500: var(--pk-raw-gray-500-alpha-light);
+  --pk-color-gray-500-solid: var(--pk-raw-gray-500-solid-light);
+  --pk-color-gray-600: var(--pk-raw-gray-600-alpha-light);
+  --pk-color-gray-600-solid: var(--pk-raw-gray-600-solid-light);
+  --pk-color-gray-700: var(--pk-raw-gray-700-alpha-light);
+  --pk-color-gray-700-solid: var(--pk-raw-gray-700-solid-light);
+  --pk-color-gray-800: var(--pk-raw-gray-800-alpha-light);
+  --pk-color-gray-800-solid: var(--pk-raw-gray-800-solid-light);
+  --pk-color-gray-900: var(--pk-raw-gray-900-alpha-light);
+  --pk-color-gray-900-solid: var(--pk-raw-gray-900-solid-light);
+  --pk-color-gray-950: var(--pk-raw-gray-950-light);
+  --pk-color-gray-950-solid: var(--pk-raw-gray-950-light);
+
+  --pk-color-brand-50: var(--pk-raw-brand-50-light);
+  --pk-color-brand-100: var(--pk-raw-brand-100-light);
+  --pk-color-brand-200: var(--pk-raw-brand-200-light);
+  --pk-color-brand-300: var(--pk-raw-brand-300-light);
+  --pk-color-brand-400: var(--pk-raw-brand-400-light);
+  --pk-color-brand-500: var(--pk-raw-brand-500-light);
+  --pk-color-brand-600: var(--pk-raw-brand-600-light);
+  --pk-color-brand-700: var(--pk-raw-brand-700-light);
+  --pk-color-brand-800: var(--pk-raw-brand-800-light);
+  --pk-color-brand-900: var(--pk-raw-brand-900-light);
+  --pk-color-brand-950: var(--pk-raw-brand-950-light);
+
+  --pk-color-green-50: var(--pk-raw-green-50-light);
+  --pk-color-green-100: var(--pk-raw-green-100-light);
+  --pk-color-green-200: var(--pk-raw-green-200-light);
+  --pk-color-green-300: var(--pk-raw-green-300-light);
+  --pk-color-green-400: var(--pk-raw-green-400-light);
+  --pk-color-green-500: var(--pk-raw-green-500-light);
+  --pk-color-green-600: var(--pk-raw-green-600-light);
+  --pk-color-green-700: var(--pk-raw-green-700-light);
+  --pk-color-green-800: var(--pk-raw-green-800-light);
+  --pk-color-green-900: var(--pk-raw-green-900-light);
+  --pk-color-green-950: var(--pk-raw-green-950-light);
+
+  --pk-color-red-50: var(--pk-raw-red-50-light);
+  --pk-color-red-100: var(--pk-raw-red-100-light);
+  --pk-color-red-200: var(--pk-raw-red-200-light);
+  --pk-color-red-300: var(--pk-raw-red-300-light);
+  --pk-color-red-400: var(--pk-raw-red-400-light);
+  --pk-color-red-500: var(--pk-raw-red-500-light);
+  --pk-color-red-600: var(--pk-raw-red-600-light);
+  --pk-color-red-700: var(--pk-raw-red-700-light);
+  --pk-color-red-800: var(--pk-raw-red-800-light);
+  --pk-color-red-900: var(--pk-raw-red-900-light);
+  --pk-color-red-950: var(--pk-raw-red-950-light);
+
+  --pk-color-yellow-50: var(--pk-raw-yellow-50-light);
+  --pk-color-yellow-100: var(--pk-raw-yellow-100-light);
+  --pk-color-yellow-200: var(--pk-raw-yellow-200-light);
+  --pk-color-yellow-300: var(--pk-raw-yellow-300-light);
+  --pk-color-yellow-400: var(--pk-raw-yellow-400-light);
+  --pk-color-yellow-500: var(--pk-raw-yellow-500-light);
+  --pk-color-yellow-600: var(--pk-raw-yellow-600-light);
+  --pk-color-yellow-700: var(--pk-raw-yellow-700-light);
+
+  --pk-color-teal-500: var(--pk-raw-teal-500-light);
+  --pk-color-teal-600: var(--pk-raw-teal-600-light);
+  --pk-color-purple-400: var(--pk-raw-purple-400-light);
+  --pk-color-purple-500: var(--pk-raw-purple-500-light);
+  --pk-color-purple-600: var(--pk-raw-purple-600-light);
+  --pk-color-magenta-500: var(--pk-raw-magenta-500-light);
+  --pk-color-orange-500: var(--pk-raw-orange-500-light);
+
+  --pk-color-border-light: var(--pk-raw-border-light-mode);
+  --pk-color-overlay: var(--pk-raw-overlay-light);
+  --pk-color-hover-overlay-lighter: var(--pk-raw-hover-lighter-light);
+  --pk-color-hover-overlay-darker: var(--pk-raw-hover-darker-light);
+  --pk-color-shadow-ui: var(--pk-raw-shadow-ui-light);
+  --pk-color-shadow-ui-heavy: var(--pk-raw-shadow-ui-heavy-light);
+  --pk-color-shadow-dialog: var(--pk-raw-shadow-dialog-light);
+  --pk-color-elevated: var(--pk-color-gray-50-solid);
+  --pk-color-elevated-light: var(--pk-color-gray-50-solid);
+  --pk-color-grouped-elevated: var(--pk-color-gray-100-solid);
+  --pk-color-border-elevated: var(--pk-color-gray-200);
+  --pk-color-border-elevated-solid: var(--pk-color-gray-200-solid);
+  --pk-color-brand-subtle: var(--pk-color-brand-50);
+  --pk-color-green-subtle: var(--pk-color-green-50);
+  --pk-color-red-subtle: var(--pk-color-red-50);
+  --pk-color-yellow-subtle: var(--pk-color-yellow-50);
+  --pk-color-surface: var(--pk-color-gray-50-solid);
+  --pk-color-grouped: var(--pk-color-gray-100-solid);
+  --pk-color-grouped-light: var(--pk-color-gray-100);
+  --pk-color-inverted: var(--pk-color-gray-900-solid);
+  --pk-color-inverted-secondary: var(--pk-color-gray-800-solid);
+  --pk-color-border: var(--pk-color-gray-200);
+  --pk-color-border-solid: var(--pk-color-gray-200-solid);
+  --pk-color-border-strong: var(--pk-color-gray-300);
+  --pk-color-content-primary: var(--pk-color-gray-900);
+  --pk-color-content-primary-solid: var(--pk-color-gray-900-solid);
+  --pk-color-content-secondary: var(--pk-color-gray-700);
+  --pk-color-content-secondary-solid: var(--pk-color-gray-700-solid);
+  --pk-color-content-tertiary: var(--pk-color-gray-600);
+  --pk-color-content-tertiary-solid: var(--pk-color-gray-600-solid);
+  --pk-color-content-quaternary: var(--pk-color-gray-400);
+  --pk-color-content-quaternary-solid: var(--pk-color-gray-400-solid);
+  --pk-color-content-disabled: var(--pk-color-gray-500);
+  --pk-color-content-disabled-solid: var(--pk-color-gray-500-solid);
+  --pk-color-content-inverted: var(--pk-color-gray-50);
+  --pk-color-content-inverted-solid: var(--pk-color-gray-50-solid);
+  --pk-color-brand-strong: var(--pk-color-brand-700);
+  --pk-color-green-strong: var(--pk-color-green-700);
+  --pk-color-red-strong: var(--pk-color-red-600);
+  --pk-color-yellow-strong: var(--pk-color-yellow-600);
+  --pk-color-content-accent-brand: var(--pk-color-brand-500);
+  --pk-color-content-accent-green: var(--pk-color-green-600);
+  --pk-color-content-accent-red: var(--pk-color-red-500);
+  --pk-color-content-accent-yellow: var(--pk-color-yellow-500);
+  --pk-color-buttons-brand: var(--pk-color-brand-500);
+  --pk-color-buttons-critical: var(--pk-color-red-500);
+  --pk-color-buttons-secondary: var(--pk-color-gray-50-solid);
+  --pk-color-buttons-primary: var(--pk-color-gray-900-solid);
+  --pk-color-buttons-primary-label: var(--pk-color-gray-50-solid);
+  --pk-color-buttons-label: var(--pk-color-fixed-white);
+  --pk-color-buttons-yes: var(--pk-color-green-600);
+  --pk-color-buttons-no: var(--pk-color-red-600);
+  --pk-color-button-border-light: var(--pk-color-fixed-black);
+  --pk-color-focus-ring: color-mix(in srgb, var(--pk-color-brand-500) 35%, transparent);
+  --pk-color-orderbook-ask-fill: color-mix(in srgb, var(--pk-color-red-500) 11%, transparent);
+  --pk-color-orderbook-bid-fill: color-mix(in srgb, var(--pk-color-green-600) 11%, transparent);
+  --pk-color-crypto-surface-tint: color-mix(in srgb, var(--pk-raw-crypto-btc) 7%, var(--pk-color-elevated));
+  --pk-color-chart-1: var(--pk-color-brand-500);
+  --pk-color-chart-2: var(--pk-color-purple-500);
+  --pk-color-chart-3: var(--pk-color-teal-500);
+  --pk-color-chart-4: var(--pk-color-yellow-500);
+  --pk-color-chart-5: var(--pk-color-orange-500);
+  --pk-color-chart-yes: var(--pk-color-green-600);
+  --pk-color-chart-no: var(--pk-color-red-500);
+  --pk-color-chart-grid: var(--pk-color-border-light);
+  --pk-button-border-light-amount: 6%;
+  --pk-hover-darker-amount: 5%;
+  --pk-hover-lighter-amount: 10%;
+  --pk-shadow-ring-opacity: 0.06;
+  --pk-shadow-blur-opacity: 0.06;
+}
