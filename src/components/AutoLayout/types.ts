@@ -71,6 +71,10 @@ interface AutoLayoutFrameOptions extends AutoLayoutItemOptions {
   horizontalAlignment?: AutoLayoutHorizontalAlignment;
   verticalAlignment?: AutoLayoutVerticalAlignment;
   clipContent?: boolean;
+  /** Fade an edge while content overflows it. Requires clipContent. Defaults to true. */
+  overflowAlpha?: boolean;
+  /** Enable native scrolling with hidden scrollbars. Defaults to true with clipping, snapping, or edge following. */
+  scrollable?: boolean;
   canvasStacking?: AutoLayoutCanvasStacking;
   /** Disable layout motion for this frame and its descendants. Defaults to false. */
   withoutAnimation?: boolean;
@@ -85,6 +89,10 @@ export interface AutoLayoutStackOptions extends AutoLayoutFrameOptions {
   /** Distance between wrapped tracks, or Auto to distribute them. Defaults to the item gap. */
   crossGap?: AutoLayoutLength;
   alignTextBaseline?: boolean;
+  /** Snap to the closest layer after scrolling an unwrapped stack. Defaults to false. */
+  scrollSnapping?: boolean;
+  /** Follow the aligned edge until the user scrolls away. Defaults to false. */
+  autoScrollToEdge?: boolean;
 }
 
 export interface AutoLayoutGridOptions extends AutoLayoutFrameOptions {

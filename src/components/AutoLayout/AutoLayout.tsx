@@ -45,6 +45,10 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
     horizontalAlignment: x = 'leading',
     verticalAlignment: y = 'top',
     clipContent = false,
+    overflowAlpha = true,
+    scrollable,
+    scrollSnapping = false,
+    autoScrollToEdge = false,
     canvasStacking = 'last-on-top',
     withoutAnimation = false,
     width,
@@ -84,6 +88,17 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
   });
   const grid = direction === 'grid';
   const horizontal = direction === 'horizontal';
+  const singleTrack = !grid && !wrap;
+  const snapping = singleTrack && scrollSnapping;
+  const follow = singleTrack && autoScrollToEdge;
+  const canScroll = scrollable ?? (clipContent || snapping || follow);
+  const mainAlignment = horizontal ? x : y;
+  const scrollAlignment =
+    mainAlignment === 'center'
+      ? 'center'
+      : mainAlignment === 'leading' || mainAlignment === 'top'
+        ? 'start'
+        : 'end';
   const automatic = !grid && gap === 'auto';
   const automaticLines = crossGap === 'auto';
   const mainGap = gap === 'auto' ? zero : length(gap);
@@ -101,6 +116,11 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
     '--pk-al-gap-y': grid ? (rowGap == null ? mainGap : length(rowGap)) : gapY,
     '--pk-al-justify': automatic ? DISTRIBUTION[autoSpacing] : horizontal ? alignX : alignY,
     '--pk-al-align': horizontal && alignTextBaseline ? 'baseline' : horizontal ? alignY : alignX,
+    '--pk-al-scroll-justify': automatic
+      ? DISTRIBUTION[autoSpacing]
+      : `safe ${horizontal ? alignX : alignY}`,
+    '--pk-al-scroll-align':
+      horizontal && alignTextBaseline ? 'baseline' : `safe ${horizontal ? alignY : alignX}`,
     '--pk-al-line-align': automaticLines ? 'space-between' : horizontal ? alignY : alignX,
     justifyItems: grid ? alignX : undefined,
     alignItems: grid ? alignY : undefined,
@@ -144,7 +164,13 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
       className={cn('pk-auto-layout', className)}
       data-pk-al-flow={direction}
       data-pk-al-wrap={!grid && wrap ? '' : undefined}
+      tabIndex={rest.tabIndex ?? (canScroll ? 0 : undefined)}
       data-pk-al-clip={clipContent ? '' : undefined}
+      data-pk-al-alpha={clipContent && overflowAlpha ? '' : undefined}
+      data-pk-al-scroll={canScroll ? '' : undefined}
+      data-pk-al-snap={canScroll && snapping ? '' : undefined}
+      data-pk-al-follow={canScroll && follow ? '' : undefined}
+      data-pk-al-scroll-align={scrollAlignment}
       data-pk-al-no-motion={withoutAnimation ? '' : undefined}
       style={frameStyle}
     >

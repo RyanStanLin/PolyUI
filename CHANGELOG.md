@@ -31,6 +31,8 @@
 
 ### Added
 
+- AutoLayout 支持溢出边缘渐隐、隐藏滚动条、对齐吸附、贴边跟随和溢出子项的 Spring 进出动画。
+
 - 新增 `UnderlineNav`，为导航项及关联面板提供双向 Spring 滑动。Navbar 和 CategoryNav 共用这一机制。
 - OrderBook 使用 DataTable 呈现买卖盘与价差，保留报价选择。
 

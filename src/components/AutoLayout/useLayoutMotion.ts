@@ -1,6 +1,8 @@
 import type { ElementType } from 'react';
 import { settledSpringEasing } from '../../utils/spring';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
+import { fadeAttribute, LayoutViewport } from './layoutViewport';
+import { ghostAttribute } from './layoutLayerOverlays';
 import {
   clipInsets,
   interpolateBox,
@@ -14,6 +16,35 @@ const motionDisabled = '[data-pk-al-no-motion]';
 const frameSelector = '.pk-auto-layout';
 const layoutMotionId = 'polyui-autolayout-geometry';
 const activeClip = 'data-pk-al-animating-clip';
+const scrollingFrame = '[data-pk-al-scroll]';
+
+function scrollOffset(
+  element: Element,
+  immediateCorrection?: Map<Element, readonly [number, number]>,
+) {
+  let x = 0;
+  let y = 0;
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+    if (!parent.matches(scrollingFrame)) continue;
+    const [dx, dy] = immediateCorrection?.get(parent) ?? [parent.scrollLeft, parent.scrollTop];
+    if (immediateCorrection && !immediateCorrection.has(parent)) continue;
+    x += dx;
+    y += dy;
+  }
+  return { x, y };
+}
+
+function isRelevantMutation(record: MutationRecord) {
+  if (record.attributeName === activeClip || record.attributeName === fadeAttribute) return false;
+  if (record.target instanceof Element && record.target.closest(`[${ghostAttribute}]`))
+    return false;
+  return (
+    record.type !== 'childList' ||
+    [...record.addedNodes, ...record.removedNodes].some(
+      (node) => !(node instanceof Element && node.hasAttribute(ghostAttribute)),
+    )
+  );
+}
 
 interface Layer {
   root: Element;
@@ -58,10 +89,11 @@ function stop(layer: Layer, element: Element) {
 class LayoutMotionObserver {
   private frames = new Set<HTMLElement>();
   private layers = new Map<Element, Layer>();
+  private viewports = new Map<HTMLElement, LayoutViewport>();
   private observed = new Set<Element>();
   private queued = false;
   private mutations = new MutationObserver((records) => {
-    if (records.some((record) => record.attributeName !== activeClip)) this.queue();
+    if (records.some(isRelevantMutation)) this.queue();
   });
   private resize = new ResizeObserver(() => this.queue());
   private reducedMotion: MediaQueryList;
@@ -92,10 +124,13 @@ class LayoutMotionObserver {
 
   register(frame: HTMLElement) {
     this.frames.add(frame);
+    this.viewports.set(frame, new LayoutViewport(frame, this.view));
     this.observe(frame);
     this.queue();
     return () => {
       this.frames.delete(frame);
+      this.viewports.get(frame)?.dispose();
+      this.viewports.delete(frame);
       this.mutations.disconnect();
       if (this.frames.size) {
         this.frames.forEach((element) => this.observe(element));
@@ -112,44 +147,66 @@ class LayoutMotionObserver {
 
   private refresh() {
     const members = new Map<Element, Element>();
-    if (!this.reducedMotion.matches) {
-      for (const frame of this.frames) {
-        if (!frame.isConnected || frame.closest(motionDisabled)) continue;
-        let root: Element = frame;
-        for (
-          let parent = root.parentElement?.closest(frameSelector);
-          parent;
-          parent = parent.parentElement?.closest(frameSelector)
-        ) {
-          root = parent;
-        }
-        members.set(frame, root);
-        for (const child of frame.children) {
-          if (!child.matches(motionDisabled)) members.set(child, root);
-        }
+    const observed = new Set<Element>();
+    for (const frame of this.frames) {
+      if (!frame.isConnected) continue;
+      const children = [...frame.children].filter((child) => !child.hasAttribute(ghostAttribute));
+      observed.add(frame);
+      children.forEach((child) => observed.add(child));
+      if (this.reducedMotion.matches || frame.closest(motionDisabled)) continue;
+      let root: Element = frame;
+      for (
+        let parent = root.parentElement?.closest(frameSelector);
+        parent;
+        parent = parent.parentElement?.closest(frameSelector)
+      ) {
+        root = parent;
+      }
+      members.set(frame, root);
+      for (const child of children) {
+        if (!child.matches(motionDisabled)) members.set(child, root);
       }
     }
 
     for (const element of this.observed) {
-      if (!members.has(element)) this.resize.unobserve(element);
+      if (!observed.has(element)) this.resize.unobserve(element);
     }
-    for (const element of members.keys()) {
+    for (const element of observed) {
       if (!this.observed.has(element)) this.resize.observe(element, { box: 'border-box' });
     }
-    this.observed = new Set(members.keys());
+    this.observed = observed;
 
     // Detach only our geometry effects while measuring the underlying CSS layout.
     // Keeping their timelines running lets unrelated updates leave in-flight motion alone.
+    const removedBoxes = new Map<Element, LayoutPose['to']>();
     const effects = new Map<Element, KeyframeEffect>();
+    const entrances = new Map<Element, KeyframeEffect>();
     for (const [element, layer] of this.layers) {
       if (members.get(element) !== layer.root) {
+        if (!element.isConnected) removedBoxes.set(element, currentBox(layer));
         stop(layer, element);
-      } else if (
-        layer.motion?.effect instanceof KeyframeEffect &&
-        layer.motion.playState !== 'finished'
-      ) {
-        effects.set(element, layer.motion.effect);
-        layer.motion.effect.target = null;
+        continue;
+      }
+      for (const [animation, detached] of [
+        [layer.motion, effects],
+        [layer.entrance, entrances],
+      ] as const) {
+        if (animation?.effect instanceof KeyframeEffect && animation.playState !== 'finished') {
+          detached.set(element, animation.effect);
+          animation.effect.target = null;
+        }
+      }
+    }
+    const corrections = new Map<Element, readonly [number, number]>();
+    const listMutations = new Map<Element, NonNullable<ReturnType<LayoutViewport['mutations']>>>();
+    for (const [frame, viewport] of this.viewports) {
+      if (!frame.isConnected) continue;
+      const reduced = this.reducedMotion.matches || !!frame.closest(motionDisabled);
+      const correction = viewport.sync(reduced);
+      if (correction[0] || correction[1]) corrections.set(frame, correction);
+      if (!reduced) {
+        const mutation = viewport.mutations();
+        if (mutation) listMutations.set(frame, mutation);
       }
     }
 
@@ -159,6 +216,9 @@ class LayoutMotionObserver {
     for (const [element, root] of members) {
       if (!isLayoutBox(element)) continue;
       const box = measureBox(element, this.view);
+      const scroll = scrollOffset(element);
+      box.x += scroll.x;
+      box.y += scroll.y;
       const previous = this.layers.get(element);
       const clipped = element.hasAttribute('data-pk-al-clip');
       next.set(element, { root, box, clipped });
@@ -178,7 +238,12 @@ class LayoutMotionObserver {
         if (effect) effect.target = element;
         next.set(element, previous);
       } else if (previous?.root === layer.root) {
-        poses.set(element, { from: currentBox(previous), to: layer.box });
+        const from = currentBox(previous);
+        const correction = scrollOffset(element, corrections);
+        poses.set(element, {
+          from: { ...from, x: from.x + correction.x, y: from.y + correction.y },
+          to: layer.box,
+        });
         previous.motion?.cancel();
         layer.entrance = previous.entrance;
         layer.clipMotion = previous.clipMotion;
@@ -188,6 +253,29 @@ class LayoutMotionObserver {
     // Finish layout and style reads before attaching the effects that alter paint geometry.
     const changes: (() => void)[] = [];
     const startTime = this.view.document.timeline.currentTime;
+    for (const [frame, mutation] of listMutations) {
+      const viewport = this.viewports.get(frame as HTMLElement)!;
+      const ancestorScroll = scrollOffset(frame);
+      for (const element of mutation.removed) {
+        const previous = this.layers.get(element);
+        if (!previous) continue;
+        const from = removedBoxes.get(element) ?? previous.box;
+        const timing = motionTiming(previous.root, this.view);
+        changes.push(() =>
+          viewport.exit(
+            element,
+            {
+              ...from,
+              x: from.x - ancestorScroll.x,
+              y: from.y - ancestorScroll.y,
+            },
+            timing,
+            mutation.offset,
+          ),
+        );
+      }
+    }
+
     for (const [element, layer] of next) {
       if (!dirty.has(layer.root) || !oldRoots.has(layer.root)) continue;
       let timing = timings.get(layer.root);
@@ -195,23 +283,59 @@ class LayoutMotionObserver {
         timing = motionTiming(layer.root, this.view);
         timings.set(layer.root, timing);
       }
+      const listMutation = element.parentElement && listMutations.get(element.parentElement);
       const pose = poses.get(element);
       if (!pose) {
         if (element !== layer.root) {
           const opacity = this.view.getComputedStyle(element).opacity;
+          const sliding = listMutation?.added.has(element) ? listMutation : undefined;
+          const parentElement = element.parentElement;
+          const viewport =
+            sliding?.needsEntranceOverlay && parentElement
+              ? this.viewports.get(parentElement)
+              : undefined;
+          const options = {
+            ...timing,
+            delay: sliding?.entranceDelay ?? 0,
+            id: 'polyui-autolayout-entrance',
+          };
+          const ancestorScroll = parentElement && scrollOffset(parentElement);
           changes.push(() => {
-            layer.entrance = element.animate([{ opacity: 0 }, { opacity }], {
-              ...timing,
-              id: 'polyui-autolayout-entrance',
-            });
+            layer.entrance = element.animate(
+              viewport
+                ? [{ opacity: 0 }, { opacity: 0 }]
+                : sliding
+                  ? [
+                      { translate: sliding.offset, opacity: 0 },
+                      { translate: '0px 0px', opacity },
+                    ]
+                  : [{ opacity: 0 }, { opacity }],
+              viewport
+                ? { ...options, id: 'polyui-autolayout-entrance-source', fill: 'both' }
+                : options,
+            );
             if (startTime != null) layer.entrance.startTime = startTime;
+            if (viewport && sliding && ancestorScroll) {
+              viewport.enter(
+                element,
+                {
+                  ...layer.box,
+                  x: layer.box.x - ancestorScroll.x,
+                  y: layer.box.y - ancestorScroll.y,
+                },
+                sliding.offset,
+                opacity,
+                options,
+                layer.entrance,
+              );
+            }
           });
         }
         continue;
       }
       const previous = this.layers.get(element)!;
       if (previous.clipped !== layer.clipped) {
-        const { open, closed } = clipInsets(element, layer.box, this.view);
+        const { open, closed } = clipInsets(element, measureBox(element, this.view), this.view);
         const from = layer.clipMotion
           ? this.view.getComputedStyle(element).clipPath
           : previous.clipped
@@ -236,6 +360,7 @@ class LayoutMotionObserver {
             element.removeAttribute(activeClip);
             current.clipMotion = undefined;
             animation.cancel();
+            if (element.matches(scrollingFrame)) this.queue();
           };
         });
       }
@@ -254,6 +379,7 @@ class LayoutMotionObserver {
         layer.motion = element.animate(keyframes, {
           ...timing,
           composite: 'add',
+          delay: listMutation?.delays.get(element) ?? 0,
           id: layoutMotionId,
         });
         if (startTime != null) layer.motion.startTime = startTime;
@@ -262,6 +388,9 @@ class LayoutMotionObserver {
 
     for (const [element, previous] of this.layers) {
       if (!next.has(element)) stop(previous, element);
+    }
+    for (const [element, effect] of entrances) {
+      if (next.has(element)) effect.target = element;
     }
     this.layers = next;
     changes.forEach((apply) => apply());

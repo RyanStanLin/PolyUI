@@ -444,3 +444,206 @@ test('clip content eases the visible overflow in both directions', async ({
   await expect(frame).not.toHaveAttribute('data-pk-al-animating-clip');
   expect(await outsideLayer()).toEqual([true, true]);
 });
+
+async function openOverflow(page: Page, colorScheme: string | null | undefined) {
+  await openStory(page, 'overflow-and-scroll', colorScheme);
+  return page.getByTestId('overflow-frame');
+}
+
+test('overflow alpha tracks the clipped edges and the native scrollbars stay hidden', async ({
+  page,
+  colorScheme,
+}) => {
+  const frame = await openOverflow(page, colorScheme);
+  const alpha = page.getByRole('button', { name: 'Overflow alpha' });
+  await expect(frame).toHaveAttribute('data-pk-al-fades', 'bottom');
+  await expect(frame).toHaveCSS('overflow-y', 'auto');
+  await expect(frame).toHaveCSS('scrollbar-width', 'none');
+  await expect(frame).not.toHaveCSS('mask-image', 'none');
+  await frame.evaluate((element) => {
+    element.scrollTop = 67;
+  });
+  await expect(frame).toHaveAttribute('data-pk-al-fades', 'top bottom');
+  await frame.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  await expect(frame).toHaveAttribute('data-pk-al-fades', 'top');
+  await alpha.click();
+  await expect(frame).toHaveCSS('mask-image', 'none');
+  await expect(frame).not.toHaveAttribute('data-pk-al-fades');
+});
+
+test('scroll snapping waits for release and follows the leading, center, and trailing alignment', async ({
+  page,
+  colorScheme,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const frame = await openOverflow(page, colorScheme);
+  await expect(frame).not.toHaveAttribute('data-pk-al-snap');
+  await page.getByRole('button', { name: 'Scroll snapping' }).click();
+  const position = () => frame.evaluate((element) => element.scrollTop);
+  const box = (await frame.boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + 20);
+  await page.mouse.down();
+  await frame.evaluate((element) => {
+    element.scrollTop = 57;
+  });
+  await expect(frame).toHaveAttribute('data-pk-al-fades', 'top bottom');
+  await page.evaluate(() => new Promise<void>((resolve) => setTimeout(resolve, 180)));
+  expect(await position()).toBe(57);
+  await page.mouse.up();
+  await expect.poll(position).toBe(72);
+
+  await page.getByRole('button', { name: 'Horizontal', exact: true }).click();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [alignment, expected] of [
+    ['start', 160],
+    ['center', 140],
+    ['end', 120],
+  ] as const) {
+    await page.getByRole('button', { name: alignment, exact: true }).click();
+    await frame.evaluate((element) => {
+      element.scrollLeft = 154;
+    });
+    await expect.poll(() => frame.evaluate((element) => element.scrollLeft)).toBe(expected);
+  }
+  await page.getByRole('button', { name: 'Right to left' }).click();
+  await frame.evaluate((element) => {
+    element.scrollLeft = -154;
+  });
+  await expect.poll(() => frame.evaluate((element) => element.scrollLeft)).toBe(-120);
+  await page.getByRole('button', { name: 'Auto-scroll to edge' }).click();
+  await page.getByRole('button', { name: 'Wrap', exact: true }).click();
+  await expect(frame).not.toHaveAttribute('data-pk-al-snap');
+  await expect(frame).not.toHaveAttribute('data-pk-al-follow');
+  await expect(frame).toHaveCSS('overflow-x', 'auto');
+});
+
+test('edge lock follows, preserves a detached reading position, and reattaches at the edge', async ({
+  page,
+  colorScheme,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const frame = await openOverflow(page, colorScheme);
+  const read = () =>
+    frame.evaluate((element) => ({
+      top: element.scrollTop,
+      end: element.scrollHeight - element.clientHeight,
+    }));
+  const pinned = () => read().then(({ top, end }) => end - top);
+  await page.getByRole('button', { name: 'Auto-scroll to edge' }).click();
+  await expect.poll(pinned).toBe(0);
+  await page.getByRole('button', { name: 'Append last' }).click();
+  await expect.poll(() => read()).toEqual({ top: 312, end: 312 });
+  await frame.evaluate((element) => {
+    element.scrollTop = 80;
+  });
+  await expect(frame).toHaveAttribute('data-pk-al-fades', 'top bottom');
+  const item = page.getByTestId('overflow-item-3');
+  const previous = (await item.boundingBox())!.y;
+  await page.getByRole('button', { name: 'Append last' }).click();
+  await expect.poll(() => read()).toEqual({ top: 80, end: 360 });
+  await page.getByRole('button', { name: 'Insert first' }).click();
+  await expect.poll(() => read()).toEqual({ top: 128, end: 408 });
+  expect((await item.boundingBox())!.y).toBeCloseTo(previous, 0);
+  await page.getByRole('button', { name: 'Remove first' }).click();
+  await expect.poll(() => read()).toEqual({ top: 80, end: 360 });
+  expect((await item.boundingBox())!.y).toBeCloseTo(previous, 0);
+
+  await frame.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  await expect(frame).toHaveAttribute('data-pk-al-fades', 'top');
+  await page.getByRole('button', { name: 'Append last' }).click();
+  await expect.poll(() => read()).toEqual({ top: 408, end: 408 });
+
+  await page.getByRole('button', { name: 'start', exact: true }).click();
+  await expect.poll(() => read()).toEqual({ top: 0, end: 408 });
+  await page.getByRole('button', { name: 'Insert first' }).click();
+  await expect.poll(() => read()).toEqual({ top: 0, end: 456 });
+});
+
+test('overflow layers enter and exit from both ends with staggered Spring motion', async ({
+  page,
+  colorScheme,
+}) => {
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      const animation = animate.call(this, frames, options);
+      if (animation.id.startsWith('polyui-autolayout-')) {
+        queueMicrotask(() => {
+          if (animation.playState === 'idle') return;
+          animation.pause();
+          animation.currentTime = 0;
+        });
+      }
+      return animation;
+    };
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const frame = await openOverflow(page, colorScheme);
+  const motion = (id: string) =>
+    frame.evaluate(
+      (element, id) =>
+        element
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation.id === id)
+          .map((animation) => {
+            const effect = animation.effect as KeyframeEffect;
+            return {
+              item: effect.target?.getAttribute('data-testid'),
+              translate: effect.getKeyframes().map((keyframe) => keyframe.translate),
+              delay: effect.getTiming().delay,
+            };
+          }),
+      `polyui-autolayout-${id}`,
+    );
+  const finish = () =>
+    frame.evaluate((element) => {
+      for (const animation of element.getAnimations({ subtree: true })) {
+        if (animation.id.startsWith('polyui-autolayout-')) animation.finish();
+      }
+    });
+  const directionOf = (value: unknown) => parseFloat(String(value).split(' ')[1]);
+  await page.getByRole('button', { name: 'Insert first' }).click();
+  const [incoming] = await motion('entrance');
+  expect(directionOf(incoming.translate[0])).toBeLessThan(0);
+  const layers = await motion('geometry');
+  const first = layers.find(({ item }) => item === 'overflow-item-1')!;
+  const second = layers.find(({ item }) => item === 'overflow-item-2')!;
+  expect(first.delay).toBeLessThan(second.delay!);
+  expect(second.delay).toBeLessThan(incoming.delay!);
+  await finish();
+
+  await page.getByRole('button', { name: 'Remove first' }).click();
+  const [startExit] = await motion('exit');
+  expect(directionOf(startExit.translate[1])).toBeLessThan(0);
+  await finish();
+  await expect(frame.locator('[data-pk-al-ghost]')).toHaveCount(0);
+
+  const scrollLimit = () =>
+    frame.evaluate((element) => element.scrollHeight - element.clientHeight);
+  const previousLimit = await scrollLimit();
+  await page.getByRole('button', { name: 'Auto-scroll to edge' }).click();
+  await page.getByRole('button', { name: 'Append last' }).click();
+  const [append] = await motion('entrance');
+  expect(directionOf(append.translate[0])).toBeGreaterThan(0);
+  expect(await scrollLimit()).toBe(previousLimit + 48);
+  await finish();
+  await expect.poll(() => frame.evaluate((element) => element.scrollTop)).toBe(previousLimit + 48);
+  await page.getByRole('button', { name: 'Remove last' }).click();
+  const [endExit] = await motion('exit');
+  expect(directionOf(endExit.translate[1])).toBeGreaterThan(0);
+  const exitBox = await frame.locator('[data-pk-al-ghost] > *').boundingBox();
+  const frameBox = await frame.boundingBox();
+  expect(exitBox!.y).toBeLessThan(frameBox!.y + frameBox!.height);
+  expect(await scrollLimit()).toBe(previousLimit);
+  await finish();
+  await expect(frame.locator('[data-pk-al-ghost]')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Disable layout motion' }).click();
+  await page.getByRole('button', { name: 'Insert first' }).click();
+  await page.getByRole('button', { name: 'Remove first' }).click();
+  for (const type of ['entrance', 'exit', 'geometry']) expect(await motion(type)).toEqual([]);
+});

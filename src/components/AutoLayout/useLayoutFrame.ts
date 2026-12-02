@@ -67,7 +67,8 @@ export function useLayoutFrame(
     const synchronize = () => {
       const children = Array.from(element.children).filter(
         (child): child is HTMLElement | SVGElement =>
-          child instanceof HTMLElement || child instanceof SVGElement,
+          (child instanceof HTMLElement || child instanceof SVGElement) &&
+          !child.hasAttribute('data-pk-al-ghost'),
       );
       const inFlow = children.filter((child) => {
         if (child.hasAttribute('hidden') || child.hasAttribute('data-pk-al-absolute')) return false;

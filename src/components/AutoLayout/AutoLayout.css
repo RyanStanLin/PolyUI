@@ -29,6 +29,10 @@
   position: relative;
   display: inline-flex;
   isolation: isolate;
+  --pk-al-fade-left: 0%;
+  --pk-al-fade-right: 0%;
+  --pk-al-fade-top: 0%;
+  --pk-al-fade-bottom: 0%;
   padding: var(--pk-al-pad-top) var(--pk-al-pad-right) var(--pk-al-pad-bottom) var(--pk-al-pad-left);
   column-gap: max(0px, var(--pk-al-gap-x));
   row-gap: max(0px, var(--pk-al-gap-y));
@@ -60,6 +64,69 @@
 .pk-auto-layout[data-pk-al-clip] {
   overflow: hidden;
   overflow: clip;
+}
+
+/* Preserve the scroll origin when a centered or end-aligned stack overflows. */
+.pk-auto-layout[data-pk-al-scroll] {
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+
+.pk-auto-layout[data-pk-al-scroll]::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-auto-layout[data-pk-al-scroll]:not([data-pk-al-flow='grid']) {
+  justify-content: var(--pk-al-scroll-justify);
+  align-items: var(--pk-al-scroll-align);
+}
+
+.pk-auto-layout[data-pk-al-fades~='left'] {
+  --pk-al-fade-left: min(25%, var(--pk-space-4));
+}
+
+.pk-auto-layout[data-pk-al-fades~='right'] {
+  --pk-al-fade-right: min(25%, var(--pk-space-4));
+}
+
+.pk-auto-layout[data-pk-al-fades~='top'] {
+  --pk-al-fade-top: min(25%, var(--pk-space-4));
+}
+
+.pk-auto-layout[data-pk-al-fades~='bottom'] {
+  --pk-al-fade-bottom: min(25%, var(--pk-space-4));
+}
+
+.pk-auto-layout[data-pk-al-alpha][data-pk-al-fades]:not([data-pk-al-animating-clip]) {
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      black var(--pk-al-fade-left, 0%),
+      black calc(100% - var(--pk-al-fade-right, 0%)),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      black var(--pk-al-fade-top, 0%),
+      black calc(100% - var(--pk-al-fade-bottom, 0%)),
+      transparent
+    );
+  mask-composite: intersect;
+}
+
+.pk-auto-layout > [data-pk-al-ghost] {
+  position: absolute;
+  overflow: clip;
+  list-style: none;
+  pointer-events: none;
+}
+
+.pk-auto-layout > [data-pk-al-ghost] > * {
+  position: absolute;
+  pointer-events: none;
 }
 
 .pk-auto-layout[data-pk-al-animating-clip] {

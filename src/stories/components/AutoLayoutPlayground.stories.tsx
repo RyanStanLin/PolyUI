@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { AutoLayout, Button, type AutoLayoutAutoSpacing, type AutoLayoutProps } from '../../index';
 
@@ -27,6 +27,9 @@ interface PlaygroundArgs {
   horizontalAlignment: NonNullable<AutoLayoutProps['horizontalAlignment']>;
   verticalAlignment: NonNullable<AutoLayoutProps['verticalAlignment']>;
   clipContent: boolean;
+  overflowAlpha: boolean;
+  scrollSnapping: boolean;
+  autoScrollToEdge: boolean;
   withoutAnimation: boolean;
   firstOnTop: boolean;
   fillItems: boolean;
@@ -51,6 +54,9 @@ const meta = {
     horizontalAlignment: 'leading',
     verticalAlignment: 'top',
     clipContent: false,
+    overflowAlpha: true,
+    scrollSnapping: false,
+    autoScrollToEdge: false,
     withoutAnimation: false,
     firstOnTop: false,
     fillItems: true,
@@ -83,6 +89,8 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     autoSpacing,
     firstOnTop,
     fillItems,
+    scrollSnapping,
+    autoScrollToEdge,
     ...args
   }) => {
     const flow: AutoLayoutProps =
@@ -94,6 +102,8 @@ export const Playground: StoryObj<PlaygroundArgs> = {
             crossGap: automaticCrossGap ? 'auto' : crossGap,
             wrap,
             autoSpacing,
+            scrollSnapping,
+            autoScrollToEdge,
           };
     return (
       <AutoLayout
@@ -492,3 +502,106 @@ function LayoutMotionExample() {
 }
 
 export const LayoutMotion: Story = { render: () => <LayoutMotionExample /> };
+
+function OverflowExample() {
+  const [items, setItems] = useState(() => Array.from({ length: 9 }, (_, index) => index + 1));
+  const next = useRef(10);
+  const [horizontal, setHorizontal] = useState(false);
+  const [alignment, setAlignment] = useState<'start' | 'center' | 'end'>('end');
+  const [alpha, setAlpha] = useState(true);
+  const [snapping, setSnapping] = useState(false);
+  const [follow, setFollow] = useState(false);
+  const [wrap, setWrap] = useState(false);
+  const [withoutAnimation, setWithoutAnimation] = useState(false);
+  const [rtl, setRtl] = useState(false);
+
+  function insert(atStart: boolean) {
+    const id = next.current++;
+    setItems((list) => (atStart ? [id, ...list] : [...list, id]));
+  }
+
+  return (
+    <div className="pk-story-stack">
+      <div className="pk-story-row">
+        <Button aria-pressed={horizontal} onClick={() => setHorizontal(!horizontal)}>
+          Horizontal
+        </Button>
+        {(['start', 'center', 'end'] as const).map((position) => (
+          <Button
+            key={position}
+            aria-pressed={alignment === position}
+            onClick={() => setAlignment(position)}
+          >
+            {position}
+          </Button>
+        ))}
+        <Button aria-pressed={rtl} onClick={() => setRtl(!rtl)}>
+          Right to left
+        </Button>
+        <Button aria-pressed={wrap} onClick={() => setWrap(!wrap)}>
+          Wrap
+        </Button>
+        <Button aria-pressed={alpha} onClick={() => setAlpha(!alpha)}>
+          Overflow alpha
+        </Button>
+        <Button aria-pressed={snapping} onClick={() => setSnapping(!snapping)}>
+          Scroll snapping
+        </Button>
+        <Button aria-pressed={follow} onClick={() => setFollow(!follow)}>
+          Auto-scroll to edge
+        </Button>
+        <Button
+          aria-pressed={withoutAnimation}
+          onClick={() => setWithoutAnimation(!withoutAnimation)}
+        >
+          Disable layout motion
+        </Button>
+      </div>
+      <div className="pk-story-row">
+        <Button onClick={() => insert(true)}>Insert first</Button>
+        <Button onClick={() => insert(false)}>Append last</Button>
+        <Button onClick={() => setItems((list) => list.slice(1))}>Remove first</Button>
+        <Button onClick={() => setItems((list) => list.slice(0, -1))}>Remove last</Button>
+      </div>
+      <AutoLayout
+        as="section"
+        aria-label="Scrollable layers"
+        data-testid="overflow-frame"
+        dir={rtl ? 'rtl' : 'ltr'}
+        width={288}
+        height={horizontal ? 120 : 176}
+        direction={horizontal ? 'horizontal' : 'vertical'}
+        horizontalAlignment={
+          horizontal
+            ? ({ start: 'leading', center: 'center', end: 'trailing' } as const)[alignment]
+            : 'leading'
+        }
+        verticalAlignment={
+          !horizontal
+            ? ({ start: 'top', center: 'center', end: 'bottom' } as const)[alignment]
+            : 'top'
+        }
+        padding={8}
+        gap={8}
+        wrap={wrap}
+        clipContent
+        overflowAlpha={alpha}
+        scrollSnapping={snapping}
+        autoScrollToEdge={follow}
+        withoutAnimation={withoutAnimation}
+        style={frameStyle}
+      >
+        {items.map((id) => (
+          <Tile
+            key={id}
+            id={`overflow-item-${id}`}
+            width={horizontal ? 72 : wrap ? 120 : 'fill'}
+            height={40}
+          />
+        ))}
+      </AutoLayout>
+    </div>
+  );
+}
+
+export const OverflowAndScroll: Story = { render: () => <OverflowExample /> };

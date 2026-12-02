@@ -36,7 +36,7 @@ import 'polyui/styles.css';
 | Alignment               | `horizontalAlignment`、`verticalAlignment` | `leading`／`center`／`trailing` 及 `top`／`center`／`bottom`，默认 `leading` 和 `top`                                              |
 | Wrap                    | `wrap`、`crossGap`                         | 默认不换行。启用后，横向溢出开新行、纵向溢出开新列。跨行／列间距默认沿用主间距的非负数值。`crossGap="auto"` 平分轨道之间的剩余空间 |
 | Text baseline alignment | `alignTextBaseline`                        | `false`，用于横向流                                                                                                                |
-| Clip content            | `clipContent`                              | `false`，启用后裁掉溢出内容                                                                                                        |
+| Clip content            | `clipContent`                              | `false`，启用后限制内容显示在 Frame 内                                                                                             |
 | Canvas stacking         | `canvasStacking`                           | `last-on-top`，可设为 `first-on-top`。DOM、读屏和键盘顺序仍按子项顺序排列                                                          |
 
 `gap="auto"` 在其分配轴上接管对齐。当剩余空间为负，间距降至零、子项从起点向后排列。单个子项使用 Between 时贴起点，使用 Around 或 Evenly 时居中。横向使用浏览器的文档方向，`dir="rtl"` 会令起点在右侧。[Figma 横向和纵向布局](https://help.figma.com/hc/en-us/articles/31289464393751-Use-the-horizontal-and-vertical-flows-in-auto-layout)
@@ -46,6 +46,8 @@ Wrap 使用数值跨距时，交叉轴上全部流内子项都是 Fill 会让各
 ## 布局动画
 
 `withoutAnimation` 的默认值为 `false`。更新尺寸、padding、gap、对齐、方向、换行、网格位置或子项时，Frame 和子项会在当前屏幕位置与新布局之间过渡。插入的子项淡入，移除子项时其余层和 Frame 会过渡到新位置。切换 `clipContent` 也会过渡裁切边界。
+
+溢出的单轨横向或纵向布局会额外播放子项进出动画。末尾新增项从末尾方向滑入。头部插入时，既有子项依次移动腾出位置，新项从头部滑入。删除时，离场层从相应方向滑出，其他子项回填。依赖插入或删除动效的动态列表应给子项提供稳定的 React `key`。
 
 布局动画默认使用 `--pk-duration-morph`（380ms）和 `--pk-ease-spring-settle`。初次挂载直接显示当前布局。上一次过渡尚未完成时，新的过渡从当前画面接续。浏览器先计算最终布局，再对显示位置和大小插值，因此布局读数（如 `offsetWidth`）可立即用于下一次计算，屏幕上的动画位置可通过 `getBoundingClientRect()` 读取。
 
@@ -57,6 +59,42 @@ Wrap 使用数值跨距时，交叉轴上全部流内子项都是 Fill 会让各
 ```
 
 设置 `withoutAnimation` 会关闭该 Frame 和嵌套 Frame 的布局过渡。外部父级的动画仍可带动整块内容。系统的 `prefers-reduced-motion: reduce` 也会关闭布局过渡。Storybook 的 **Layout Motion** 示例可切换方向、内容和裁切，并在过程中关闭动画。
+
+## 溢出、滚动与吸附
+
+| 属性               | 默认值                                 | 行为                                                                  |
+| ------------------ | -------------------------------------- | --------------------------------------------------------------------- |
+| `overflowAlpha`    | `true`                                 | 与 `clipContent` 一起使用，仅在对应该边缘还有溢出内容时启用透明度渐变 |
+| `scrollable`       | 随 `clipContent`，或随启用的吸附和跟随 | 使用原生滚动，隐藏滚动条。显式设为 `false` 可保留静态裁切             |
+| `scrollSnapping`   | `false`                                | 无换行的横向、纵向布局发生溢出时，自由滚动后吸附到最近的流内子项      |
+| `autoScrollToEdge` | `false`                                | 无换行的横向、纵向布局跟随对齐边。滚开暂停，回到边缘恢复              |
+
+吸附以主轴对齐为基准：横向的 `leading`、`center`、`trailing` 分别对齐子项的起点、中点、终点，纵向对应 `top`、`center`、`bottom`。吸附位置计入 Frame 内边距，横向遵循文字方向。系统减少动态效果或 `withoutAnimation` 开启时，吸附和自动跟随直接到达目标位置。
+
+贴边跟随在 `leading`／`top` 时锁定起点，在 `trailing`／`bottom` 时锁定终点。居中对齐时跟随终点。滚开后若列表在阅读位置之前插入或删除项目，Frame 会补偿滚动偏移，使仍在视口内的项目保持原位。
+
+```tsx
+<AutoLayout
+  as="section"
+  aria-label="实时消息"
+  direction="vertical"
+  width={320}
+  height={240}
+  gap={8}
+  padding={12}
+  verticalAlignment="bottom"
+  clipContent
+  autoScrollToEdge
+>
+  {messages.map((message) => (
+    <AutoLayout.Item key={message.id} width="fill">
+      {message.text}
+    </AutoLayout.Item>
+  ))}
+</AutoLayout>
+```
+
+可在 Storybook 的 **Overflow And Scroll** 示例中切换方向、对齐、溢出渐隐、吸附和跟随，并从两端增删项目。
 
 ## Frame 与子项尺寸
 
