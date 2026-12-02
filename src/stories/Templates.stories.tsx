@@ -5,7 +5,6 @@ import {
   Breadcrumb,
   CondensedEventHeader,
   Footer,
-  GamedayTicker,
   Navbar,
   SidebarNav,
   SpreadPicker,
@@ -16,7 +15,7 @@ import {
   OutcomeRow,
   PredictionHubCard,
 } from '../components/MarketCard/MarketCard';
-import { LivePriceChart, PriceChart } from '../components/Charts/Charts';
+import { CountdownCapsule, LivePriceMetrics } from '../components/LiveMarket';
 import { OrderBook } from '../components/OrderBook/OrderBook';
 import { TradeTicket, ChatPanel } from '../components/TradeTicket/TradeTicket';
 import { Accordion, ResolutionTimeline } from '../components/Accordion/Accordion';
@@ -40,7 +39,7 @@ type Story = StoryObj;
 const NAV_CATEGORIES = [
   { id: 'for-you', label: 'For You' },
   { id: 'live', label: 'Live', live: true },
-  { id: 'sports', label: 'Sports', badge: 'GAMEDAY' },
+  { id: 'sports', label: 'Sports' },
   { id: 'politics', label: 'Politics' },
   { id: 'crypto', label: 'Crypto' },
   { id: 'economics', label: 'Economics' },
@@ -131,22 +130,6 @@ function HomeHubTemplate() {
               { id: 'oct-1', label: 'Before Oct 1', priceCents: 35 },
               { id: 'nov-15', label: 'Before Nov 15', priceCents: 58 },
               { id: 'dec-31', label: 'Before Dec 31', priceCents: 67 },
-            ]}
-            heroSeries={[
-              {
-                id: 'oct-1',
-                label: 'Before Oct 1',
-                color: 'var(--pk-color-chart-1)',
-                currentValue: 35,
-                points: [24, 27, 29, 31, 30, 34, 35],
-              },
-              {
-                id: 'nov-15',
-                label: 'Before Nov 15',
-                color: 'var(--pk-color-chart-2)',
-                currentValue: 58,
-                points: [44, 48, 51, 54, 52, 56, 58],
-              },
             ]}
             heroComments={[
               { user: 'capitol_desk', text: 'Senate draft vote scheduled next Tuesday.' },
@@ -291,35 +274,6 @@ function PoliticsDetailTemplate() {
             background="var(--pk-color-elevated)"
             clipClassName="pk-tpl-panel"
           >
-            <PriceChart
-              size="lg"
-              closeDateLabel="Resolves Oct 1, 2026"
-              xLabels={['Feb', 'Mar', 'Apr', 'May', 'Jun']}
-              series={[
-                {
-                  id: 'oct',
-                  label: 'Before Oct 1',
-                  color: 'var(--pk-color-chart-1)',
-                  currentValue: 35,
-                  points: [22, 26, 29, 31, 35],
-                },
-                {
-                  id: 'nov',
-                  label: 'Before Nov 15',
-                  color: 'var(--pk-color-chart-2)',
-                  currentValue: 58,
-                  points: [41, 45, 49, 53, 58],
-                },
-              ]}
-            />
-          </SmoothSurface>
-
-          <SmoothSurface
-            radius="xl"
-            border
-            background="var(--pk-color-elevated)"
-            clipClassName="pk-tpl-panel"
-          >
             <OutcomeRow
               title="Shutdown occurs by October 1, 2026"
               probabilityPercent={35}
@@ -412,7 +366,6 @@ export const PoliticsEventDetail: Story = {
 
 function Crypto5mTemplate() {
   const [side, setSide] = useState<'yes' | 'no'>('yes');
-  const [tf, setTf] = useState('Live');
 
   return (
     <div className="pk-tpl-page">
@@ -434,18 +387,10 @@ function Crypto5mTemplate() {
             background="var(--pk-color-elevated)"
             clipClassName="pk-tpl-panel"
           >
-            <LivePriceChart
-              priceToBeat={94215.5}
-              currentPrice={94348.2}
-              deltaAmount="+$132.70"
-              deltaPercent="+0.14%"
-              remainingSeconds={142}
-              totalSeconds={300}
-              activeTimeframe={tf}
-              onTimeframeChange={setTf}
-              pastOutcomes={['down', 'up', 'up', 'down', 'up']}
-              points={[94190, 94210, 94235, 94228, 94262, 94290, 94312, 94348.2]}
-            />
+            <div className="pk-story-row">
+              <LivePriceMetrics priceToBeat={94215.5} currentPrice={94348.2} />
+              <CountdownCapsule remainingSeconds={142} totalSeconds={300} />
+            </div>
           </SmoothSurface>
 
           <OrderBook
@@ -507,7 +452,6 @@ export const Crypto5mLive: Story = {
 };
 
 function SportsMatchupTemplate() {
-  const [game, setGame] = useState('sea-sf');
   const [filter, setFilter] = useState('moneyline');
   const [spread, setSpread] = useState(-3.5);
   const [side, setSide] = useState<'yes' | 'no'>('yes');
@@ -518,33 +462,6 @@ function SportsMatchupTemplate() {
 
       <main className="pk-tpl-main pk-tpl-main--event">
         <div className="pk-tpl-col">
-          <GamedayTicker
-            activeId={game}
-            onSelect={setGame}
-            games={[
-              {
-                id: 'sea-sf',
-                timeLabel: 'Q3 · 08:42',
-                awayAbbr: 'SEA',
-                awayPct: 58,
-                awayColor: 'var(--pk-color-chart-3)',
-                homeAbbr: 'SF',
-                homePct: 42,
-                homeColor: 'var(--pk-color-buttons-critical)',
-              },
-              {
-                id: 'kc-buf',
-                timeLabel: '8:20 PM ET',
-                awayAbbr: 'KC',
-                awayPct: 51,
-                awayColor: 'var(--pk-color-buttons-critical)',
-                homeAbbr: 'BUF',
-                homePct: 49,
-                homeColor: 'var(--pk-color-brand-500)',
-              },
-            ]}
-          />
-
           <SmoothSurface
             radius="xl"
             border

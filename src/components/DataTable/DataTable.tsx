@@ -52,6 +52,8 @@ export interface DataTableProps<T extends { id: string }> {
   columns: Array<DataColumn<T>>;
   rows: T[];
   onRowClick?: (row: T) => void;
+  /** Returns content for a non-interactive row spanning all columns. Return null for a standard row. */
+  renderFullWidthRow?: (row: T) => React.ReactNode;
   /** Highlights a selected row cleanly. */
   selectedRowId?: string;
   /** Optional key representing active view/filter/tab/page so rows crossfade on switch. */
@@ -76,6 +78,7 @@ export function DataTable<T extends { id: string }>({
   columns,
   rows,
   onRowClick,
+  renderFullWidthRow,
   selectedRowId,
   transitionKey,
   animateRows = true,
@@ -301,7 +304,10 @@ export function DataTable<T extends { id: string }>({
                 </tr>
               ) : (
                 sortedRows.map((row) => {
-                  const selected = selectedRowId === row.id;
+                  const fullWidthContent = renderFullWidthRow?.(row);
+                  const fullWidth = fullWidthContent != null;
+                  const selected = !fullWidth && selectedRowId === row.id;
+                  const interactive = !fullWidth && onRowClick;
                   return (
                     <tr
                       key={row.id}
@@ -310,24 +316,30 @@ export function DataTable<T extends { id: string }>({
                         else rowRefs.current.delete(row.id);
                       }}
                       data-selected={selected ? 'true' : undefined}
-                      onClick={onRowClick ? () => onRowClick(row) : undefined}
-                      style={onRowClick ? { cursor: 'pointer' } : undefined}
+                      onClick={interactive ? () => interactive(row) : undefined}
+                      style={interactive ? { cursor: 'pointer' } : undefined}
                     >
-                      {columns.map((col) => {
-                        const align = col.align ?? 'start';
-                        return (
-                          <td
-                            key={col.id}
-                            data-label={typeof col.header === 'string' ? col.header : col.id}
-                            className={cn(
-                              align === 'end' && 'pk-table__align-end',
-                              align === 'center' && 'pk-table__align-center',
-                            )}
-                          >
-                            {renderCellContent(col, row)}
-                          </td>
-                        );
-                      })}
+                      {fullWidth ? (
+                        <td colSpan={columns.length} className="pk-table__spanning-cell">
+                          {fullWidthContent}
+                        </td>
+                      ) : (
+                        columns.map((col) => {
+                          const align = col.align ?? 'start';
+                          return (
+                            <td
+                              key={col.id}
+                              data-label={typeof col.header === 'string' ? col.header : col.id}
+                              className={cn(
+                                align === 'end' && 'pk-table__align-end',
+                                align === 'center' && 'pk-table__align-center',
+                              )}
+                            >
+                              {renderCellContent(col, row)}
+                            </td>
+                          );
+                        })
+                      )}
                     </tr>
                   );
                 })

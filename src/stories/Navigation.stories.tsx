@@ -13,13 +13,14 @@ import {
   Breadcrumb,
   CondensedEventHeader,
   Footer,
-  GamedayTicker,
   MobileBottomNav,
   Navbar,
   SidebarNav,
   SpreadPicker,
 } from '../components/Navigation/Navigation';
 import { Button, IconButton } from '../components/Button/Button';
+import { TextInput } from '../components/Input/Input';
+import { UnderlineNav } from '../components/Navigation/UnderlineNav';
 import { SearchPopover } from '../components/Overlays/Overlays';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
@@ -37,7 +38,7 @@ type Story = StoryObj;
 const CATEGORIES = [
   { id: 'for-you', label: 'For You' },
   { id: 'live', label: 'Live', live: true },
-  { id: 'sports', label: 'Sports', badge: 'GAMEDAY' },
+  { id: 'sports', label: 'Sports' },
   { id: 'politics', label: 'Politics' },
   { id: 'crypto', label: 'Crypto' },
   { id: 'economics', label: 'Economics' },
@@ -54,7 +55,8 @@ function NavbarDemo() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">Navbar &amp; CategoryNav</Text>
         <Text variant="body-3-regular" color="secondary">
-          Gliding indicator tabs, live search popover, and nested Odds/Theme menu.
+          The underline follows the active category, and its panel enters from the direction of
+          travel.
         </Text>
       </div>
 
@@ -62,6 +64,18 @@ function NavbarDemo() {
         categories={CATEGORIES}
         activeCategory={cat}
         onSelectCategory={setCat}
+        renderCategoryPanel={(id) => (
+          <SmoothSurface
+            radius="xl"
+            border
+            background="var(--pk-color-elevated)"
+            clipClassName="pk-fnd-card"
+          >
+            <Text as="h3" variant="heading-3-strong">
+              {CATEGORIES.find((category) => category.id === id)?.label} markets
+            </Text>
+          </SmoothSurface>
+        )}
         searchValue={query}
         onSearchChange={(val) => {
           setQuery(val);
@@ -103,6 +117,44 @@ function NavbarDemo() {
 export const HeaderNavbar: Story = {
   name: 'Navbar & CategoryNav',
   render: () => <NavbarDemo />,
+};
+
+function UnderlineNavigationDemo() {
+  const [activeId, setActiveId] = useState('profile');
+  const items = [
+    { id: 'profile', label: 'Profile' },
+    { id: 'display', label: 'Display' },
+    { id: 'privacy', label: 'Privacy' },
+  ];
+  return (
+    <UnderlineNav
+      items={items}
+      activeId={activeId}
+      onSelect={setActiveId}
+      ariaLabel="Account sections"
+      renderPanel={(id) => (
+        <SmoothSurface
+          radius="xl"
+          border
+          background="var(--pk-color-elevated)"
+          clipClassName="pk-fnd-card"
+        >
+          {id === 'profile' ? (
+            <TextInput aria-label="Display name" placeholder="Display name" />
+          ) : (
+            <Text as="h3" variant="heading-3-strong">
+              {items.find((item) => item.id === id)?.label} preferences
+            </Text>
+          )}
+        </SmoothSurface>
+      )}
+    />
+  );
+}
+
+export const UnderlineNavigation: Story = {
+  name: 'UnderlineNav',
+  render: () => <UnderlineNavigationDemo />,
 };
 
 function SidebarAndBreadcrumbDemo() {
@@ -166,55 +218,17 @@ export const SidebarAndBreadcrumb: Story = {
   render: () => <SidebarAndBreadcrumbDemo />,
 };
 
-function GamedayAndSpreadDemo() {
-  const [gameId, setGameId] = useState('sea-sf');
+function SpreadPickerDemo() {
   const [spread, setSpread] = useState(-3.5);
 
   return (
     <div className="pk-story-stack">
       <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">GamedayTicker &amp; SpreadPicker</Text>
+        <Text variant="heading-2-strong">SpreadPicker</Text>
         <Text variant="body-3-regular" color="secondary">
-          Horizontal matchup strip and NFL point-spread line stepper.
+          Point-spread line stepper.
         </Text>
       </div>
-
-      <GamedayTicker
-        activeId={gameId}
-        onSelect={setGameId}
-        games={[
-          {
-            id: 'sea-sf',
-            timeLabel: 'Q3 · 08:42',
-            awayAbbr: 'SEA',
-            awayPct: 58,
-            awayColor: 'var(--pk-color-chart-3)',
-            homeAbbr: 'SF',
-            homePct: 42,
-            homeColor: 'var(--pk-color-buttons-critical)',
-          },
-          {
-            id: 'kc-buf',
-            timeLabel: 'Tonight · 8:20 PM',
-            awayAbbr: 'KC',
-            awayPct: 51,
-            awayColor: 'var(--pk-color-buttons-critical)',
-            homeAbbr: 'BUF',
-            homePct: 49,
-            homeColor: 'var(--pk-color-brand-500)',
-          },
-          {
-            id: 'bos-lal',
-            timeLabel: 'Q2 · 04:15',
-            awayAbbr: 'BOS',
-            awayPct: 62,
-            awayColor: 'var(--pk-color-green-600)',
-            homeAbbr: 'LAL',
-            homePct: 38,
-            homeColor: 'var(--pk-color-chart-2)',
-          },
-        ]}
-      />
 
       <SmoothSurface
         radius="xl"
@@ -233,9 +247,9 @@ function GamedayAndSpreadDemo() {
   );
 }
 
-export const GamedayAndSpread: Story = {
-  name: 'GamedayTicker & SpreadPicker',
-  render: () => <GamedayAndSpreadDemo />,
+export const SpreadPickerExample: Story = {
+  name: 'SpreadPicker',
+  render: () => <SpreadPickerDemo />,
 };
 
 function HeaderMobileAndFooterDemo() {

@@ -2,7 +2,13 @@
 
 ## Unreleased
 
+### Removed
+
+- 移除 GameDay、Sparkline、CountdownRing、PriceChart 和 LivePriceChart。MarketCard 通过 `visual` 接入应用自带的内容。
+
 ### Fixed
+
+- 卡片交易动作停用选中轮廓压缩。CurrencyInput 聚焦时共用原生数字、选区和光标。
 
 - CapsulePill、筛选胶囊与 YES/NO 切换保留连续压扁和回弹，快速切换从当前轮廓接续。
 - CurrencyInput 用动画呈现光标与数字，零值禁止选中并为删除提供轻微横向反馈。
@@ -25,6 +31,9 @@
 
 ### Added
 
+- 新增 `UnderlineNav`，为导航项及关联面板提供双向 Spring 滑动。Navbar 和 CategoryNav 共用这一机制。
+- OrderBook 使用 DataTable 呈现买卖盘与价差，保留报价选择。
+
 - SettingsView 增加可组合的文本输入、选择、抽屉和小标题行，以及自定义控件插槽。
 
 - `AutoLayout` 默认平滑过渡 Frame 与子项几何和裁切边界，可用 `withoutAnimation` 关闭。
@@ -39,7 +48,7 @@
 
 ### Compatibility
 
-- 原有公共导出保留；包版本保持 0.1.0，未发布。
+- 图表和 GameDay 的导出按上述记录移除。包版本保持 0.1.0，未发布。
 - 新增 SmoothSurface.shape 与 CapsulePill 原生 ref。
 - 预期视觉变化限于修正轮廓和阴影；不重新设计现有页面。
 

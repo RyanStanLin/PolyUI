@@ -6,7 +6,7 @@ Import public components, hooks, utilities, and types from `polyui`. Import `pol
 
 Defaults and usage contracts: [component guide](components.md). Architecture: [maintenance guide](architecture.md).
 
-The root entry exports 112 runtime values and 156 types.
+The root entry exports 108 runtime values and 151 types.
 
 | Export | Kind | Owning source |
 | --- | --- | --- |
@@ -88,8 +88,6 @@ The root entry exports 112 runtime values and 156 types.
 | `CornerRadii` | type | [src/utils/smoothCurve.ts](../src/utils/smoothCurve.ts) |
 | `CountdownCapsule` | value | [src/components/LiveMarket/CountdownCapsule.tsx](../src/components/LiveMarket/CountdownCapsule.tsx) |
 | `CountdownCapsuleProps` | type | [src/components/LiveMarket/CountdownCapsule.tsx](../src/components/LiveMarket/CountdownCapsule.tsx) |
-| `CountdownRing` | value | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
-| `CountdownRingProps` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `Counter` | value | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
 | `CounterLabel` | value | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
 | `CounterLabelProps` | type | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
@@ -122,9 +120,6 @@ The root entry exports 112 runtime values and 156 types.
 | `formatOdds` | value | [src/utils/odds.ts](../src/utils/odds.ts) |
 | `FormField` | value | [src/components/Input/Input.tsx](../src/components/Input/Input.tsx) |
 | `FormFieldProps` | type | [src/components/Input/Input.tsx](../src/components/Input/Input.tsx) |
-| `GamedayGame` | type | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
-| `GamedayTicker` | value | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
-| `GamedayTickerProps` | type | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
 | `getSmoothCornerPath` | value | [src/utils/smoothCurve.ts](../src/utils/smoothCurve.ts) |
 | `Heading` | value | [src/components/Typography/Typography.tsx](../src/components/Typography/Typography.tsx) |
 | `HeadingProps` | type | [src/components/Typography/Typography.tsx](../src/components/Typography/Typography.tsx) |
@@ -139,8 +134,6 @@ The root entry exports 112 runtime values and 156 types.
 | `isVisualComponent` | value | [src/components/Icon/Icon.tsx](../src/components/Icon/Icon.tsx) |
 | `LeagueItem` | type | [src/components/DataTable/DataTable.tsx](../src/components/DataTable/DataTable.tsx) |
 | `LiveBadge` | value | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
-| `LivePriceChart` | value | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
-| `LivePriceChartProps` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `LivePriceDirection` | type | [src/components/LiveMarket/LivePriceMetrics.tsx](../src/components/LiveMarket/LivePriceMetrics.tsx) |
 | `LivePriceMetrics` | value | [src/components/LiveMarket/LivePriceMetrics.tsx](../src/components/LiveMarket/LivePriceMetrics.tsx) |
 | `LivePriceMetricsProps` | type | [src/components/LiveMarket/LivePriceMetrics.tsx](../src/components/LiveMarket/LivePriceMetrics.tsx) |
@@ -182,9 +175,6 @@ The root entry exports 112 runtime values and 156 types.
 | `PopularLeagues` | value | [src/components/DataTable/DataTable.tsx](../src/components/DataTable/DataTable.tsx) |
 | `PredictionHubCard` | value | [src/components/MarketCard/MarketCard.tsx](../src/components/MarketCard/MarketCard.tsx) |
 | `PredictionHubCardProps` | type | [src/components/MarketCard/MarketCard.tsx](../src/components/MarketCard/MarketCard.tsx) |
-| `PriceChart` | value | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
-| `PriceChartProps` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
-| `PriceSeries` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `ProgressBar` | value | [src/components/ProgressBar/ProgressBar.tsx](../src/components/ProgressBar/ProgressBar.tsx) |
 | `ProgressBarProps` | type | [src/components/ProgressBar/ProgressBar.tsx](../src/components/ProgressBar/ProgressBar.tsx) |
 | `ProgressTone` | type | [src/components/ProgressBar/ProgressBar.tsx](../src/components/ProgressBar/ProgressBar.tsx) |
@@ -244,8 +234,6 @@ The root entry exports 112 runtime values and 156 types.
 | `SmoothSurfaceProps` | type | [src/components/SmoothSurface/SmoothSurface.tsx](../src/components/SmoothSurface/SmoothSurface.tsx) |
 | `SPACE_VAR_MAP` | value | [src/tokens/index.ts](../src/tokens/index.ts) |
 | `SpaceToken` | type | [src/tokens/index.ts](../src/tokens/index.ts) |
-| `Sparkline` | value | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
-| `SparklineProps` | type | [src/components/Charts/Charts.tsx](../src/components/Charts/Charts.tsx) |
 | `Spinner` | value | [src/components/Feedback/Feedback.tsx](../src/components/Feedback/Feedback.tsx) |
 | `SpreadPicker` | value | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
 | `SpreadPickerProps` | type | [src/components/Navigation/Navigation.tsx](../src/components/Navigation/Navigation.tsx) |
@@ -275,6 +263,9 @@ The root entry exports 112 runtime values and 156 types.
 | `TradeTicket` | value | [src/components/TradeTicket/TradeTicket.tsx](../src/components/TradeTicket/TradeTicket.tsx) |
 | `TradeTicketProps` | type | [src/components/TradeTicket/TradeTicket.tsx](../src/components/TradeTicket/TradeTicket.tsx) |
 | `TypographyVariant` | type | [src/tokens/index.ts](../src/tokens/index.ts) |
+| `UnderlineNav` | value | [src/components/Navigation/UnderlineNav.tsx](../src/components/Navigation/UnderlineNav.tsx) |
+| `UnderlineNavItem` | type | [src/components/Navigation/UnderlineNav.tsx](../src/components/Navigation/UnderlineNav.tsx) |
+| `UnderlineNavProps` | type | [src/components/Navigation/UnderlineNav.tsx](../src/components/Navigation/UnderlineNav.tsx) |
 | `usePolyTheme` | value | [src/providers/PolyThemeProvider.tsx](../src/providers/PolyThemeProvider.tsx) |
 | `useSmoothCorners` | value | [src/components/SmoothSurface/useSmoothCorners.ts](../src/components/SmoothSurface/useSmoothCorners.ts) |
 | `VisualSlot` | type | [src/components/Icon/Icon.tsx](../src/components/Icon/Icon.tsx) |
@@ -728,69 +719,6 @@ export { CapsuleFilterBar } from '../CapsuleFilterBar/CapsuleFilterBar';
 export type { CapsuleFilterBarProps, CapsuleFilterOption, } from '../CapsuleFilterBar/CapsuleFilterBar';
 ```
 
-## components/Charts/Charts
-
-[Source](../src/components/Charts/Charts.tsx)
-
-```ts
-import { type LivePriceMetricsProps } from '../LiveMarket';
-import './Charts.css';
-export interface SparklineProps {
-    data: number[];
-    color?: string;
-    height?: 'sm' | 'md';
-    showFill?: boolean;
-    className?: string;
-}
-export declare function Sparkline({ data, color, height, showFill, className, }: SparklineProps): import("react").JSX.Element;
-export interface PriceSeries {
-    id: string;
-    label: string;
-    color: string;
-    currentValue: number;
-    points: number[];
-}
-export interface PriceChartProps {
-    series: PriceSeries[];
-    xLabels?: string[];
-    timeframes?: string[];
-    activeTimeframe?: string;
-    onTimeframeChange?: (tf: string) => void;
-    closeDateLabel?: string;
-    stepped?: boolean;
-    showWatermark?: boolean;
-    size?: 'sm' | 'md' | 'lg';
-    className?: string;
-}
-export declare function PriceChart({ series, xLabels, timeframes, activeTimeframe, onTimeframeChange, closeDateLabel, stepped, showWatermark, size, className, }: PriceChartProps): import("react").JSX.Element;
-export interface CountdownRingProps {
-    remainingSeconds: number;
-    totalSeconds: number;
-    className?: string;
-}
-export declare function CountdownRing({ remainingSeconds, totalSeconds, className }: CountdownRingProps): import("react").JSX.Element;
-export interface LivePriceChartProps {
-    priceToBeat: number;
-    currentPrice: number;
-    deltaAmount?: string | number;
-    deltaPercent?: string | number;
-    description?: LivePriceMetricsProps['description'];
-    priceToBeatLabel?: string;
-    currentPriceLabel?: string;
-    countdownColor?: string;
-    animate?: boolean;
-    remainingSeconds: number;
-    totalSeconds?: number;
-    points: number[];
-    pastOutcomes?: Array<'up' | 'down'>;
-    timeframes?: string[];
-    activeTimeframe?: string;
-    onTimeframeChange?: (tf: string) => void;
-    className?: string;
-}
-export declare function LivePriceChart({ priceToBeat, currentPrice, deltaAmount, deltaPercent, description, priceToBeatLabel, currentPriceLabel, countdownColor, animate, remainingSeconds, totalSeconds, points, pastOutcomes, timeframes, activeTimeframe, onTimeframeChange, className, }: LivePriceChartProps): import("react").JSX.Element;
-```
-
 ## components/DataTable/DataTable
 
 [Source](../src/components/DataTable/DataTable.tsx)
@@ -821,6 +749,8 @@ export interface DataTableProps<T extends {
     columns: Array<DataColumn<T>>;
     rows: T[];
     onRowClick?: (row: T) => void;
+    /** Returns content for a non-interactive row spanning all columns. Return null for a standard row. */
+    renderFullWidthRow?: (row: T) => React.ReactNode;
     /** Highlights a selected row cleanly. */
     selectedRowId?: string;
     /** Optional key representing active view/filter/tab/page so rows crossfade on switch. */
@@ -841,7 +771,7 @@ export interface DataTableProps<T extends {
 }
 export declare function DataTable<T extends {
     id: string;
-}>({ caption, columns, rows, onRowClick, selectedRowId, transitionKey, animateRows, density, loading, toolbar, footer, emptyState, className, }: DataTableProps<T>): React.JSX.Element;
+}>({ caption, columns, rows, onRowClick, renderFullWidthRow, selectedRowId, transitionKey, animateRows, density, loading, toolbar, footer, emptyState, className, }: DataTableProps<T>): React.JSX.Element;
 export declare function Pagination({ page, totalPages, onChange, className, }: {
     page: number;
     totalPages: number;
@@ -1314,7 +1244,6 @@ export declare function LivePriceMetrics({ priceToBeat, currentPrice, priceToBea
 [Source](../src/components/MarketCard/MarketCard.tsx)
 
 ```ts
-import { type PriceSeries } from '../Charts/Charts';
 import { type OcticonProps } from '../Icon/Icon';
 import { type OrderBookLevel } from '../OrderBook/OrderBook';
 import './MarketCard.css';
@@ -1330,7 +1259,7 @@ export interface MarketOutcomeItem {
     directionIcon?: 'up' | 'down';
 }
 export interface MarketCardProps {
-    variant?: 'event' | 'sports' | 'crypto-live' | 'crypto-sparkline' | 'hero';
+    variant?: 'event' | 'sports' | 'crypto-live' | 'crypto-compact' | 'hero';
     title: string;
     subtitle?: string;
     categoryLabel?: string;
@@ -1343,8 +1272,8 @@ export interface MarketCardProps {
     moreCount?: number;
     selectedOutcomeId?: string;
     onSelectOutcome?: (outcomeId: string) => void;
-    sparklineData?: number[];
-    heroSeries?: PriceSeries[];
+    /** Supplemental visual supplied by the consumer for hero and compact crypto cards. */
+    visual?: React.ReactNode;
     heroComments?: Array<{
         user: string;
         text: string;
@@ -1353,7 +1282,7 @@ export interface MarketCardProps {
     onCarouselNext?: () => void;
     className?: string;
 }
-export declare function MarketCard({ variant, title, subtitle, categoryLabel, thumbnailSrc, thumbnailFallback, thumbnailBg, liveText, marketCountLabel, outcomes, moreCount, selectedOutcomeId, onSelectOutcome, sparklineData, heroSeries, heroComments, onCarouselPrev, onCarouselNext, className, }: MarketCardProps): import("react").JSX.Element;
+export declare function MarketCard({ variant, title, subtitle, categoryLabel, thumbnailSrc, thumbnailFallback, thumbnailBg, liveText, marketCountLabel, outcomes, moreCount, selectedOutcomeId, onSelectOutcome, visual, heroComments, onCarouselPrev, onCarouselNext, className, }: MarketCardProps): import("react").JSX.Element;
 export interface OutcomeRowProps {
     title: string;
     probabilityPercent: number;
@@ -1366,10 +1295,9 @@ export interface OutcomeRowProps {
     onSelectSide?: (side: 'yes' | 'no') => void;
     orderBookAsks?: OrderBookLevel[];
     orderBookBids?: OrderBookLevel[];
-    graphSeries?: PriceSeries[];
     className?: string;
 }
-export declare function OutcomeRow({ title, probabilityPercent, deltaPercent, deltaDirection, yesPriceCents, noPriceCents, selectedSide, defaultExpanded, onSelectSide, orderBookAsks, orderBookBids, graphSeries, className, }: OutcomeRowProps): import("react").JSX.Element;
+export declare function OutcomeRow({ title, probabilityPercent, deltaPercent, deltaDirection, yesPriceCents, noPriceCents, selectedSide, defaultExpanded, onSelectSide, orderBookAsks, orderBookBids, className, }: OutcomeRowProps): import("react").JSX.Element;
 export interface MatchupScorebugProps {
     awayAbbr: string;
     awayRecord: string;
@@ -1418,13 +1346,17 @@ export interface CategoryNavProps {
     items: CategoryNavItem[];
     activeId: string;
     onSelect: (id: string) => void;
+    /** Supplies the content displayed below the navigation for each category. */
+    renderPanel?: (id: string) => React.ReactNode;
     className?: string;
 }
-export declare function CategoryNav({ items, activeId, onSelect, className }: CategoryNavProps): React.JSX.Element;
+export declare function CategoryNav(props: CategoryNavProps): React.JSX.Element;
 export interface NavbarProps {
     categories: CategoryNavItem[];
     activeCategory: string;
     onSelectCategory: (id: string) => void;
+    /** Supplies category panels placed below the sticky header. */
+    renderCategoryPanel?: (id: string) => React.ReactNode;
     searchValue?: string;
     onSearchChange?: (val: string) => void;
     onSearchFocus?: () => void;
@@ -1436,7 +1368,7 @@ export interface NavbarProps {
     extraMenuItems?: DropdownMenuItem[];
     className?: string;
 }
-export declare function Navbar({ categories, activeCategory, onSelectCategory, searchValue, onSearchChange, onSearchFocus, onSearchBlur, searchPopover, onLoginClick, onSignUpClick, extraMenuItems, className, }: NavbarProps): React.JSX.Element;
+export declare function Navbar({ categories, activeCategory, onSelectCategory, renderCategoryPanel, searchValue, onSearchChange, onSearchFocus, onSearchBlur, searchPopover, onLoginClick, onSignUpClick, extraMenuItems, className, }: NavbarProps): React.JSX.Element;
 export interface BreadcrumbItem {
     label: React.ReactNode;
     leadingVisual?: VisualSlot;
@@ -1467,24 +1399,6 @@ export interface SidebarNavProps {
     className?: string;
 }
 export declare function SidebarNav({ allLabel, sectionLabel, items, activeId, onSelect, className, }: SidebarNavProps): React.JSX.Element;
-export interface GamedayGame {
-    id: string;
-    timeLabel: string;
-    awayAbbr: string;
-    awayPct: number;
-    awayColor: string;
-    homeAbbr: string;
-    homePct: number;
-    homeColor: string;
-}
-export interface GamedayTickerProps {
-    games: GamedayGame[];
-    activeId: string;
-    onSelect: (id: string) => void;
-    onGamedayClick?: () => void;
-    className?: string;
-}
-export declare function GamedayTicker({ games, activeId, onSelect, onGamedayClick, className, }: GamedayTickerProps): React.JSX.Element;
 export interface SpreadPickerProps {
     lines: number[];
     value: number;
@@ -1558,12 +1472,38 @@ export interface CondensedEventHeaderProps {
 export declare function CondensedEventHeader({ title, thumbnailSrc, thumbnailFallback, thumbnailBg, categoryLabel, volumeLabel, condensed, bookmarked, onToggleBookmark, onCopyLink, onEmbedCode, onShare, extraActions, className, }: CondensedEventHeaderProps): React.JSX.Element;
 ```
 
+## components/Navigation/UnderlineNav
+
+[Source](../src/components/Navigation/UnderlineNav.tsx)
+
+```ts
+import { type ReactNode } from 'react';
+import './Navigation.css';
+export interface UnderlineNavItem {
+    id: string;
+    label: ReactNode;
+    className?: string;
+}
+export interface UnderlineNavProps {
+    items: UnderlineNavItem[];
+    activeId: string;
+    onSelect: (id: string) => void;
+    ariaLabel?: string;
+    className?: string;
+    /** Adds an associated tab panel for each item. Panels stay mounted across selections. */
+    renderPanel?: (id: string) => ReactNode;
+    /** Places the tab strip in layout chrome such as a sticky header. */
+    renderNavigation?: (navigation: ReactNode) => ReactNode;
+}
+export declare function UnderlineNav({ items, activeId, onSelect, ariaLabel, className, renderPanel, renderNavigation, }: UnderlineNavProps): import("react").JSX.Element;
+```
+
 ## components/OrderBook/OrderBook
 
 [Source](../src/components/OrderBook/OrderBook.tsx)
 
 ```ts
-import { type PriceSeries } from '../Charts/Charts';
+import { type ReactNode } from 'react';
 import './OrderBook.css';
 export interface OrderBookLevel {
     priceCents: number;
@@ -1577,12 +1517,11 @@ export interface OrderBookProps {
     bids: OrderBookLevel[];
     lastPriceCents?: number;
     spreadCents?: number | null;
-    graphSeries?: PriceSeries[];
-    aboutContent?: React.ReactNode;
+    aboutContent?: ReactNode;
     onSelectPrice?: (priceCents: number, side: 'yes' | 'no') => void;
     className?: string;
 }
-export declare function OrderBook({ yesLabel, noLabel, asks, bids, lastPriceCents, spreadCents, graphSeries, aboutContent, onSelectPrice, className, }: OrderBookProps): import("react").JSX.Element;
+export declare function OrderBook({ yesLabel, noLabel, asks, bids, lastPriceCents, spreadCents, aboutContent, onSelectPrice, className, }: OrderBookProps): import("react").JSX.Element;
 ```
 
 ## components/OutcomeButton/OutcomeButton
@@ -1615,8 +1554,10 @@ export interface OutcomeButtonProps extends Omit<React.ButtonHTMLAttributes<HTML
     trailingVisual?: VisualSlot;
     /** Enables animated price/label transitions via NumberFlow / MorphText. @default true */
     animate?: boolean;
+    /** Applies the selection spring to the button face. Defaults to true for Yes and No tones. */
+    squishOnSelection?: boolean;
 }
-export declare function OutcomeButton({ label, priceCents, tone, selected, alwaysColored, teamColor, colors, oddsFormat: propFormat, size, widthMode, depth, leadingVisual, trailingVisual, animate, className, ...rest }: OutcomeButtonProps): React.JSX.Element;
+export declare function OutcomeButton({ label, priceCents, tone, selected, alwaysColored, teamColor, colors, oddsFormat: propFormat, size, widthMode, depth, leadingVisual, trailingVisual, animate, squishOnSelection, className, ...rest }: OutcomeButtonProps): React.JSX.Element;
 export interface QuickPresetChipProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
     label: string;
     active?: boolean;

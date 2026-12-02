@@ -1,16 +1,14 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { CountdownRing, LivePriceChart, PriceChart, Sparkline } from '../components/Charts/Charts';
 import { OrderBook } from '../components/OrderBook/OrderBook';
 import { DataTable, Pagination, PopularLeagues } from '../components/DataTable/DataTable';
 import { Badge } from '../components/Badge/Badge';
 import { Button } from '../components/Button/Button';
 import { SegmentedControl } from '../components/Tabs/Tabs';
-import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
 
 const meta: Meta = {
-  title: 'Data & Charts/Visualizations & Book',
+  title: 'Data/Tables & Order Book',
   parameters: {
     layout: 'padded',
   },
@@ -19,167 +17,24 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const SparklinesAndCountdown: Story = {
-  name: 'Sparkline & CountdownRing',
-  render: () => (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">Sparkline &amp; CountdownRing</Text>
-        <Text variant="body-3-regular" color="secondary">
-          Inline crypto trendlines and SVG market interval countdown rings.
-        </Text>
-      </div>
-
-      <div className="pk-story-grid">
-        <SmoothSurface
-          radius="xl"
-          border
-          background="var(--pk-color-elevated)"
-          clipClassName="pk-fnd-card"
-        >
-          <Text variant="body-3-strong">BTC 5m Uptrend</Text>
-          <Sparkline
-            data={[94120, 94180, 94150, 94230, 94310, 94290, 94420]}
-            color="var(--pk-color-chart-yes)"
-            height="sm"
-          />
-        </SmoothSurface>
-
-        <SmoothSurface
-          radius="xl"
-          border
-          background="var(--pk-color-elevated)"
-          clipClassName="pk-fnd-card"
-        >
-          <Text variant="body-3-strong">ETH Volatility</Text>
-          <Sparkline
-            data={[3320, 3310, 3295, 3315, 3280, 3265, 3258]}
-            color="var(--pk-color-chart-no)"
-            height="sm"
-          />
-        </SmoothSurface>
-
-        <SmoothSurface
-          radius="xl"
-          border
-          background="var(--pk-color-elevated)"
-          clipClassName="pk-fnd-card"
-        >
-          <Text variant="body-3-strong">Settlement Timers</Text>
-          <div className="pk-story-row">
-            <CountdownRing remainingSeconds={218} totalSeconds={300} />
-            <CountdownRing remainingSeconds={74} totalSeconds={300} />
-            <CountdownRing remainingSeconds={12} totalSeconds={300} />
-          </div>
-        </SmoothSurface>
-      </div>
-    </div>
-  ),
-};
-
-function PriceChartDemo() {
-  const [tf, setTf] = useState('ALL');
-
-  return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">PriceChart</Text>
-        <Text variant="body-3-regular" color="secondary">
-          Multi-series probability trajectory chart with scrub tooltip and Polymarket watermark.
-        </Text>
-      </div>
-
-      <SmoothSurface
-        radius="xl"
-        border
-        background="var(--pk-color-elevated)"
-        clipClassName="pk-fnd-card"
-      >
-        <PriceChart
-          size="md"
-          closeDateLabel="Resolves Oct 1, 2026"
-          activeTimeframe={tf}
-          onTimeframeChange={setTf}
-          xLabels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
-          series={[
-            {
-              id: 'shutdown-yes',
-              label: 'Before Oct 1',
-              color: 'var(--pk-color-chart-1)',
-              currentValue: 35,
-              points: [22, 26, 29, 31, 28, 33, 35],
-            },
-            {
-              id: 'shutdown-nov',
-              label: 'Before Nov 15',
-              color: 'var(--pk-color-chart-2)',
-              currentValue: 58,
-              points: [41, 44, 48, 52, 50, 56, 58],
-            },
-          ]}
-        />
-      </SmoothSurface>
-    </div>
-  );
-}
-
-export const MultiSeriesPriceChart: Story = {
-  name: 'PriceChart',
-  render: () => <PriceChartDemo />,
-};
-
-function LiveCryptoChartDemo() {
-  const [tf, setTf] = useState('Live');
-
-  return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">LivePriceChart (BTC 5m)</Text>
-        <Text variant="body-3-regular" color="secondary">
-          Price-to-Beat dashed baseline, delta badge, past streak history, and timer ring.
-        </Text>
-      </div>
-
-      <SmoothSurface
-        radius="xl"
-        border
-        background="var(--pk-color-elevated)"
-        clipClassName="pk-fnd-card"
-      >
-        <LivePriceChart
-          priceToBeat={94215.5}
-          currentPrice={94348.2}
-          deltaAmount="+$132.70"
-          deltaPercent="+0.14%"
-          remainingSeconds={142}
-          totalSeconds={300}
-          activeTimeframe={tf}
-          onTimeframeChange={setTf}
-          pastOutcomes={['down', 'up', 'up', 'down', 'up']}
-          points={[94190, 94210, 94205, 94235, 94228, 94262, 94290, 94275, 94312, 94348.2]}
-        />
-      </SmoothSurface>
-    </div>
-  );
-}
-
-export const LiveCryptoPriceChart: Story = {
-  name: 'LivePriceChart',
-  render: () => <LiveCryptoChartDemo />,
-};
-
-export const OrderBookDepth: Story = {
+export const OrderBookExample: Story = {
   name: 'OrderBook',
-  render: () => (
+  render: () => <OrderBookDemo />,
+};
+
+function OrderBookDemo() {
+  const [selected, setSelected] = useState<{ price: number; side: string }>();
+  return (
     <div className="pk-story-stack">
       <div className="pk-story-section-head">
-        <Text variant="heading-2-strong">OrderBook (Asks, Bids, Spread &amp; Graph)</Text>
+        <Text variant="heading-2-strong">OrderBook</Text>
         <Text variant="body-3-regular" color="secondary">
-          Cumulative liquidity bars with interactive Trade Yes / Trade No, Graph, and About tabs.
+          A DataTable for asks, bids, and spread with Trade Yes / Trade No and About tabs.
         </Text>
       </div>
 
       <OrderBook
+        onSelectPrice={(price, side) => setSelected({ price, side })}
         lastPriceCents={35}
         spreadCents={1}
         asks={[
@@ -192,24 +47,20 @@ export const OrderBookDepth: Story = {
           { priceCents: 34, shares: 5100, totalUsd: 1734 },
           { priceCents: 33, shares: 6800, totalUsd: 2244 },
         ]}
-        graphSeries={[
-          {
-            id: 'yes',
-            label: 'Yes',
-            color: 'var(--pk-color-chart-yes)',
-            currentValue: 35,
-            points: [28, 30, 32, 31, 34, 35],
-          },
-        ]}
         aboutContent={
           <Text variant="body-3-regular" color="secondary">
             Market settles strictly based on official U.S. Treasury appropriation lapse filings.
           </Text>
         }
       />
+      {selected && (
+        <output>
+          Selected {selected.side.toUpperCase()} at {selected.price}¢
+        </output>
+      )}
     </div>
-  ),
-};
+  );
+}
 
 interface LeaderboardRow {
   id: string;

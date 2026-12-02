@@ -29,7 +29,7 @@ function MarketCardVariantsDemo() {
       <div className="pk-story-section-head">
         <Text variant="heading-2-strong">MarketCard Variants</Text>
         <Text variant="body-3-regular" color="secondary">
-          Event, Sports matchup, Crypto live 5m, Crypto sparkline, and featured Hero cards.
+          Event, Sports matchup, Crypto live 5m, Compact crypto, and featured Hero cards.
         </Text>
       </div>
 
@@ -46,22 +46,6 @@ function MarketCardVariantsDemo() {
           { id: 'cut-25', label: '25 bps cut', priceCents: 64 },
           { id: 'hold', label: 'No change', priceCents: 29 },
           { id: 'cut-50', label: '50+ bps cut', priceCents: 7 },
-        ]}
-        heroSeries={[
-          {
-            id: 'cut-25',
-            label: '25 bps cut',
-            color: 'var(--pk-color-chart-1)',
-            currentValue: 64,
-            points: [48, 52, 56, 61, 59, 63, 64],
-          },
-          {
-            id: 'hold',
-            label: 'No change',
-            color: 'var(--pk-color-chart-2)',
-            currentValue: 29,
-            points: [41, 38, 35, 31, 33, 30, 29],
-          },
         ]}
         heroComments={[
           { user: 'macrodesk', text: 'CPI print keeps June cut odds anchored near 64%.' },
@@ -124,12 +108,11 @@ function MarketCardVariantsDemo() {
         />
 
         <MarketCard
-          variant="crypto-sparkline"
+          variant="crypto-compact"
           title="BTC above $95,000 today?"
           subtitle="$94,348 · +0.6%"
           thumbnailFallback="BTC"
           thumbnailBg="var(--pk-color-chart-crypto)"
-          sparklineData={[93900, 94050, 94180, 94120, 94280, 94348]}
           outcomes={[
             { id: 'yes', label: 'Yes', priceCents: 61, tone: 'yes' },
             { id: 'no', label: 'No', priceCents: 39, tone: 'no' },

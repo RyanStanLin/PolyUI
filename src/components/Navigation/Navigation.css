@@ -1,4 +1,4 @@
-/* App Shell Navigation: Brand, Navbar, CategoryNav, Sidebar, Breadcrumb, GamedayTicker, SpreadPicker, Footer */
+/* App Shell Navigation: Brand, Navbar, UnderlineNav, Sidebar, Breadcrumb, SpreadPicker, Footer */
 
 .pk-navbar {
   position: sticky;
@@ -67,7 +67,7 @@
   line-height: var(--pk-leading-condensed);
 }
 
-/* CategoryNav */
+/* Underline navigation */
 .pk-catnav {
   position: relative;
   display: flex;
@@ -99,18 +99,19 @@
 }
 
 .pk-catnav__item:hover,
-.pk-catnav__item[aria-current='page'] {
+.pk-catnav__item[aria-current='page'],
+.pk-catnav__item[aria-selected='true'] {
   color: var(--pk-color-content-primary);
 }
 
-.pk-catnav__item[data-live='true'] {
+.pk-catnav__item--live {
   color: var(--pk-color-red-strong);
 }
 
 .pk-catnav__glide {
   position: absolute;
   inset-block-end: 0;
-  inset-inline-start: 0;
+  left: 0;
   inline-size: var(--pk-cat-w, 0);
   block-size: var(--pk-nav-underline-height);
   background: var(--pk-color-content-primary);
@@ -119,6 +120,26 @@
   transition:
     transform var(--pk-duration-spring) var(--pk-ease-spring),
     inline-size var(--pk-duration-spring) var(--pk-ease-spring);
+}
+
+/* Content stays in normal flow once its slide finishes. */
+.pk-underline-nav__stage {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.pk-underline-nav__stage > [role='tabpanel']:not([hidden]) {
+  display: flow-root;
+}
+
+.pk-underline-nav__stage[data-sliding='true'] {
+  overflow: clip;
+}
+
+.pk-underline-nav__stage > [data-leaving='true'] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
 }
 
 /* Breadcrumb */
@@ -279,63 +300,6 @@
   gap: var(--pk-space-0-5);
   padding-block-start: var(--pk-space-0-5);
   padding-inline-start: var(--pk-space-3);
-}
-
-/* Sports Gameday Ticker Strip */
-.pk-gameday {
-  display: flex;
-  align-items: center;
-  gap: var(--pk-space-2);
-  inline-size: 100%;
-}
-
-.pk-gameday__scroll {
-  display: flex;
-  align-items: stretch;
-  gap: var(--pk-space-2);
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex: 1;
-  padding: var(--pk-space-0-5);
-}
-
-.pk-gameday__scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.pk-game-card {
-  inline-size: var(--pk-game-card-width);
-  block-size: var(--pk-game-card-height);
-  flex-shrink: 0;
-  cursor: pointer;
-  border: var(--pk-border-width-0);
-  background: transparent;
-  padding: var(--pk-space-0);
-  text-align: start;
-}
-
-.pk-game-card__inner {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  inline-size: 100%;
-  block-size: 100%;
-  padding-inline: var(--pk-space-2-5);
-  padding-block: var(--pk-space-2);
-  box-sizing: border-box;
-}
-
-.pk-game-card__team {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-2);
-}
-
-.pk-game-card__team-id {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-1-5);
 }
 
 /* Spread Picker (< 3.5 2.5 1.5 <> 1.5 2 >) */

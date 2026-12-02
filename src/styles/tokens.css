@@ -662,12 +662,6 @@
   /* 72px */
   --pk-table-cell-padding-x: var(--pk-space-3-5);
   --pk-table-cell-padding-y: var(--pk-space-2-5);
-  --pk-game-card-width: 9.75rem;
-  /* 156px */
-  --pk-game-card-width-sm: 8rem;
-  /* 128px */
-  --pk-game-card-height: 4.25rem;
-  /* 68px */
   --pk-card-featured-height: 12.375rem;
   /* 198px */
   --pk-card-hero-height: 21rem;

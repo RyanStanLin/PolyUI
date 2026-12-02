@@ -255,7 +255,12 @@
     text-align: end;
   }
 
-  .pk-table tbody td::before {
+  .pk-table tbody td.pk-table__spanning-cell {
+    display: block;
+    text-align: start;
+  }
+
+  .pk-table tbody td[data-label]::before {
     content: attr(data-label);
     color: var(--pk-color-content-tertiary);
     text-align: start;

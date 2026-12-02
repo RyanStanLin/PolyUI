@@ -74,8 +74,8 @@
   color: var(--pk-color-content-tertiary);
 }
 
-/* Sparkline Featured Card */
-.pk-spark-card__grid {
+/* Compact crypto card */
+.pk-compact-market-card__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -83,7 +83,7 @@
   padding: var(--pk-space-4);
 }
 
-.pk-spark-card__actions {
+.pk-compact-market-card__actions {
   display: flex;
   flex-direction: column;
   gap: var(--pk-space-2);
@@ -92,9 +92,12 @@
 /* Hero Carousel Featured Market Card */
 .pk-hero-card__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: var(--pk-space-6);
   padding: var(--pk-space-5);
+}
+
+.pk-hero-card__grid--with-aside {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
 }
 
 .pk-hero-card__comments {
@@ -218,7 +221,7 @@
 }
 
 @media (max-width: 48rem) {
-  .pk-hero-card__grid {
+  .pk-hero-card__grid--with-aside {
     grid-template-columns: 1fr;
   }
 }

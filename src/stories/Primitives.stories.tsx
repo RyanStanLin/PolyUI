@@ -156,6 +156,7 @@ function OutcomePlayground() {
             label="Yes"
             priceCents={64}
             tone="yes"
+            squishOnSelection={false}
             selected={selected === 'yes'}
             onClick={() => setSelected('yes')}
           />
@@ -163,6 +164,7 @@ function OutcomePlayground() {
             label="No"
             priceCents={36}
             tone="no"
+            squishOnSelection={false}
             selected={selected === 'no'}
             onClick={() => setSelected('no')}
           />
@@ -172,6 +174,7 @@ function OutcomePlayground() {
             tone="team"
             teamColor="var(--pk-color-chart-3)"
             alwaysColored
+            squishOnSelection={false}
             selected={selected === 'sea'}
             onClick={() => setSelected('sea')}
           />
@@ -181,6 +184,7 @@ function OutcomePlayground() {
             tone="team"
             teamColor="var(--pk-color-buttons-critical)"
             alwaysColored
+            squishOnSelection={false}
             selected={selected === 'sf'}
             onClick={() => setSelected('sf')}
           />
@@ -257,7 +261,7 @@ export const BadgesAndIndicators: Story = {
           </Badge>
           <Badge variant="warning">Paused</Badge>
           <Badge variant="media" pill>
-            GAMEDAY
+            FEATURED
           </Badge>
         </div>
 

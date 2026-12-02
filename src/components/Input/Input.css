@@ -189,13 +189,16 @@
   min-inline-size: var(--pk-space-4);
 }
 
+/* The hidden mirror reserves the native editor's width, including space for the caret. */
 .pk-currency__mirror,
-.pk-currency__readout {
+.pk-currency__readout,
+.pk-currency__native {
   grid-area: 1 / 1;
-  white-space: pre;
   font-variant-numeric: tabular-nums;
-  padding: var(--pk-space-0);
-  pointer-events: none;
+  font-kerning: none;
+  white-space: pre;
+  padding: 0;
+  padding-inline-end: var(--pk-space-1);
 }
 
 .pk-currency__mirror {
@@ -203,83 +206,35 @@
 }
 
 .pk-currency__readout {
-  position: absolute;
-  inset: 0 auto auto 0;
+  justify-self: start;
   user-select: none;
+  pointer-events: none;
 }
 
-.pk-currency__caret-probe {
-  display: inline-block;
-  inline-size: 0;
-  block-size: 0;
+.pk-currency__sizer:focus-within .pk-currency__readout {
+  visibility: hidden;
 }
 
 .pk-currency__native {
-  grid-area: 1 / 1;
+  appearance: none;
+  box-sizing: border-box;
   inline-size: 100%;
-  min-inline-size: 100%;
-  padding: var(--pk-space-0);
-  border: var(--pk-border-width-0);
+  min-inline-size: 0;
+  border: 0;
   background: transparent;
   color: transparent;
   caret-color: transparent;
   text-align: start;
-  font-variant-numeric: tabular-nums;
   outline: none;
 }
 
+.pk-currency__native:focus {
+  color: inherit;
+  caret-color: var(--pk-color-brand-500);
+}
+
 .pk-currency__native::selection {
-  color: var(--pk-color-content-primary);
   background: var(--pk-color-brand-subtle);
-}
-
-.pk-currency__caret {
-  position: absolute;
-  inset-block-start: 17%;
-  inset-block-end: 17%;
-  inset-inline-start: 0;
-  inline-size: var(--pk-border-width-thick);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--pk-duration-normal) var(--pk-ease-spring-settle),
-    opacity var(--pk-duration-fast) var(--pk-ease-spring-settle);
-}
-
-.pk-currency__caret[data-visible='true'] {
-  opacity: 1;
-}
-
-.pk-currency__caret::before {
-  content: '';
-  display: block;
-  block-size: 100%;
-  border-radius: var(--pk-radius-max);
-  corner-shape: round;
-  background: var(--pk-color-brand-500);
-}
-
-.pk-currency__caret[data-visible='true']::before {
-  animation: pk-currency-caret-pulse var(--pk-duration-pulse) var(--pk-ease-spring-settle) infinite;
-}
-
-@keyframes pk-currency-caret-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: var(--pk-opacity-muted);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pk-currency__caret {
-    transition: none;
-  }
-  .pk-currency__caret[data-visible='true']::before {
-    animation: none;
-  }
 }
 
 /* Stepper Input (- 36¢ + / - 0 +) */
@@ -399,7 +354,7 @@
   .pk-input-shell,
   .pk-stepper,
   .pk-stepper__btn,
-  .pk-currency__display {
+  .pk-currency {
     transition: none;
   }
 }

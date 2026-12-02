@@ -117,7 +117,7 @@ test('zero currency has no selection or focus border and deletion shakes without
   await openStory(page, 'trading-cards-tickets-chat--trade-tickets-and-chat', colorScheme);
   const currency = page.locator('.pk-currency').first();
   const input = currency.getByRole('textbox', { name: 'Amount' });
-  const caret = currency.locator('.pk-currency__caret');
+  const readout = currency.locator('.pk-currency__readout');
   await input.dblclick();
   await expect(input).toBeFocused();
   await input.press('ControlOrMeta+a');
@@ -128,8 +128,8 @@ test('zero currency has no selection or focus border and deletion shakes without
     ]),
   ).toEqual([1, 1]);
   await expect(currency).toHaveCSS('outline-style', 'none');
-  await expect(caret).toHaveAttribute('data-visible', 'true');
-  const zeroCaret = await caret.getAttribute('style');
+  await expect(input).toHaveCSS('outline-style', 'none');
+  await expect(readout).toBeHidden();
 
   await input.press('Backspace');
   await expect(input).toHaveValue('0');
@@ -147,15 +147,31 @@ test('zero currency has no selection or focus border and deletion shakes without
 
   await input.pressSequentially('12.50');
   await expect(input).toHaveValue('12.50');
-  await expect(currency.locator('.pk-currency__readout .pk-number-flow')).toHaveCount(1);
-  await expect(caret).not.toHaveAttribute('style', zeroCaret!);
-  await input.press('ControlOrMeta+ArrowLeft');
-  await expect.poll(() => caret.getAttribute('style')).toContain('translateX(0px)');
+  await expect(readout.locator('.pk-number-flow')).toHaveCount(1);
+  await input.blur();
+  await expect(readout).toBeVisible();
+  const unfocusedBounds = await input.boundingBox();
+  const unfocusedCaret = await input.evaluate((element) => getComputedStyle(element).caretColor);
+  await input.focus();
+  await expect(readout).toBeHidden();
+  expect(await input.boundingBox()).toEqual(unfocusedBounds);
+  expect(await input.evaluate((element) => getComputedStyle(element).caretColor)).not.toBe(
+    unfocusedCaret,
+  );
+  expect(await input.evaluate((element) => element.getAnimations().length)).toBe(0);
+
+  await input.evaluate((element: HTMLInputElement) => element.setSelectionRange(1, 4));
+  expect(
+    await input.evaluate((element: HTMLInputElement) =>
+      element.value.slice(element.selectionStart!, element.selectionEnd!),
+    ),
+  ).toBe('2.5');
+  await input.press('Backspace');
+  await expect(input).toHaveValue('10');
   await input.press('ControlOrMeta+a');
-  await expect(caret).toHaveAttribute('data-visible', 'false');
   await input.press('Backspace');
   await expect(input).toHaveValue('0');
-  await expect(caret).toHaveAttribute('data-visible', 'true');
+  await expect(readout).toBeHidden();
 });
 
 test('Preferences slides to Theme and reverses back with keyboard focus restored', async ({
@@ -306,4 +322,84 @@ test('generic Settings View composes text fields, selection buttons, subtitles, 
   await drawer.getByRole('button', { name: 'Close drawer' }).click();
   await expect(drawer).toBeHidden();
   await expect(notifications).toBeFocused();
+});
+
+test('market card actions do not distort their button faces on selection', async ({
+  page,
+  colorScheme,
+}) => {
+  await holdMotion(page, [squish]);
+  await openStory(page, 'primitives-all-primitives--outcomes-and-chips', colorScheme);
+  const card = page.locator('.pk-fnd-card').filter({ hasText: 'Binary & Neutral Card Actions' });
+  const actions = card.locator('.pk-story-row').first().getByRole('button');
+  for (const index of [1, 2, 3, 0]) {
+    await actions.nth(index).click();
+    await expect(actions.nth(index)).toHaveAttribute('aria-pressed', 'true');
+    expect(
+      await actions.evaluateAll(
+        (buttons, id) =>
+          buttons.some((button) => button.getAnimations().some((motion) => motion.id === id)),
+        squish,
+      ),
+    ).toBe(false);
+  }
+});
+
+test('underline navigation slides both ways and preserves the outgoing panel as an inert layer', async ({
+  page,
+  colorScheme,
+}) => {
+  const enter = 'polyui-underline-panel-enter';
+  const leave = 'polyui-underline-panel-leave';
+  await holdMotion(page, [enter, leave]);
+  await openStory(page, 'navigation-shell-navigation--header-navbar', colorScheme);
+  const tabs = page.getByRole('tablist', { name: 'Categories' });
+  const politics = tabs.getByRole('tab', { name: 'Politics' });
+  const crypto = tabs.getByRole('tab', { name: 'Crypto' });
+  const outgoing = page.locator('[role="tabpanel"][data-leaving]');
+  await expect(page.getByRole('tabpanel', { name: 'Politics' })).toBeVisible();
+  await politics.focus();
+  await politics.press('ArrowRight');
+
+  await expect(crypto).toBeFocused();
+  const cryptoPanel = page.getByRole('tabpanel', { name: 'Crypto' });
+  await expect(cryptoPanel).toBeAttached();
+  const [start, middle, end] = await sampleMotion(cryptoPanel, enter, [0, 0.4, 0.99], 'translate');
+  expect(start[0]).toBeGreaterThan(middle[0]);
+  expect(middle[0]).toBeGreaterThan(end[0]);
+  expect(end[0]).toBeLessThan(1);
+  expect(await outgoing.evaluate((panel: HTMLElement) => panel.inert)).toBe(true);
+  const [exit] = await sampleMotion(outgoing, leave, [0.65], 'translate');
+  expect(exit[0]).toBeLessThan(0);
+  await cryptoPanel.evaluate((panel, id) => {
+    panel
+      .getAnimations()
+      .find((animation) => animation.id === id)!
+      .finish();
+  }, enter);
+  await expect(outgoing).toHaveCount(0);
+
+  await politics.click();
+  const politicsPanel = page.getByRole('tabpanel', { name: 'Politics' });
+  const [back] = await sampleMotion(politicsPanel, enter, [0], 'translate');
+  expect(back[0]).toBeLessThan(0);
+  await expect(politics).toHaveAttribute('aria-selected', 'true');
+});
+
+test('OrderBook uses a column table and selects a price for the active side at narrow width', async ({
+  page,
+  colorScheme,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openStory(page, 'data-tables-order-book--order-book-example', colorScheme);
+  const yesTable = page.getByRole('table', { name: 'Order book · Trade Yes' });
+  await expect(yesTable.getByRole('columnheader', { name: 'Shares' })).toBeVisible();
+  await expect(yesTable.getByText('Spread: 1¢')).toBeVisible();
+  await yesTable.getByRole('button', { name: 'Ask 38¢' }).press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Selected YES at 38¢');
+  await page.getByRole('tab', { name: 'Trade No' }).click();
+  const noTable = page.getByRole('table', { name: 'Order book · Trade No' });
+  await noTable.getByRole('button', { name: 'Ask 62¢' }).click();
+  await expect(page.getByRole('status')).toHaveText('Selected NO at 62¢');
+  await expect(page.getByRole('tab', { name: 'Graph' })).toHaveCount(0);
 });

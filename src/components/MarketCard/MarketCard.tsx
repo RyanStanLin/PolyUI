@@ -12,7 +12,6 @@ import { formatMultiplier } from '../../utils/odds';
 import { Avatar } from '../Avatar/Avatar';
 import { DeltaIndicator, LiveBadge } from '../Badge/Badge';
 import { Button, IconButton } from '../Button/Button';
-import { PriceChart, Sparkline, type PriceSeries } from '../Charts/Charts';
 import { Icon, type OcticonProps } from '../Icon/Icon';
 import { OrderBook, type OrderBookLevel } from '../OrderBook/OrderBook';
 import { OutcomeButton } from '../OutcomeButton/OutcomeButton';
@@ -34,7 +33,7 @@ export interface MarketOutcomeItem {
 }
 
 export interface MarketCardProps {
-  variant?: 'event' | 'sports' | 'crypto-live' | 'crypto-sparkline' | 'hero';
+  variant?: 'event' | 'sports' | 'crypto-live' | 'crypto-compact' | 'hero';
   title: string;
   subtitle?: string;
   categoryLabel?: string;
@@ -47,8 +46,8 @@ export interface MarketCardProps {
   moreCount?: number;
   selectedOutcomeId?: string;
   onSelectOutcome?: (outcomeId: string) => void;
-  sparklineData?: number[];
-  heroSeries?: PriceSeries[];
+  /** Supplemental visual supplied by the consumer for hero and compact crypto cards. */
+  visual?: React.ReactNode;
   heroComments?: Array<{ user: string; text: string }>;
   onCarouselPrev?: () => void;
   onCarouselNext?: () => void;
@@ -69,14 +68,13 @@ export function MarketCard({
   moreCount,
   selectedOutcomeId,
   onSelectOutcome,
-  sparklineData,
-  heroSeries,
+  visual,
   heroComments,
   onCarouselPrev,
   onCarouselNext,
   className,
 }: MarketCardProps) {
-  if (variant === 'crypto-sparkline') {
+  if (variant === 'crypto-compact') {
     return (
       <SmoothSurface
         as="article"
@@ -87,7 +85,7 @@ export function MarketCard({
         shadow="minimal-soft"
         className={cn('pk-market-card', className)}
       >
-        <div className="pk-spark-card__grid">
+        <div className="pk-compact-market-card__grid">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-3)' }}>
             <div className="pk-market-card__title-group">
               <Avatar
@@ -111,16 +109,17 @@ export function MarketCard({
                 </div>
               </div>
             </div>
-            {sparklineData && <Sparkline data={sparklineData} />}
+            {visual}
           </div>
 
-          <div className="pk-spark-card__actions">
+          <div className="pk-compact-market-card__actions">
             {outcomes.slice(0, 2).map((o) => (
               <OutcomeButton
                 key={o.id}
                 priceCents={o.priceCents}
                 tone={o.tone ?? 'neutral'}
                 alwaysColored={o.alwaysColored ?? true}
+                squishOnSelection={false}
                 selected={selectedOutcomeId === o.id}
                 size="xl"
                 onClick={() => onSelectOutcome?.(o.id)}
@@ -133,6 +132,7 @@ export function MarketCard({
   }
 
   if (variant === 'hero') {
+    const showAside = visual != null || onCarouselPrev || onCarouselNext;
     return (
       <SmoothSurface
         as="article"
@@ -143,7 +143,7 @@ export function MarketCard({
         shadow="minimal-soft"
         className={cn('pk-market-card', className)}
       >
-        <div className="pk-hero-card__grid">
+        <div className={cn('pk-hero-card__grid', showAside && 'pk-hero-card__grid--with-aside')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-4)' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-1)' }}>
               {categoryLabel && (
@@ -179,6 +179,7 @@ export function MarketCard({
                   <OutcomeButton
                     priceCents={o.priceCents}
                     tone={o.tone ?? 'neutral'}
+                    squishOnSelection={false}
                     selected={selectedOutcomeId === o.id}
                     onClick={() => onSelectOutcome?.(o.id)}
                   />
@@ -211,31 +212,31 @@ export function MarketCard({
             )}
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}>
-            {(onCarouselPrev || onCarouselNext) && (
-              <div
-                style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--pk-space-1)' }}
-              >
-                <IconButton
-                  icon={ChevronLeftIcon}
-                  variant="ghost"
-                  size="md"
-                  aria-label="Previous featured market"
-                  onClick={onCarouselPrev}
-                />
-                <IconButton
-                  icon={ChevronRightIcon}
-                  variant="ghost"
-                  size="md"
-                  aria-label="Next featured market"
-                  onClick={onCarouselNext}
-                />
-              </div>
-            )}
-            {heroSeries && (
-              <PriceChart series={heroSeries} timeframes={[]} showWatermark={false} size="md" />
-            )}
-          </div>
+          {showAside && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}>
+              {(onCarouselPrev || onCarouselNext) && (
+                <div
+                  style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--pk-space-1)' }}
+                >
+                  <IconButton
+                    icon={ChevronLeftIcon}
+                    variant="ghost"
+                    size="md"
+                    aria-label="Previous featured market"
+                    onClick={onCarouselPrev}
+                  />
+                  <IconButton
+                    icon={ChevronRightIcon}
+                    variant="ghost"
+                    size="md"
+                    aria-label="Next featured market"
+                    onClick={onCarouselNext}
+                  />
+                </div>
+              )}
+              {visual}
+            </div>
+          )}
         </div>
       </SmoothSurface>
     );
@@ -346,6 +347,7 @@ export function MarketCard({
                   tone={o.tone ?? 'neutral'}
                   teamColor={o.teamColor}
                   alwaysColored={o.alwaysColored ?? variant === 'crypto-live'}
+                  squishOnSelection={false}
                   selected={selectedOutcomeId === o.id}
                   onClick={() => onSelectOutcome?.(o.id)}
                 />
@@ -383,7 +385,6 @@ export interface OutcomeRowProps {
   onSelectSide?: (side: 'yes' | 'no') => void;
   orderBookAsks?: OrderBookLevel[];
   orderBookBids?: OrderBookLevel[];
-  graphSeries?: PriceSeries[];
   className?: string;
 }
 
@@ -399,7 +400,6 @@ export function OutcomeRow({
   onSelectSide,
   orderBookAsks = [],
   orderBookBids = [],
-  graphSeries,
   className,
 }: OutcomeRowProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -447,12 +447,7 @@ export function OutcomeRow({
 
       {expanded && (
         <div className="pk-outcome-detail-row__drawer">
-          <OrderBook
-            asks={orderBookAsks}
-            bids={orderBookBids}
-            lastPriceCents={yesPriceCents}
-            graphSeries={graphSeries}
-          />
+          <OrderBook asks={orderBookAsks} bids={orderBookBids} lastPriceCents={yesPriceCents} />
         </div>
       )}
     </div>

@@ -235,7 +235,7 @@ const TYPOGRAPHY_ROWS: Array<{
   },
   {
     variant: 'heading-2-condensed',
-    sample: 'GAMEDAY SEA VS SF',
+    sample: 'LIVE SEA VS SF',
     spec: '24px / 1.0 / Condensed 700',
   },
   {

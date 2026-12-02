@@ -1,81 +1,38 @@
 .pk-orderbook {
-  display: flex;
-  flex-direction: column;
   inline-size: 100%;
 }
 
-.pk-orderbook__grid-header {
-  display: grid;
-  grid-template-columns: 28% 24% 24% 24%;
-  align-items: center;
-  padding-inline: var(--pk-space-3);
-  padding-block: var(--pk-space-2);
-  color: var(--pk-color-content-tertiary);
+/* Ladder levels stay comparable in columns even inside a narrow trading rail. */
+.pk-orderbook__table .pk-table-wrap {
+  container-type: normal;
 }
 
-.pk-orderbook__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 28% 24% 24% 24%;
-  align-items: center;
-  block-size: var(--pk-orderbook-row-height);
-  padding-inline: var(--pk-space-3);
-  border: var(--pk-border-width-0);
-  background: transparent;
-  cursor: pointer;
-  inline-size: 100%;
-  text-align: start;
+.pk-orderbook__table .pk-table {
   font-variant-numeric: tabular-nums;
-  transition: background-color var(--pk-duration-instant) var(--pk-ease-spring-settle);
 }
 
-.pk-orderbook__row:hover {
-  background: var(--pk-color-grouped-light);
-}
-
-.pk-orderbook__depth {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  inline-size: var(--pk-depth-pct, 0%);
-  pointer-events: none;
-  transition: inline-size var(--pk-duration-fast) var(--pk-ease-spring-settle);
-}
-
-.pk-orderbook__depth--ask {
-  background: var(--pk-color-orderbook-ask-fill);
-}
-
-.pk-orderbook__depth--bid {
-  background: var(--pk-color-orderbook-bid-fill);
-}
-
-.pk-orderbook__cell-end {
-  text-align: end;
-  position: relative;
-  z-index: 1;
+.pk-orderbook__table .pk-table__spanning-cell {
+  background: var(--pk-color-surface);
 }
 
 .pk-orderbook__spread {
-  display: grid;
-  grid-template-columns: 28% 24% 24% 24%;
-  align-items: center;
-  block-size: var(--pk-orderbook-row-height);
-  padding-inline: var(--pk-space-3);
-  border-block: var(--pk-border-width-default) solid var(--pk-color-border-light);
-  background: var(--pk-color-surface);
-  color: var(--pk-color-content-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--pk-space-2);
 }
 
-.pk-orderbook__empty {
-  padding-block: var(--pk-space-6);
+.pk-orderbook__price {
+  padding: var(--pk-space-0);
+  border: var(--pk-border-width-0);
+  background: transparent;
+  cursor: pointer;
+}
+
+.pk-orderbook__empty,
+.pk-orderbook__about {
+  display: block;
+  padding-block: var(--pk-space-2);
   text-align: center;
   color: var(--pk-color-content-tertiary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pk-orderbook__row,
-  .pk-orderbook__depth {
-    transition: none;
-  }
 }

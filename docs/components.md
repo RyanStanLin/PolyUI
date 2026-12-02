@@ -23,9 +23,8 @@
 | Select           | Select、DropdownMenu、ActionMenu、ActionList、AnchoredOverlay            |
 | Tabs             | Tabs、SegmentedControl                                                   |
 | Accordion        | Accordion、ResolutionTimeline                                            |
-| Navigation       | 顶栏、侧栏、面包屑、事件头、移动底栏等应用导航                           |
-| Charts           | Sparkline、PriceChart、LivePriceChart、CountdownRing                     |
-| OrderBook        | 买卖盘、深度与价格选择                                                   |
+| Navigation       | UnderlineNav、顶栏、侧栏、面包屑、事件头、移动底栏                       |
+| OrderBook        | 基于 DataTable 的买卖盘与价格选择                                        |
 | MarketCard       | MarketCard、OutcomeRow、MatchupScorebug、PredictionHubCard               |
 | TradeTicket      | TradeTicket、ChatPanel                                                   |
 | Overlays         | Modal、Drawer、Popover、Tooltip、SearchPopover、AuthModal、ComboModal    |
@@ -105,7 +104,7 @@ Button 的 leadingVisual／trailingVisual／trailingAction 和元信息组件的
 
 `LivePriceMetrics` 接收阈值和最新现价。更新这两个数值即可驱动滚动数字、涨跌方向和金额、百分比动画。默认差值相对于阈值计算。已有格式化数据可以分别传入 `deltaAmount` 和 `deltaPercent`。数值形式的 `deltaPercent` 使用百分点，例如 `0.02` 显示为 0.02%。`description`、`priceToBeatLabel` 和 `currentPriceLabel` 接受应用文案，字符串更新时可过渡。组件由调用方提供行情数据。
 
-`CountdownCapsule` 支持受控的 `remainingSeconds`，也支持 Unix 毫秒形式的 `endTime`，两种模式都需要 `totalSeconds`。使用绝对截止时间时，可以传入 `initialNow` 让服务端和客户端以同一个时间渲染。默认进度按剩余比例在 50% 和 25% 时切换警示色。传入 `color` 可以覆盖它。轨道、文字和底色分别由 `trackColor`、`textColor`、`background` 设置。`LivePriceChart` 使用这两个组件显示报价和计时。
+`CountdownCapsule` 支持受控的 `remainingSeconds`，也支持 Unix 毫秒形式的 `endTime`，两种模式都需要 `totalSeconds`。使用绝对截止时间时，可以传入 `initialNow` 让服务端和客户端以同一个时间渲染。默认进度按剩余比例在 50% 和 25% 时切换警示色。传入 `color` 可以覆盖它。轨道、文字和底色分别由 `trackColor`、`textColor`、`background` 设置。
 
 ```tsx
 <LivePriceMetrics
@@ -127,11 +126,33 @@ Button 的 leadingVisual／trailingVisual／trailingAction 和元信息组件的
 />
 ```
 
-`Button.colors` 可覆盖背景、文字、描边、底板、悬停和焦点色。`OutcomeButton.colors` 用于选中或 `alwaysColored` 的状态。`TradeTicket` 的 `binary-split` 模式通过 `yesColors` 和 `noColors` 向下传递两套色板。
+`Button.colors` 可覆盖背景、文字、描边、底板、悬停和焦点色。`OutcomeButton.colors` 用于选中或 `alwaysColored` 的状态。`TradeTicket` 的 `binary-split` 模式通过 `yesColors` 和 `noColors` 向下传递两套色板。卡片内的赔率按钮可用 `squishOnSelection={false}` 禁用轮廓压缩，同时保留数字和颜色动效。
 
 ## CurrencyInput
 
-`CurrencyInput` 使用受控的数值 `value` 和 `onChange`，保留原生输入、粘贴、光标和非零文本选区。数字使用 NumberFlow，光标随编辑位置做 Spring 过渡。单独的零值不可选中，按 Backspace 或 Delete 时给出短暂横向反馈。用户可以直接键入数字或小数替换零值。
+`CurrencyInput` 使用受控的数值 `value` 和 `onChange`，保留原生输入、粘贴、光标和非零文本选区。失焦时数字使用 NumberFlow。聚焦后由原生输入框同步绘制文字、选区和光标。单独的零值不可选中，按 Backspace 或 Delete 时给出短暂横向反馈。用户可以直接键入数字或小数替换零值。
+
+## UnderlineNav
+
+传入有序的 `items`、受控的 `activeId` 与 `onSelect`。提供 `renderPanel(id)` 后，控件用标签页语义连接导航和内容。切到右侧标签时新内容从右侧进入，切到左侧标签时反向进入。隐藏的面板保留自身状态。支持方向键、Home、End 和系统的减少动态效果设置。
+
+`CategoryNav.renderPanel` 使用相同的面板机制。通过 `Navbar.renderCategoryPanel` 提供面板时，面板位于吸顶导航下方。只传导航项时使用页面导航语义。
+
+```tsx
+<UnderlineNav
+  items={[
+    { id: 'recent', label: 'Recent' },
+    { id: 'saved', label: 'Saved' },
+  ]}
+  activeId={section}
+  onSelect={setSection}
+  renderPanel={(id) => (id === 'recent' ? <RecentItems /> : <SavedItems />)}
+/>
+```
+
+## OrderBook
+
+`OrderBook` 使用 DataTable 的价格、份数和金额三列呈现买卖盘。使用 `onSelectPrice` 可通过点击一行或键盘激活价格按钮选择报价。DataTable 的 `renderFullWidthRow` 允许在数据中插入横跨全部列的内容，例如 Last / Spread 分隔行，并保留普通行的列布局。
 
 ## 下拉菜单与成交预估
 

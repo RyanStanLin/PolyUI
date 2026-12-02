@@ -26,7 +26,6 @@ export * from './components/Select';
 export * from './components/Tabs';
 export * from './components/Accordion';
 export * from './components/Navigation';
-export * from './components/Charts';
 export * from './components/OrderBook';
 export * from './components/MarketCard';
 export * from './components/TradeTicket';

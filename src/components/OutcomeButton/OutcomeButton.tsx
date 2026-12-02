@@ -33,6 +33,8 @@ export interface OutcomeButtonProps extends Omit<
   trailingVisual?: VisualSlot;
   /** Enables animated price/label transitions via NumberFlow / MorphText. @default true */
   animate?: boolean;
+  /** Applies the selection spring to the button face. Defaults to true for Yes and No tones. */
+  squishOnSelection?: boolean;
 }
 
 export function OutcomeButton({
@@ -50,11 +52,12 @@ export function OutcomeButton({
   leadingVisual,
   trailingVisual,
   animate = true,
+  squishOnSelection = tone === 'yes' || tone === 'no',
   className,
   ...rest
 }: OutcomeButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
-  useSelectionPulse(buttonRef, selected, animate);
+  useSelectionPulse(buttonRef, selected, animate && squishOnSelection);
   const { oddsFormat: ctxFormat } = usePolyTheme();
   const formatted = formatOdds(priceCents, propFormat ?? ctxFormat);
 

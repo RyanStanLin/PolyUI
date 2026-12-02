@@ -26,19 +26,14 @@ export function CurrencyInput({
 }: CurrencyInputProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const surfaceRef = useRef<HTMLLabelElement>(null);
-  const probeRef = useRef<HTMLSpanElement>(null);
   const feedback = useRef<Animation | null>(null);
   const nextSelection = useRef<number | null>(null);
   const [rawText, setRawText] = useState(() => makeText(value));
-  const [focused, setFocused] = useState(false);
-  const [caret, setCaret] = useState({ index: rawText.length, collapsed: true });
-  const [caretX, setCaretX] = useState(0);
   const isZero = rawText === '0';
   const suffix = rawText.endsWith('.') ? '.' : undefined;
   const decimals = rawText.split('.')[1]?.length ?? 0;
   const number = Number(rawText);
   const numericDisplay = /^\d+(\.\d*)?$/.test(rawText) && Number.isFinite(number) && decimals <= 20;
-  const index = Math.min(caret.index, rawText.length);
 
   useEffect(() => {
     if (Number(rawText) !== Math.max(0, value)) setRawText(makeText(value));
@@ -48,13 +43,6 @@ export function CurrencyInput({
     if (input.value === '0' && (input.selectionStart !== 1 || input.selectionEnd !== 1)) {
       input.setSelectionRange(1, 1);
     }
-    const index = input.selectionEnd ?? input.value.length;
-    const collapsed = input.selectionStart === input.selectionEnd;
-    setCaret((previous) =>
-      previous.index === index && previous.collapsed === collapsed
-        ? previous
-        : { index, collapsed },
-    );
   }
 
   useIsomorphicLayoutEffect(() => {
@@ -66,17 +54,6 @@ export function CurrencyInput({
     }
     syncSelection(input);
   }, [rawText]);
-
-  useIsomorphicLayoutEffect(() => {
-    const probe = probeRef.current;
-    if (!probe) return;
-    const measure = () => setCaretX(probe.offsetLeft);
-    measure();
-    if (typeof ResizeObserver === 'undefined' || !probe.parentElement) return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(probe.parentElement);
-    return () => observer.disconnect();
-  }, [rawText, index]);
 
   function shake() {
     const surface = surfaceRef.current;
@@ -114,9 +91,7 @@ export function CurrencyInput({
       </span>
       <span className="pk-currency__sizer" dir="ltr">
         <span className="pk-currency__mirror pk-text-display-4-condensed" aria-hidden="true">
-          {rawText.slice(0, index)}
-          <span ref={probeRef} className="pk-currency__caret-probe" />
-          {rawText.slice(index)}
+          {rawText}
         </span>
         <span className="pk-currency__readout pk-text-display-4-condensed" aria-hidden="true">
           {numericDisplay ? (
@@ -139,11 +114,7 @@ export function CurrencyInput({
           inputMode="decimal"
           aria-label={ariaLabel}
           value={rawText}
-          onFocus={(e) => {
-            setFocused(true);
-            syncSelection(e.currentTarget);
-          }}
-          onBlur={() => setFocused(false)}
+          onFocus={(e) => syncSelection(e.currentTarget)}
           onSelect={(e) => syncSelection(e.currentTarget)}
           onPointerDown={(e) => {
             if (isZero && e.pointerType === 'mouse') {
@@ -180,16 +151,9 @@ export function CurrencyInput({
             const index = Math.max(0, text.length - remaining);
             if (text !== rawText) nextSelection.current = index;
             setRawText(text);
-            setCaret({ index: text === '0' ? 1 : index, collapsed: true });
             if (!isZero || next !== 0) onChange(next);
           }}
           className="pk-currency__native pk-text-display-4-condensed"
-        />
-        <span
-          className="pk-currency__caret"
-          data-visible={focused && caret.collapsed}
-          style={{ transform: `translateX(${caretX}px)` }}
-          aria-hidden="true"
         />
       </span>
     </label>

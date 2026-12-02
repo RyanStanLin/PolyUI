@@ -70,7 +70,7 @@ const preview: Preview = {
           'Primitives',
           'Controls',
           'Navigation',
-          'Data & Charts',
+          'Data',
           'Trading',
           'Overlays & Feedback',
           'Templates',

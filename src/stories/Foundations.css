@@ -100,7 +100,7 @@
 
 .pk-fnd-icon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--pk-game-card-width-sm), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
   gap: var(--pk-space-3);
 }
 

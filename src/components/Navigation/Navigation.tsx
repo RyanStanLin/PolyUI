@@ -20,7 +20,7 @@ import {
 } from '@primer/octicons-react';
 import { usePolyTheme } from '../../providers/PolyThemeProvider';
 import { cn } from '../../utils/cn';
-import { Avatar, AvatarStack } from '../Avatar/Avatar';
+import { Avatar } from '../Avatar/Avatar';
 import { Badge, CounterLabel } from '../Badge/Badge';
 import { Button, IconButton } from '../Button/Button';
 import { Icon, renderVisualSlot, type OcticonProps, type VisualSlot } from '../Icon/Icon';
@@ -28,6 +28,7 @@ import { SearchInput } from '../Input/Input';
 import { DropdownMenu, type DropdownMenuItem } from '../Select/Select';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
 import { Text } from '../Typography/Typography';
+import { UnderlineNav } from './UnderlineNav';
 import './Navigation.css';
 
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -63,63 +64,47 @@ export interface CategoryNavProps {
   items: CategoryNavItem[];
   activeId: string;
   onSelect: (id: string) => void;
+  /** Supplies the content displayed below the navigation for each category. */
+  renderPanel?: (id: string) => React.ReactNode;
   className?: string;
 }
 
-export function CategoryNav({ items, activeId, onSelect, className }: CategoryNavProps) {
-  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const navRef = useRef<HTMLElement>(null);
-  const [glide, setGlide] = useState({ x: 0, w: 0 });
+export function CategoryNav(props: CategoryNavProps) {
+  return <CategoryNavigation {...props} />;
+}
 
-  const update = useCallback(() => {
-    const el = itemRefs.current[activeId];
-    if (!el) return;
-    setGlide({ x: el.offsetLeft, w: el.offsetWidth });
-  }, [activeId]);
-
-  useIsoLayoutEffect(() => {
-    update();
-    if (typeof ResizeObserver === 'undefined' || !navRef.current) return;
-    const ro = new ResizeObserver(update);
-    ro.observe(navRef.current);
-    return () => ro.disconnect();
-  }, [update, items]);
-
+function CategoryNavigation({
+  items,
+  activeId,
+  onSelect,
+  className,
+  renderPanel,
+  renderNavigation,
+}: CategoryNavProps & { renderNavigation?: (navigation: React.ReactNode) => React.ReactNode }) {
   return (
-    <nav ref={navRef} aria-label="Categories" className={cn('pk-catnav', className)}>
-      {items.map((item) => {
-        const active = item.id === activeId;
-        return (
-          <button
-            key={item.id}
-            ref={(el) => {
-              itemRefs.current[item.id] = el;
-            }}
-            type="button"
-            aria-current={active ? 'page' : undefined}
-            data-live={item.live ? 'true' : undefined}
-            onClick={() => onSelect(item.id)}
-            className="pk-catnav__item"
-          >
-            {item.live && <span className="pk-live-dot" aria-hidden="true" />}
-            <Text variant="body-3-strong">{item.label}</Text>
-            {item.badge && (
+    <UnderlineNav
+      activeId={activeId}
+      onSelect={onSelect}
+      ariaLabel="Categories"
+      className={className}
+      renderPanel={renderPanel}
+      renderNavigation={renderNavigation}
+      items={items.map(({ id, label, live, badge }) => ({
+        id,
+        className: live ? 'pk-catnav__item--live' : undefined,
+        label: (
+          <>
+            {live && <span className="pk-live-dot" aria-hidden="true" />}
+            <Text variant="body-3-strong">{label}</Text>
+            {badge && (
               <Badge variant="brand" size="xs">
-                {item.badge}
+                {badge}
               </Badge>
             )}
-          </button>
-        );
-      })}
-      <span
-        className="pk-catnav__glide"
-        aria-hidden="true"
-        style={{
-          ['--pk-cat-x' as string]: `${glide.x}px`,
-          ['--pk-cat-w' as string]: `${glide.w}px`,
-        }}
-      />
-    </nav>
+          </>
+        ),
+      }))}
+    />
   );
 }
 
@@ -127,6 +112,8 @@ export interface NavbarProps {
   categories: CategoryNavItem[];
   activeCategory: string;
   onSelectCategory: (id: string) => void;
+  /** Supplies category panels placed below the sticky header. */
+  renderCategoryPanel?: (id: string) => React.ReactNode;
   searchValue?: string;
   onSearchChange?: (val: string) => void;
   onSearchFocus?: () => void;
@@ -143,6 +130,7 @@ export function Navbar({
   categories,
   activeCategory,
   onSelectCategory,
+  renderCategoryPanel,
   searchValue = '',
   onSearchChange,
   onSearchFocus,
@@ -238,7 +226,7 @@ export function Navbar({
     ...extraMenuItems,
   ];
 
-  return (
+  const renderHeader = (navigation: React.ReactNode) => (
     <header className={cn('pk-navbar', className)}>
       <div className="pk-navbar__inner">
         <div className="pk-navbar__top">
@@ -302,9 +290,19 @@ export function Navbar({
           </div>
         </div>
 
-        <CategoryNav items={categories} activeId={activeCategory} onSelect={onSelectCategory} />
+        {navigation}
       </div>
     </header>
+  );
+
+  return (
+    <CategoryNavigation
+      items={categories}
+      activeId={activeCategory}
+      onSelect={onSelectCategory}
+      renderPanel={renderCategoryPanel}
+      renderNavigation={renderHeader}
+    />
   );
 }
 
@@ -570,149 +568,6 @@ export function SidebarNav({
         );
       })}
     </nav>
-  );
-}
-
-export interface GamedayGame {
-  id: string;
-  timeLabel: string;
-  awayAbbr: string;
-  awayPct: number;
-  awayColor: string;
-  homeAbbr: string;
-  homePct: number;
-  homeColor: string;
-}
-
-export interface GamedayTickerProps {
-  games: GamedayGame[];
-  activeId: string;
-  onSelect: (id: string) => void;
-  onGamedayClick?: () => void;
-  className?: string;
-}
-
-export function GamedayTicker({
-  games,
-  activeId,
-  onSelect,
-  onGamedayClick,
-  className,
-}: GamedayTickerProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const nudge = (dir: number) => {
-    scrollRef.current?.scrollBy({ left: dir * 180, behavior: 'smooth' });
-  };
-
-  return (
-    <div className={cn('pk-gameday', className)}>
-      <SmoothSurface
-        as="button"
-        type="button"
-        radius="sm"
-        border
-        borderColor="var(--pk-color-border)"
-        background="var(--pk-color-elevated)"
-        onClick={onGamedayClick}
-        className="pk-game-card"
-      >
-        <div className="pk-game-card__inner">
-          <AvatarStack
-            size="xs"
-            items={[
-              { alt: 'NFL', fallback: 'N', bgColor: 'var(--pk-color-brand-500)' },
-              { alt: 'NBA', fallback: 'B', bgColor: 'var(--pk-color-red-500)' },
-              { alt: 'CFB', fallback: 'C', bgColor: 'var(--pk-color-green-600)' },
-            ]}
-          />
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text variant="caption-1-condensed" color="primary">
-              GAMEDAY™
-            </Text>
-            <Icon icon={ChevronDownIcon} size="xs" />
-          </div>
-        </div>
-      </SmoothSurface>
-
-      <IconButton
-        icon={ChevronLeftIcon}
-        variant="ghost"
-        size="sm"
-        aria-label="Scroll games left"
-        onClick={() => nudge(-1)}
-      />
-
-      <div ref={scrollRef} className="pk-gameday__scroll">
-        {games.map((g) => {
-          const active = g.id === activeId;
-          return (
-            <SmoothSurface
-              key={g.id}
-              as="button"
-              type="button"
-              radius="sm"
-              border
-              borderColor={active ? g.homeColor : 'var(--pk-color-border)'}
-              background="var(--pk-color-elevated)"
-              onClick={() => onSelect(g.id)}
-              aria-pressed={active}
-              className="pk-game-card"
-            >
-              <div className="pk-game-card__inner">
-                <Text variant="caption-2-regular" color="tertiary" truncate>
-                  {g.timeLabel}
-                </Text>
-                <div className="pk-game-card__team">
-                  <span className="pk-game-card__team-id">
-                    <Avatar
-                      alt={g.awayAbbr}
-                      fallback={g.awayAbbr.slice(0, 2)}
-                      size="xs"
-                      shape="circle"
-                      bgColor={g.awayColor}
-                      textColor="var(--pk-color-fixed-white)"
-                    />
-                    <Text variant="body-4-strong" color="primary">
-                      {g.awayAbbr}
-                    </Text>
-                  </span>
-                  <Text variant="body-4-strong" color="brand" tabular>
-                    {g.awayPct}%
-                  </Text>
-                </div>
-                <div className="pk-game-card__team">
-                  <span className="pk-game-card__team-id">
-                    <Avatar
-                      alt={g.homeAbbr}
-                      fallback={g.homeAbbr.slice(0, 2)}
-                      size="xs"
-                      shape="circle"
-                      bgColor={g.homeColor}
-                      textColor="var(--pk-color-fixed-white)"
-                    />
-                    <Text variant="body-4-strong" color="primary">
-                      {g.homeAbbr}
-                    </Text>
-                  </span>
-                  <Text variant="body-4-strong" color="red" tabular>
-                    {g.homePct}%
-                  </Text>
-                </div>
-              </div>
-            </SmoothSurface>
-          );
-        })}
-      </div>
-
-      <IconButton
-        icon={ChevronRightIcon}
-        variant="ghost"
-        size="sm"
-        aria-label="Scroll games right"
-        onClick={() => nudge(1)}
-      />
-    </div>
   );
 }
 
