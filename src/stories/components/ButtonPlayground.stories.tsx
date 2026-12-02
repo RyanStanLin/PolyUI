@@ -13,6 +13,7 @@ import { Button, IconButton } from '../../components/Button/Button';
 import { Badge, CounterLabel } from '../../components/Badge/Badge';
 import { SmoothSurface } from '../../components/SmoothSurface/SmoothSurface';
 import { Text } from '../../components/Typography/Typography';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const VISUAL_PRESETS = {
   none: undefined,
@@ -122,9 +123,9 @@ export const Playground: Story = {
       background="var(--pk-color-elevated)"
       clipClassName="pk-fnd-card"
     >
-      <div className="pk-story-row">
+      <AutoLayoutFlow className="pk-story-row">
         <Button {...args} />
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   ),
 };
@@ -144,7 +145,7 @@ export const PrimerSlotComposition: Story = {
         <Text variant="body-2-strong">
           Leading Visual, Trailing Visual, Trailing Action &amp; Live Label Morph
         </Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Button
             variant="brand"
             depth
@@ -180,7 +181,7 @@ export const PrimerSlotComposition: Story = {
             size="lg"
             aria-label="Filter preferences"
           />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },

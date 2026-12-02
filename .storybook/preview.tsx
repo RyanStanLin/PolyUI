@@ -4,6 +4,7 @@ import '../src/styles/base.css';
 import './preview.css';
 import { PolyThemeProvider } from '../src/providers/PolyThemeProvider';
 import type { OddsFormat, PolyTheme } from '../src/tokens';
+import { AutoLayoutFlow } from '../src/components/AutoLayout/Flow';
 
 const preview: Preview = {
   globalTypes: {
@@ -97,9 +98,14 @@ const preview: Preview = {
 
       return (
         <PolyThemeProvider theme={theme} oddsFormat={oddsFormat} applyToDocument>
-          <div className="pk-sb-stage" data-theme={resolvedTheme} data-layout={layout}>
+          <AutoLayoutFlow
+            display="block"
+            className="pk-sb-stage"
+            data-theme={resolvedTheme}
+            data-layout={layout}
+          >
             <Story />
-          </div>
+          </AutoLayoutFlow>
         </PolyThemeProvider>
       );
     },

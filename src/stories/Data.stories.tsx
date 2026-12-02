@@ -6,6 +6,7 @@ import { Badge } from '../components/Badge/Badge';
 import { Button } from '../components/Button/Button';
 import { SegmentedControl } from '../components/Tabs/Tabs';
 import { Text } from '../components/Typography/Typography';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Data/Tables & Order Book',
@@ -25,13 +26,13 @@ export const OrderBookExample: Story = {
 function OrderBookDemo() {
   const [selected, setSelected] = useState<{ price: number; side: string }>();
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">OrderBook</Text>
         <Text variant="body-3-regular" color="secondary">
           A DataTable for asks, bids, and spread with Trade Yes / Trade No and About tabs.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <OrderBook
         onSelectPrice={(price, side) => setSelected({ price, side })}
@@ -58,7 +59,7 @@ function OrderBookDemo() {
           Selected {selected.side.toUpperCase()} at {selected.price}¢
         </output>
       )}
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -157,29 +158,27 @@ function TableAndLeaguesDemo() {
   const rows = datasets[board];
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">DataTable, Pagination &amp; PopularLeagues</Text>
         <Text variant="body-3-regular" color="secondary">
           Aligned column headers, FLIP sort reorder animation, smooth dataset switching, and live
           NumberFlow cell updates inside 60% continuous-corners.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <DataTable<LeaderboardRow>
         caption="Top Prediction Contracts"
         transitionKey={`${board}-${page}`}
         rows={rows}
         toolbar={
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 'var(--pk-space-3)',
-              inlineSize: '100%',
-            }}
+          <AutoLayoutFlow
+            display="flex"
+            wrap
+            alignItems="center"
+            justifyContent="space-between"
+            gap="var(--pk-space-3)"
+            style={{ inlineSize: '100%' }}
           >
             <SegmentedControl
               size="sm"
@@ -194,7 +193,7 @@ function TableAndLeaguesDemo() {
             <Button variant="outline" size="sm" onClick={() => setTick((n) => n + 1)}>
               Simulate Tick #{tick + 1}
             </Button>
-          </div>
+          </AutoLayoutFlow>
         }
         columns={[
           {
@@ -244,7 +243,7 @@ function TableAndLeaguesDemo() {
         }
       />
 
-      <div style={{ maxInlineSize: 'var(--pk-ticket-width)' }}>
+      <AutoLayoutFlow display="block" style={{ maxInlineSize: 'var(--pk-ticket-width)' }}>
         <PopularLeagues
           items={[
             {
@@ -270,8 +269,8 @@ function TableAndLeaguesDemo() {
             },
           ]}
         />
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 

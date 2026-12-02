@@ -24,6 +24,7 @@ import { UnderlineNav } from '../components/Navigation/UnderlineNav';
 import { SearchPopover } from '../components/Overlays/Overlays';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Navigation/Shell & Navigation',
@@ -51,14 +52,14 @@ function NavbarDemo() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Navbar &amp; CategoryNav</Text>
         <Text variant="body-3-regular" color="secondary">
           The underline follows the active category, and its panel enters from the direction of
           travel.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <Navbar
         categories={CATEGORIES}
@@ -110,7 +111,7 @@ function NavbarDemo() {
           />
         }
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -161,13 +162,13 @@ function SidebarAndBreadcrumbDemo() {
   const [active, setActive] = useState('fed');
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Breadcrumb &amp; SidebarNav</Text>
         <Text variant="body-3-regular" color="secondary">
           60% continuous-corner sidebar hierarchy with expand/collapse trees and event breadcrumbs.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <Breadcrumb
         items={[
@@ -209,7 +210,7 @@ function SidebarAndBreadcrumbDemo() {
           ]}
         />
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -222,13 +223,13 @@ function SpreadPickerDemo() {
   const [spread, setSpread] = useState(-3.5);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">SpreadPicker</Text>
         <Text variant="body-3-regular" color="secondary">
           Point-spread line stepper.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -243,7 +244,7 @@ function SpreadPickerDemo() {
           onChange={setSpread}
         />
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -260,14 +261,14 @@ function HeaderMobileAndFooterDemo() {
   const [navVariant, setNavVariant] = useState<'floating' | 'docked'>('floating');
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">CondensedEventHeader, MobileBottomNav &amp; Footer</Text>
         <Text variant="body-3-regular" color="secondary">
           Scroll-condensing market header with Octicon actions, Apple-style mobile dock with
           NumberFlow badges, and footer shell.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -275,7 +276,7 @@ function HeaderMobileAndFooterDemo() {
         background="var(--pk-color-surface)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Button variant="outline" size="sm" onClick={() => setCondensed((c) => !c)}>
             {condensed ? 'Expand Header' : 'Condense Header'}
           </Button>
@@ -289,7 +290,7 @@ function HeaderMobileAndFooterDemo() {
           >
             Dock Mode: {navVariant}
           </Button>
-        </div>
+        </AutoLayoutFlow>
 
         <CondensedEventHeader
           title={
@@ -308,7 +309,7 @@ function HeaderMobileAndFooterDemo() {
         />
       </SmoothSurface>
 
-      <div style={{ maxInlineSize: 'var(--pk-drawer-width)' }}>
+      <AutoLayoutFlow display="block" style={{ maxInlineSize: 'var(--pk-drawer-width)' }}>
         <MobileBottomNav
           variant={navVariant}
           activeId={mobileTab}
@@ -330,7 +331,7 @@ function HeaderMobileAndFooterDemo() {
             { id: 'alerts', label: 'Alerts', icon: BellIcon, showLiveDot: true },
           ]}
         />
-      </div>
+      </AutoLayoutFlow>
 
       <Footer
         columns={[
@@ -361,7 +362,7 @@ function HeaderMobileAndFooterDemo() {
           },
         ]}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 

@@ -8,6 +8,7 @@ import { Button, IconButton } from '../../components/Button/Button';
 import { SegmentedControl } from '../../components/Tabs/Tabs';
 import { SmoothSurface } from '../../components/SmoothSurface/SmoothSurface';
 import { Text } from '../../components/Typography/Typography';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 interface MarketRow {
   id: string;
@@ -85,15 +86,13 @@ export const DataTablePlayground: Story = {
         onRowClick={(r) => setSelectedRow(r.id)}
         rows={rows}
         toolbar={
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              inlineSize: '100%',
-              gap: 'var(--pk-space-3)',
-              flexWrap: 'wrap',
-            }}
+          <AutoLayoutFlow
+            display="flex"
+            alignItems="center"
+            justifyContent="space-between"
+            gap="var(--pk-space-3)"
+            wrap
+            style={{ inlineSize: '100%' }}
           >
             <SegmentedControl
               value={tab}
@@ -106,7 +105,7 @@ export const DataTablePlayground: Story = {
             <Button variant="outline" size="sm" onClick={() => setBump((b) => b + 1)}>
               Live Price Update (+{bump})
             </Button>
-          </div>
+          </AutoLayoutFlow>
         }
         columns={[
           {
@@ -164,7 +163,7 @@ export const MobileBottomNavPlayground: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Button
             variant="outline"
             size="sm"
@@ -175,9 +174,9 @@ export const MobileBottomNavPlayground: Story = {
           <Button variant="brand" size="sm" onClick={() => setBadgeCount((c) => c + 1)}>
             Increment Live Badge ({badgeCount})
           </Button>
-        </div>
+        </AutoLayoutFlow>
 
-        <div style={{ maxInlineSize: 'var(--pk-drawer-width)' }}>
+        <AutoLayoutFlow display="block" style={{ maxInlineSize: 'var(--pk-drawer-width)' }}>
           <MobileBottomNav
             variant={variant}
             activeId={active}
@@ -199,7 +198,7 @@ export const MobileBottomNavPlayground: Story = {
               { id: 'alerts', label: 'Alerts', icon: BellIcon, showLiveDot: true },
             ]}
           />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },

@@ -12,7 +12,7 @@ const flowClass = 'pk-auto-layout-flow';
 
 interface FlowOptions {
   direction?: 'horizontal' | 'vertical';
-  display?: 'flex' | 'inline-flex';
+  display?: 'block' | 'flex' | 'inline-flex';
   wrap?: boolean;
   alignItems?: CSSProperties['alignItems'];
   justifyContent?: CSSProperties['justifyContent'];

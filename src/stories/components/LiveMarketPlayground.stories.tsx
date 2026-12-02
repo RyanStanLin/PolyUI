@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button, CountdownCapsule, LivePriceMetrics, OutcomeButton } from '../../index';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const meta = {
   title: 'Playgrounds & Docs/Live Market',
@@ -47,8 +48,8 @@ function LiveMarketExample() {
   }, [running]);
   const quote = quotes[quoteIndex];
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-row">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-row">
         <LivePriceMetrics
           description="Bitcoin Up or Down · 5m"
           priceToBeat={60748.54}
@@ -60,8 +61,8 @@ function LiveMarketExample() {
           color="var(--pk-color-purple-500)"
           trackColor="var(--pk-color-purple-subtle)"
         />
-      </div>
-      <div className="pk-story-row">
+      </AutoLayoutFlow>
+      <AutoLayoutFlow className="pk-story-row">
         <OutcomeButton
           label="Yes"
           tone="yes"
@@ -78,16 +79,16 @@ function LiveMarketExample() {
           colors={{ background: '#9b2861', foreground: '#fff', depth: '#6e1843' }}
           onClick={() => setSelected('no')}
         />
-      </div>
-      <div className="pk-story-row">
+      </AutoLayoutFlow>
+      <AutoLayoutFlow className="pk-story-row">
         <Button onClick={() => setQuoteIndex((index) => (index + 1) % quotes.length)}>
           Next quote
         </Button>
         <Button onClick={() => setRunning((value) => !value)}>
           {running ? 'Pause feed' : 'Start feed'}
         </Button>
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 

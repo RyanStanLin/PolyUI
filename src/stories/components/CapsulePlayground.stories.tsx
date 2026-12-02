@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { CapsulePill } from '../../components/CapsulePill';
 import { CapsuleFilterBar } from '../../components/CapsuleFilterBar';
 import { Button } from '../../components/Button';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const meta = {
   title: 'Playgrounds & Docs/CapsulePill & CapsuleFilterBar',
@@ -30,7 +31,7 @@ export const ControlledFilter: Story = {
     const [expanded, setExpanded] = useState(false);
     const [watchlist, setWatchlist] = useState(false);
     return (
-      <div className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-stack">
         <CapsuleFilterBar
           value={value}
           onChange={setValue}
@@ -50,7 +51,7 @@ export const ControlledFilter: Story = {
           Watchlist
         </CapsulePill>
         <Button onClick={() => setExpanded((current) => !current)}>Change category labels</Button>
-      </div>
+      </AutoLayoutFlow>
     );
   },
 };

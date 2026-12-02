@@ -25,6 +25,7 @@ import { AuthModal, ComboModal } from '../components/Overlays/Overlays';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
 import './Templates.css';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Templates/Polymarket US Pages',
@@ -79,7 +80,7 @@ function HomeHubTemplate() {
   const [authOpen, setAuthOpen] = useState(false);
 
   return (
-    <div className="pk-tpl-page">
+    <AutoLayoutFlow className="pk-tpl-page">
       <Navbar
         categories={NAV_CATEGORIES}
         activeCategory={cat}
@@ -88,7 +89,7 @@ function HomeHubTemplate() {
         onSignUpClick={() => setAuthOpen(true)}
       />
 
-      <main className="pk-tpl-main pk-tpl-main--three-col">
+      <AutoLayoutFlow as="main" className="pk-tpl-main pk-tpl-main--three-col">
         <SidebarNav
           activeId={sidebarId}
           onSelect={setSidebarId}
@@ -107,7 +108,7 @@ function HomeHubTemplate() {
           ]}
         />
 
-        <section className="pk-tpl-col" aria-label="Featured markets">
+        <AutoLayoutFlow as="section" className="pk-tpl-col" aria-label="Featured markets">
           <CapsuleFilterBar
             value={pill}
             onChange={setPill}
@@ -136,7 +137,7 @@ function HomeHubTemplate() {
             ]}
           />
 
-          <div className="pk-tpl-cards-grid">
+          <AutoLayoutFlow className="pk-tpl-cards-grid">
             <MarketCard
               variant="crypto-live"
               title="Bitcoin Up or Down 5m"
@@ -176,10 +177,10 @@ function HomeHubTemplate() {
                 },
               ]}
             />
-          </div>
-        </section>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
 
-        <aside className="pk-tpl-sticky-rail">
+        <AutoLayoutFlow as="aside" className="pk-tpl-sticky-rail">
           <PredictionHubCard
             icon={DeviceMobileIcon}
             badgeLabel="IOS APP"
@@ -205,8 +206,8 @@ function HomeHubTemplate() {
               },
             ]}
           />
-        </aside>
-      </main>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
 
       <Footer columns={FOOTER_COLUMNS} />
 
@@ -216,7 +217,7 @@ function HomeHubTemplate() {
         onContinueEmail={() => setAuthOpen(false)}
         onContinueProvider={() => setAuthOpen(false)}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -242,11 +243,11 @@ function PoliticsDetailTemplate() {
   ];
 
   return (
-    <div className="pk-tpl-page">
+    <AutoLayoutFlow className="pk-tpl-page">
       <Navbar categories={NAV_CATEGORIES} activeCategory="politics" onSelectCategory={() => {}} />
 
-      <main className="pk-tpl-main pk-tpl-main--event">
-        <div className="pk-tpl-col">
+      <AutoLayoutFlow as="main" className="pk-tpl-main pk-tpl-main--event">
+        <AutoLayoutFlow className="pk-tpl-col">
           <Breadcrumb
             items={[
               { label: 'Markets', href: '#markets' },
@@ -316,9 +317,9 @@ function PoliticsDetailTemplate() {
               },
             ]}
           />
-        </div>
+        </AutoLayoutFlow>
 
-        <aside className="pk-tpl-sticky-rail">
+        <AutoLayoutFlow as="aside" className="pk-tpl-sticky-rail">
           <TradeTicket
             variant="multi-outcome"
             eventTitle="US Government Shutdown 2026?"
@@ -336,8 +337,8 @@ function PoliticsDetailTemplate() {
             showTradeChatToggle
             chatCount={64}
           />
-        </aside>
-      </main>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
 
       <ComboModal
         open={comboOpen}
@@ -355,7 +356,7 @@ function PoliticsDetailTemplate() {
           },
         ]}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -368,11 +369,11 @@ function Crypto5mTemplate() {
   const [side, setSide] = useState<'yes' | 'no'>('yes');
 
   return (
-    <div className="pk-tpl-page">
+    <AutoLayoutFlow className="pk-tpl-page">
       <Navbar categories={NAV_CATEGORIES} activeCategory="crypto" onSelectCategory={() => {}} />
 
-      <main className="pk-tpl-main pk-tpl-main--event">
-        <div className="pk-tpl-col">
+      <AutoLayoutFlow as="main" className="pk-tpl-main pk-tpl-main--event">
+        <AutoLayoutFlow className="pk-tpl-col">
           <CondensedEventHeader
             title="Bitcoin Up or Down — 5m Live Interval"
             categoryLabel="CRYPTO · 5M"
@@ -387,10 +388,10 @@ function Crypto5mTemplate() {
             background="var(--pk-color-elevated)"
             clipClassName="pk-tpl-panel"
           >
-            <div className="pk-story-row">
+            <AutoLayoutFlow className="pk-story-row">
               <LivePriceMetrics priceToBeat={94215.5} currentPrice={94348.2} />
               <CountdownCapsule remainingSeconds={142} totalSeconds={300} />
-            </div>
+            </AutoLayoutFlow>
           </SmoothSurface>
 
           <OrderBook
@@ -407,9 +408,9 @@ function Crypto5mTemplate() {
               { priceCents: 53, shares: 3800, totalUsd: 2014 },
             ]}
           />
-        </div>
+        </AutoLayoutFlow>
 
-        <aside className="pk-tpl-sticky-rail">
+        <AutoLayoutFlow as="aside" className="pk-tpl-sticky-rail">
           <TradeTicket
             variant="binary-split"
             eventTitle="Bitcoin Up or Down 5m"
@@ -440,9 +441,9 @@ function Crypto5mTemplate() {
               },
             ]}
           />
-        </aside>
-      </main>
-    </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -457,11 +458,11 @@ function SportsMatchupTemplate() {
   const [side, setSide] = useState<'yes' | 'no'>('yes');
 
   return (
-    <div className="pk-tpl-page">
+    <AutoLayoutFlow className="pk-tpl-page">
       <Navbar categories={NAV_CATEGORIES} activeCategory="sports" onSelectCategory={() => {}} />
 
-      <main className="pk-tpl-main pk-tpl-main--event">
-        <div className="pk-tpl-col">
+      <AutoLayoutFlow as="main" className="pk-tpl-main pk-tpl-main--event">
+        <AutoLayoutFlow className="pk-tpl-col">
           <SmoothSurface
             radius="xl"
             border
@@ -503,9 +504,9 @@ function SportsMatchupTemplate() {
               onChange={setSpread}
             />
           </SmoothSurface>
-        </div>
+        </AutoLayoutFlow>
 
-        <aside className="pk-tpl-sticky-rail">
+        <AutoLayoutFlow as="aside" className="pk-tpl-sticky-rail">
           <TradeTicket
             variant="binary-split"
             eventTitle="Seahawks at 49ers"
@@ -521,9 +522,9 @@ function SportsMatchupTemplate() {
             bidCents={57}
             askCents={58}
           />
-        </aside>
-      </main>
-    </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 

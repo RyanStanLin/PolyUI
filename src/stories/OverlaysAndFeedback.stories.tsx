@@ -21,6 +21,7 @@ import {
 import { Button, IconButton } from '../components/Button/Button';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Overlays & Feedback/Modals, Popovers & Status',
@@ -37,23 +38,23 @@ function ModalsAndDrawersDemo() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Modal &amp; Drawer</Text>
         <Text variant="body-3-regular" color="secondary">
           Native HTML &lt;dialog&gt; overlays with top-layer transitions and 60% continuous-corner
           shells.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-row">
+      <AutoLayoutFlow className="pk-story-row">
         <Button variant="brand" size="md" onClick={() => setModalOpen(true)}>
           Open Modal
         </Button>
         <Button variant="outline" size="md" onClick={() => setDrawerOpen(true)}>
           Open Drawer
         </Button>
-      </div>
+      </AutoLayoutFlow>
 
       <Modal
         open={modalOpen}
@@ -61,27 +62,27 @@ function ModalsAndDrawersDemo() {
         title="Contract Specification"
         size="md"
       >
-        <div className="pk-story-stack">
+        <AutoLayoutFlow className="pk-story-stack">
           <Text variant="body-3-regular" color="secondary">
             Contracts settle at $1.00 USD when verified official criteria occur prior to expiry.
           </Text>
           <Button variant="primary" size="lg" fullWidth onClick={() => setModalOpen(false)}>
             Acknowledge
           </Button>
-        </div>
+        </AutoLayoutFlow>
       </Modal>
 
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="Position Details">
-        <div className="pk-story-stack">
+        <AutoLayoutFlow className="pk-story-stack">
           <Text variant="body-3-regular" color="secondary">
             Current open interest: 250 Yes contracts @ 35¢ average fill price.
           </Text>
           <Button variant="yes" size="lg" depth fullWidth onClick={() => setDrawerOpen(false)}>
             Done
           </Button>
-        </div>
+        </AutoLayoutFlow>
       </Drawer>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -95,15 +96,15 @@ function PopoversAndSearchDemo() {
   const [loading, setLoading] = useState(false);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Popover, Tooltip &amp; SearchPopover</Text>
         <Text variant="body-3-regular" color="secondary">
           Anchored popovers, accessible keyboard/hover tooltips, and live search results.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-row">
+      <AutoLayoutFlow className="pk-story-row">
         <Popover
           trigger={({ onClick, open, ...aria }) => (
             <Button variant="outline" size="md" onClick={onClick} {...aria}>
@@ -111,12 +112,12 @@ function PopoversAndSearchDemo() {
             </Button>
           )}
           content={
-            <div className="pk-story-stack">
+            <AutoLayoutFlow className="pk-story-stack">
               <Text variant="body-3-strong">Estimated Trading Fee</Text>
               <Text variant="body-4-regular" color="secondary">
                 Maker orders incur 0% fee. Taker fee scales linearly around 50% odds.
               </Text>
-            </div>
+            </AutoLayoutFlow>
           }
         />
 
@@ -131,9 +132,12 @@ function PopoversAndSearchDemo() {
         <Button variant="outline" size="md" onClick={() => setLoading((l) => !l)}>
           {loading ? 'Show Results' : 'Toggle Skeleton'}
         </Button>
-      </div>
+      </AutoLayoutFlow>
 
-      <div style={{ position: 'relative', minBlockSize: 'var(--pk-card-hero-height)' }}>
+      <AutoLayoutFlow
+        display="block"
+        style={{ position: 'relative', minBlockSize: 'var(--pk-card-hero-height)' }}
+      >
         <SearchPopover
           open={searchOpen}
           query=""
@@ -157,8 +161,8 @@ function PopoversAndSearchDemo() {
             },
           ]}
         />
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -172,15 +176,15 @@ function AuthAndComboDemo() {
   const [comboOpen, setComboOpen] = useState(false);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">AuthModal &amp; ComboModal</Text>
         <Text variant="body-3-regular" color="secondary">
           Polymarket US sign-in modal and multi-leg combo builder dialog.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-row">
+      <AutoLayoutFlow className="pk-story-row">
         <Button variant="primary" size="lg" onClick={() => setAuthOpen(true)}>
           Open Auth Modal
         </Button>
@@ -192,7 +196,7 @@ function AuthAndComboDemo() {
         >
           Build a Combo
         </Button>
-      </div>
+      </AutoLayoutFlow>
 
       <AuthModal
         open={authOpen}
@@ -228,7 +232,7 @@ function AuthAndComboDemo() {
           },
         ]}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -254,17 +258,17 @@ function FeedbackDemo() {
   ]);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">
           Banners, Toasts, Skeletons, Spinners &amp; EmptyState
         </Text>
         <Text variant="body-3-regular" color="secondary">
           Inline status banners, live notification cards, loading skeletons, and empty views.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-stack">
         <Banner
           tone="info"
           title="Market Settlement Schedule"
@@ -279,7 +283,7 @@ function FeedbackDemo() {
           title="Trading Paused"
           description="Temporary circuit breaker active."
         />
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -288,15 +292,15 @@ function FeedbackDemo() {
         clipClassName="pk-fnd-card"
       >
         <Text variant="body-2-strong">Spinners &amp; Skeletons</Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Spinner size="sm" />
           <Spinner size="md" />
           <Spinner size="lg" />
-        </div>
-        <div className="pk-story-stack">
+        </AutoLayoutFlow>
+        <AutoLayoutFlow className="pk-story-stack">
           <Skeleton height="var(--pk-control-md)" width="60%" />
           <Skeleton height="var(--pk-control-2xl)" />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
 
       <ToastStack
@@ -311,7 +315,7 @@ function FeedbackDemo() {
         actionLabel="Explore Markets"
         onAction={() => {}}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 

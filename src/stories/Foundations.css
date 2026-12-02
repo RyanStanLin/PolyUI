@@ -1,26 +1,19 @@
 .pk-fnd-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-6);
-}
-
-.pk-fnd-card {
-  padding: var(--pk-space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-4);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-6);
 }
 
 .pk-fnd-swatch-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--pk-outcome-btn-width), 1fr));
-  gap: var(--pk-space-3);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: repeat(auto-fill, minmax(var(--pk-outcome-btn-width), 1fr));
+  --pk-flow-gap: var(--pk-space-3);
 }
 
 .pk-fnd-swatch {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-2);
 }
 
 .pk-fnd-swatch__tile {
@@ -29,15 +22,15 @@
 }
 
 .pk-fnd-type-table {
-  display: flex;
-  flex-direction: column;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
 }
 
 .pk-fnd-type-row {
-  display: grid;
-  grid-template-columns: minmax(var(--pk-sidebar-width), var(--pk-popover-menu-width)) 1fr auto;
-  align-items: center;
-  gap: var(--pk-space-4);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: minmax(var(--pk-sidebar-width), var(--pk-popover-menu-width)) 1fr auto;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-4);
   padding-block: var(--pk-space-3);
   border-block-end: var(--pk-border-width-default) solid var(--pk-color-border-light);
 }
@@ -47,16 +40,16 @@
 }
 
 .pk-fnd-space-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-2-5);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-2-5);
 }
 
 .pk-fnd-space-row {
-  display: grid;
-  grid-template-columns: var(--pk-popover-min-width) var(--pk-space-20) 1fr;
-  align-items: center;
-  gap: var(--pk-space-3);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: var(--pk-popover-min-width) var(--pk-space-20) 1fr;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-3);
 }
 
 .pk-fnd-space-bar {
@@ -65,51 +58,51 @@
 }
 
 .pk-fnd-radius-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--pk-outcome-btn-width), 1fr));
-  gap: var(--pk-space-4);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: repeat(auto-fill, minmax(var(--pk-outcome-btn-width), 1fr));
+  --pk-flow-gap: var(--pk-space-4);
 }
 
 .pk-fnd-radius-tile {
   inline-size: 100%;
   block-size: var(--pk-space-20);
   padding: var(--pk-space-4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   text-align: center;
 }
 
 .pk-fnd-curve-compare {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--pk-space-4);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: repeat(3, minmax(0, 1fr));
+  --pk-flow-gap: var(--pk-space-4);
 }
 
 .pk-fnd-curve-demo {
   inline-size: 100%;
   block-size: var(--pk-space-24);
   padding: var(--pk-space-4);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pk-space-1);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
+  --pk-flow-gap: var(--pk-space-1);
   text-align: center;
 }
 
 .pk-fnd-icon-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-  gap: var(--pk-space-3);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  --pk-flow-gap: var(--pk-space-3);
 }
 
 .pk-fnd-icon-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
+  --pk-flow-gap: var(--pk-space-2);
   padding: var(--pk-space-3);
   text-align: center;
 }
@@ -117,10 +110,10 @@
 .pk-fnd-motion-track {
   inline-size: 100%;
   padding: var(--pk-space-2);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-4);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-4);
 }
 
 .pk-fnd-motion-thumb {
@@ -137,7 +130,7 @@
   .pk-fnd-type-row,
   .pk-fnd-space-row,
   .pk-fnd-curve-compare {
-    grid-template-columns: 1fr;
+    --pk-flow-grid-columns: 1fr;
   }
 }
 

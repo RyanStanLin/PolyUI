@@ -23,6 +23,7 @@ import { Accordion, ResolutionTimeline } from '../components/Accordion/Accordion
 import { Button } from '../components/Button/Button';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Controls/All Controls',
@@ -43,16 +44,16 @@ function InputsPlayground() {
   const [shares, setShares] = useState(150);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Inputs, Search, Currency &amp; Stepper</Text>
         <Text variant="body-3-regular" color="secondary">
           60% continuous-corner fields, slash-hint search, condensed currency input, and stepper
           controls.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-grid">
+      <AutoLayoutFlow className="pk-story-grid">
         <SmoothSurface
           radius="xl"
           border
@@ -116,8 +117,8 @@ function InputsPlayground() {
             ariaLabel="Share quantity"
           />
         </SmoothSurface>
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -134,16 +135,16 @@ function SelectionControlsPlayground() {
   const [prob, setProb] = useState(64);
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Checkbox, RadioGroup, Switch &amp; Slider</Text>
         <Text variant="body-3-regular" color="secondary">
           Interactive selection controls powered by accessible native inputs and 60%
           continuous-corners.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-grid">
+      <AutoLayoutFlow className="pk-story-grid">
         <SmoothSurface
           radius="xl"
           border
@@ -205,8 +206,8 @@ function SelectionControlsPlayground() {
             formatValue={(v) => `${v}%`}
           />
         </SmoothSurface>
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -223,13 +224,13 @@ function MenusAndTabsPlayground() {
   const [themePick, setThemePick] = useState('light');
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Select, DropdownMenu, Tabs &amp; SegmentedControl</Text>
         <Text variant="body-3-regular" color="secondary">
           Nested preference menus, gliding tab underline, and pill segmented controls.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -237,7 +238,7 @@ function MenusAndTabsPlayground() {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Select
             variant="inline"
             value={orderMode}
@@ -296,7 +297,7 @@ function MenusAndTabsPlayground() {
               { id: 'fees', label: 'Fee Schedule', onSelect: () => {} },
             ]}
           />
-        </div>
+        </AutoLayoutFlow>
 
         <SegmentedControl
           value={side}
@@ -344,7 +345,7 @@ function MenusAndTabsPlayground() {
           ]}
         />
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -378,13 +379,13 @@ export const AccordionsAndTimelines: Story = {
     ];
 
     return (
-      <div className="pk-story-stack">
-        <div className="pk-story-section-head">
+      <AutoLayoutFlow className="pk-story-stack">
+        <AutoLayoutFlow className="pk-story-section-head">
           <Text variant="heading-2-strong">Accordion &amp; ResolutionTimeline</Text>
           <Text variant="body-3-regular" color="secondary">
             Market rules disclosure rows and inline/vertical payout timelines.
           </Text>
-        </div>
+        </AutoLayoutFlow>
 
         <SmoothSurface
           radius="xl"
@@ -423,7 +424,7 @@ export const AccordionsAndTimelines: Story = {
             ]}
           />
         </SmoothSurface>
-      </div>
+      </AutoLayoutFlow>
     );
   },
 };

@@ -19,6 +19,7 @@ import { CapsuleFilterBar, CapsulePill } from '../components/CapsulePill/Capsule
 import { ProgressBar } from '../components/ProgressBar/ProgressBar';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Primitives/All Primitives',
@@ -50,14 +51,14 @@ export const ButtonsAndIconButtons: Story = {
     const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 
     return (
-      <div className="pk-story-stack">
-        <div className="pk-story-section-head">
+      <AutoLayoutFlow className="pk-story-stack">
+        <AutoLayoutFlow className="pk-story-section-head">
           <Text variant="heading-2-strong">Button &amp; IconButton</Text>
           <Text variant="body-3-regular" color="secondary">
             All 11 semantic variants, 6 sizes, 60% continuous-corner geometry, Primer visual slots,
             and optional 3D bottom lip.
           </Text>
-        </div>
+        </AutoLayoutFlow>
 
         <SmoothSurface
           radius="xl"
@@ -66,7 +67,7 @@ export const ButtonsAndIconButtons: Story = {
           clipClassName="pk-fnd-card"
         >
           <Text variant="body-2-strong">Variants (Standard &amp; 3D Depth)</Text>
-          <div className="pk-story-row">
+          <AutoLayoutFlow className="pk-story-row">
             {variants.map((variant) => (
               <Button
                 key={variant}
@@ -78,8 +79,8 @@ export const ButtonsAndIconButtons: Story = {
                 {variant}
               </Button>
             ))}
-          </div>
-          <div className="pk-story-row">
+          </AutoLayoutFlow>
+          <AutoLayoutFlow className="pk-story-row">
             {variants.map((variant) => (
               <Button
                 key={`${variant}-depth`}
@@ -92,7 +93,7 @@ export const ButtonsAndIconButtons: Story = {
                 {variant}
               </Button>
             ))}
-          </div>
+          </AutoLayoutFlow>
         </SmoothSurface>
 
         <SmoothSurface
@@ -102,14 +103,14 @@ export const ButtonsAndIconButtons: Story = {
           clipClassName="pk-fnd-card"
         >
           <Text variant="body-2-strong">Sizes, Pill, Loading &amp; Disabled</Text>
-          <div className="pk-story-row">
+          <AutoLayoutFlow className="pk-story-row">
             {sizes.map((size) => (
               <Button key={size} variant="brand" size={size} depth>
                 Size {size}
               </Button>
             ))}
-          </div>
-          <div className="pk-story-row">
+          </AutoLayoutFlow>
+          <AutoLayoutFlow className="pk-story-row">
             <Button variant="primary" size="md" pill>
               Pill Primary
             </Button>
@@ -124,9 +125,9 @@ export const ButtonsAndIconButtons: Story = {
             <IconButton icon={ShareIcon} aria-label="Share" variant="ghost" size="md" />
             <IconButton icon={GearIcon} aria-label="Settings" variant="grouped" size="md" />
             <IconButton icon={PlusIcon} aria-label="Add leg" variant="brand" size="md" pill />
-          </div>
+          </AutoLayoutFlow>
         </SmoothSurface>
-      </div>
+      </AutoLayoutFlow>
     );
   },
 };
@@ -136,13 +137,13 @@ function OutcomePlayground() {
   const [preset, setPreset] = useState<string>('$50');
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">OutcomeButton &amp; QuickPresetChip</Text>
         <Text variant="body-3-regular" color="secondary">
           Supports Percentage (64%), Cents (64¢), and Decimal (1.56) via global Odds toolbar.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -151,7 +152,7 @@ function OutcomePlayground() {
         clipClassName="pk-fnd-card"
       >
         <Text variant="body-2-strong">Binary &amp; Neutral Card Actions</Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <OutcomeButton
             label="Yes"
             priceCents={64}
@@ -188,10 +189,10 @@ function OutcomePlayground() {
             selected={selected === 'sf'}
             onClick={() => setSelected('sf')}
           />
-        </div>
+        </AutoLayoutFlow>
 
         <Text variant="body-2-strong">Format Override Comparison</Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <OutcomeButton
             label="Yes"
             priceCents={64}
@@ -208,10 +209,10 @@ function OutcomePlayground() {
             oddsFormat="decimal"
           />
           <OutcomeButton label="Settled" priceCents={null} tone="neutral" disabled />
-        </div>
+        </AutoLayoutFlow>
 
         <Text variant="body-2-strong">QuickPresetChip (Trade Ticket)</Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           {['+$1', '+$10', '$50', '$100', 'Max'].map((chip) => (
             <QuickPresetChip
               key={chip}
@@ -220,9 +221,9 @@ function OutcomePlayground() {
               onClick={() => setPreset(chip)}
             />
           ))}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -234,13 +235,13 @@ export const OutcomesAndChips: Story = {
 export const BadgesAndIndicators: Story = {
   name: 'Badge, LiveBadge, Delta & Streak',
   render: () => (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Badges, Deltas &amp; Streaks</Text>
         <Text variant="body-3-regular" color="secondary">
           Semantic pills, Octicon-prefixed status badges, and BTC 5m streak pills.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -248,7 +249,7 @@ export const BadgesAndIndicators: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Badge variant="brand">Trending</Badge>
           <Badge variant="neutral">Economics</Badge>
           <Badge variant="inverted">Pro</Badge>
@@ -263,30 +264,30 @@ export const BadgesAndIndicators: Story = {
           <Badge variant="media" pill>
             FEATURED
           </Badge>
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <LiveBadge />
           <DeltaIndicator value="+8%" direction="up" />
           <DeltaIndicator value="-4%" direction="down" />
           <DeltaIndicator value="0%" direction="flat" />
           <StreakPills outcomes={['up', 'up', 'down', 'up', 'up']} />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   ),
 };
 
 export const AvatarsAndStacks: Story = {
   name: 'Avatar & AvatarStack',
   render: () => (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Avatar &amp; AvatarStack</Text>
         <Text variant="body-3-regular" color="secondary">
           60% continuous-corner event thumbnails and circular overlapping trader/participant stacks.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -294,7 +295,7 @@ export const AvatarsAndStacks: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           {(['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
             <Avatar
               key={size}
@@ -306,9 +307,9 @@ export const AvatarsAndStacks: Story = {
               textColor="var(--pk-color-fixed-white)"
             />
           ))}
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Avatar
             alt="Seattle"
             fallback="SEA"
@@ -333,9 +334,9 @@ export const AvatarsAndStacks: Story = {
               { alt: 'Clara', fallback: 'CL', bgColor: 'var(--pk-color-red-subtle)' },
             ]}
           />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   ),
 };
 
@@ -343,13 +344,13 @@ function CapsuleAndProgressPlayground() {
   const [filter, setFilter] = useState('all');
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">CapsulePill, FilterBar &amp; ProgressBar</Text>
         <Text variant="body-3-regular" color="secondary">
           Polymarket US category filter pills and probability depth bars.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -369,19 +370,19 @@ function CapsuleAndProgressPlayground() {
           ]}
         />
 
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <CapsulePill selected>Active Standalone</CapsulePill>
           <CapsulePill>Unselected Standalone</CapsulePill>
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-story-stack">
+        <AutoLayoutFlow className="pk-story-stack">
           <ProgressBar value={68} tone="yes" size="md" label="Yes probability" />
           <ProgressBar value={54} tone="brand" size="md" label="Brand probability" />
           <ProgressBar value={32} tone="no" size="thin" label="No probability" />
           <ProgressBar value={80} tone="purple" size="thin" label="Purple probability" />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 

@@ -10,6 +10,7 @@ import {
 import { ChatPanel, TradeTicket } from '../components/TradeTicket/TradeTicket';
 import { SmoothSurface } from '../components/SmoothSurface/SmoothSurface';
 import { Text } from '../components/Typography/Typography';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Trading/Cards, Tickets & Chat',
@@ -25,13 +26,13 @@ function MarketCardVariantsDemo() {
   const [selected, setSelected] = useState<string>('cut-25');
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">MarketCard Variants</Text>
         <Text variant="body-3-regular" color="secondary">
           Event, Sports matchup, Crypto live 5m, Compact crypto, and featured Hero cards.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <MarketCard
         variant="hero"
@@ -53,7 +54,7 @@ function MarketCardVariantsDemo() {
         ]}
       />
 
-      <div className="pk-story-grid">
+      <AutoLayoutFlow className="pk-story-grid">
         <MarketCard
           variant="event"
           title="US Government Shutdown Before Oct 2026?"
@@ -118,8 +119,8 @@ function MarketCardVariantsDemo() {
             { id: 'no', label: 'No', priceCents: 39, tone: 'no' },
           ]}
         />
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -131,13 +132,13 @@ export const MarketCards: Story = {
 export const RowScorebugAndHub: Story = {
   name: 'OutcomeRow, Scorebug & PredictionHubCard',
   render: () => (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">OutcomeRow, MatchupScorebug &amp; PredictionHubCard</Text>
         <Text variant="body-3-regular" color="secondary">
           Expandable outcome drawer, sports scorebug header, and elevated promo hub card.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -176,7 +177,7 @@ export const RowScorebugAndHub: Story = {
         />
       </SmoothSurface>
 
-      <div style={{ maxInlineSize: 'var(--pk-ticket-width)' }}>
+      <AutoLayoutFlow display="block" style={{ maxInlineSize: 'var(--pk-ticket-width)' }}>
         <PredictionHubCard
           icon={DeviceMobileIcon}
           badgeLabel="MOBILE APP"
@@ -185,23 +186,23 @@ export const RowScorebugAndHub: Story = {
           ctaLabel="Download"
           secondaryLabel="Learn more"
         />
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   ),
 };
 
 export const TradeTicketsAndChat: Story = {
   name: 'TradeTicket & ChatPanel',
   render: () => (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">TradeTicket &amp; ChatPanel</Text>
         <Text variant="body-3-regular" color="secondary">
           Multi-outcome Market/Limit modes, binary-split crypto/sports tickets, and live chat feed.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-story-row" style={{ alignItems: 'flex-start' }}>
+      <AutoLayoutFlow alignItems="flex-start" className="pk-story-row">
         <TradeTicket
           variant="multi-outcome"
           eventTitle="US Government Shutdown 2026?"
@@ -255,23 +256,23 @@ export const TradeTicketsAndChat: Story = {
             },
           ]}
         />
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   ),
 };
 
 export const OddsEstimatePopover: Story = {
   name: 'Trade estimate Popover',
   render: () => (
-    <div className="pk-story-stack">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text as="h2" variant="heading-2-strong">
           Trade estimate
         </Text>
         <Text variant="body-3-regular" color="secondary">
           Open Odds 35% to see the estimate. Click outside the panel or press Escape to close it.
         </Text>
-      </div>
+      </AutoLayoutFlow>
       <TradeTicket
         eventTitle="Government shutdown before October 1"
         outcomeLabel="Before October 1"
@@ -279,6 +280,6 @@ export const OddsEstimatePopover: Story = {
         noPriceCents={65}
         defaultAmountUsd={25}
       />
-    </div>
+    </AutoLayoutFlow>
   ),
 };

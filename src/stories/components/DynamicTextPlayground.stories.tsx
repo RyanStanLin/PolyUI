@@ -12,6 +12,7 @@ import { Button } from '../../components/Button/Button';
 import { OutcomeButton } from '../../components/OutcomeButton/OutcomeButton';
 import { SmoothSurface } from '../../components/SmoothSurface/SmoothSurface';
 import { Heading, Text } from '../../components/Typography/Typography';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const meta: Meta<typeof DynamicText> = {
   title: 'Playgrounds & Docs/DynamicText & NumberFlow',
@@ -63,14 +64,14 @@ function DynamicPlaygroundView({
   };
 
   return (
-    <div className="pk-story-stack">
+    <AutoLayoutFlow className="pk-story-stack">
       <SmoothSurface
         radius="xl"
         border
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Button variant="brand" depth leadingVisual={ZapIcon} onClick={cycleAll}>
             Cycle All Texts &amp; Numbers
           </Button>
@@ -80,14 +81,14 @@ function DynamicPlaygroundView({
           <Button variant="secondary" count={count} onClick={() => setCount((c) => c + 1)}>
             {LABELS[idx % LABELS.length]}
           </Button>
-        </div>
+        </AutoLayoutFlow>
 
         <Heading level={2} variant="heading-2-strong" animate={animate}>
           {TITLES[idx]}
         </Heading>
 
         <NumberFlowGroup>
-          <div className="pk-story-row">
+          <AutoLayoutFlow className="pk-story-row">
             <Badge
               variant="brand"
               leadingVisual={PulseIcon}
@@ -129,10 +130,10 @@ function DynamicPlaygroundView({
             >
               {`$${volume.toLocaleString('en-US')}`}
             </Text>
-          </div>
+          </AutoLayoutFlow>
         </NumberFlowGroup>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -154,7 +155,7 @@ export const PlainTextAndNumberTokens: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Button
             variant="primary"
             leadingVisual={RocketIcon}
@@ -163,14 +164,14 @@ export const PlainTextAndNumberTokens: Story = {
           >
             {mode === 'a' ? 'Switch State A -> B' : 'Revert State B -> A'}
           </Button>
-        </div>
-        <div className="pk-story-row">
+        </AutoLayoutFlow>
+        <AutoLayoutFlow className="pk-story-row">
           <Token text={mode === 'a' ? 'TitleA' : 'TitleB'} variant="outline" size="lg" />
           <Badge variant={mode === 'a' ? 'yes' : 'no'}>
             {mode === 'a' ? 'Active Market' : 'Settled'}
           </Badge>
           <CounterLabel count={mode === 'a' ? 14 : 92} continuous />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },

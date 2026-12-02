@@ -13,6 +13,7 @@ import {
   type HeroArtworkLayer,
 } from '../../index';
 import './HeroAndSettingsPlayground.css';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const meta = {
   title: 'Playgrounds & Docs/Hero and Settings',
@@ -44,7 +45,11 @@ const art: HeroArtworkLayer[] = [
 
 export const TradesgivingHero: Story = {
   render: () => (
-    <main className="pk-reference-page pk-reference-page--hero pk-reference-page--tradesgiving">
+    <AutoLayoutFlow
+      as="main"
+      display="block"
+      className="pk-reference-page pk-reference-page--hero pk-reference-page--tradesgiving"
+    >
       <HeroHeading
         title="Happy Tradesgiving"
         eyebrow="Polymarket wishes you a"
@@ -54,12 +59,12 @@ export const TradesgivingHero: Story = {
         stickyOffset={REFERENCE_SHELL_HEADER}
         artwork={art}
       />
-      <div className="pk-reference-page__body">
+      <AutoLayoutFlow display="block" className="pk-reference-page__body">
         <h2 className="pk-reference-page__desktop-heading">Place your daily trade</h2>
         <h1 className="pk-reference-page__mobile-heading">Happy Tradesgiving</h1>
         <p>Every day of trading unlocks a new bonus</p>
-      </div>
-    </main>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   ),
 };
 
@@ -70,12 +75,12 @@ const EDGE_COLOR_IMAGE =
   );
 export const SampledHero: Story = {
   render: () => (
-    <main className="pk-reference-page pk-reference-page--hero">
+    <AutoLayoutFlow as="main" display="block" className="pk-reference-page pk-reference-page--hero">
       <HeroHeading title="Image Edge Color" image={EDGE_COLOR_IMAGE} />
-      <div className="pk-reference-page__body">
+      <AutoLayoutFlow display="block" className="pk-reference-page__body">
         <h2>Content after the hero</h2>
-      </div>
-    </main>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   ),
 };
 
@@ -110,7 +115,7 @@ function PrivacyExample() {
   const [analytics, setAnalytics] = useState(false);
   const [sharing, setSharing] = useState(false);
   return (
-    <main className="pk-reference-page">
+    <AutoLayoutFlow as="main" display="block" className="pk-reference-page">
       <SettingsView
         title="Your Privacy Choices"
         description="Opt out of the sale or sharing of your personal information, or review the choices you have already made. Your choices apply in this browser."
@@ -138,7 +143,7 @@ function PrivacyExample() {
           />
         </SettingsGroup>
       </SettingsView>
-    </main>
+    </AutoLayoutFlow>
   );
 }
 
@@ -151,7 +156,7 @@ function AccountSettingsExample() {
   const [notifications, setNotifications] = useState(false);
 
   return (
-    <main className="pk-reference-page">
+    <AutoLayoutFlow as="main" display="block" className="pk-reference-page">
       <SettingsView
         title="Account settings"
         description="Manage your profile and trading preferences."
@@ -191,7 +196,7 @@ function AccountSettingsExample() {
           </SettingsDrawerRow>
         </SettingsGroup>
       </SettingsView>
-    </main>
+    </AutoLayoutFlow>
   );
 }
 

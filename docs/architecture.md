@@ -28,6 +28,8 @@ tests/browser/      在实际浏览器中运行的 Storybook 回归
 
 对外的 `AutoLayout` 在这层之上提供 Figma 尺寸约束、Spring 布局动画和滚动行为。原生表格结构、输入元素、文字排版和绝对定位的视觉层由各组件持有。
 
+Storybook 的预览容器、示例行列和页面模板使用同一布局层。用 `AutoLayoutFlow` 保留模板的原生标签与断点。演示 Figma 尺寸约束、动画或滚动时，使用公开的 `AutoLayout`。
+
 ## 公共 API 与兼容性
 
 - 应用只从 `polyui` 导入组件、hooks、工具与类型。

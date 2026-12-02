@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { AutoLayout, Button, type AutoLayoutAutoSpacing, type AutoLayoutProps } from '../../index';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const frameStyle = {
   background: 'var(--pk-color-canvas-inset)',
@@ -450,7 +451,7 @@ function LayoutMotionExample() {
 
   return (
     <>
-      <div>
+      <AutoLayoutFlow display="block">
         <Button onClick={() => setLayout((step) => (step + 1) % 3)}>Change layout</Button>
         <Button onClick={() => setVertical(!vertical)}>Change direction</Button>
         <Button onClick={() => setExpanded(!expanded)}>Change content</Button>
@@ -463,7 +464,7 @@ function LayoutMotionExample() {
         >
           Disable layout motion
         </Button>
-      </div>
+      </AutoLayoutFlow>
       <AutoLayout
         data-testid="motion-frame"
         withoutAnimation={withoutAnimation || undefined}
@@ -521,8 +522,8 @@ function OverflowExample() {
   }
 
   return (
-    <div className="pk-story-stack">
-      <div className="pk-story-row">
+    <AutoLayoutFlow className="pk-story-stack">
+      <AutoLayoutFlow className="pk-story-row">
         <Button aria-pressed={horizontal} onClick={() => setHorizontal(!horizontal)}>
           Horizontal
         </Button>
@@ -556,13 +557,13 @@ function OverflowExample() {
         >
           Disable layout motion
         </Button>
-      </div>
-      <div className="pk-story-row">
+      </AutoLayoutFlow>
+      <AutoLayoutFlow className="pk-story-row">
         <Button onClick={() => insert(true)}>Insert first</Button>
         <Button onClick={() => insert(false)}>Append last</Button>
         <Button onClick={() => setItems((list) => list.slice(1))}>Remove first</Button>
         <Button onClick={() => setItems((list) => list.slice(0, -1))}>Remove last</Button>
-      </div>
+      </AutoLayoutFlow>
       <AutoLayout
         as="section"
         aria-label="Scrollable layers"
@@ -600,7 +601,7 @@ function OverflowExample() {
           />
         ))}
       </AutoLayout>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 

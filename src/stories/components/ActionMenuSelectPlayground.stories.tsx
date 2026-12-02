@@ -13,6 +13,7 @@ import { ActionList, ActionMenu, DropdownMenu, Select } from '../../components/S
 import { Badge, CounterLabel } from '../../components/Badge/Badge';
 import { SmoothSurface } from '../../components/SmoothSurface/SmoothSurface';
 import { Text } from '../../components/Typography/Typography';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const meta: Meta<typeof Select> = {
   title: 'Playgrounds & Docs/ActionMenu & Select',
@@ -96,9 +97,9 @@ export const Playground: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Select {...args} value={val} onChange={setVal} />
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },
@@ -129,7 +130,7 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
         <Text variant="body-2-strong">
           All Menus Share Unified Overlay Chrome &amp; Item Geometry
         </Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Select
             variant="inline"
             value={mode}
@@ -208,7 +209,7 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
               </ActionList>
             </ActionMenu.Overlay>
           </ActionMenu>
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },

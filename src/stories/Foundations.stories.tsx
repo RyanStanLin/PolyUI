@@ -49,6 +49,7 @@ import { Badge } from '../components/Badge/Badge';
 import { Slider } from '../components/FormControls/FormControls';
 import { SPACE_VAR_MAP, type RadiusToken, type TypographyVariant } from '../tokens';
 import './Foundations.css';
+import { AutoLayoutFlow } from '../components/AutoLayout/Flow';
 
 const meta: Meta = {
   title: 'Foundations/Overview',
@@ -123,19 +124,19 @@ function ColorMatrixPanel({ theme }: { theme: 'light' | 'dark' }) {
         clipClassName="pk-fnd-card"
         style={{ color: 'var(--pk-color-content-primary)' }}
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Badge variant={theme === 'light' ? 'neutral' : 'inverted'} size="sm">
             {theme.toUpperCase()} THEME
           </Badge>
           <Text variant="caption-1-regular" color="secondary">
             [data-theme=&quot;{theme}&quot;]
           </Text>
-        </div>
+        </AutoLayoutFlow>
 
         <Text variant="body-3-strong">Surfaces &amp; Borders</Text>
-        <div className="pk-fnd-swatch-grid">
+        <AutoLayoutFlow className="pk-fnd-swatch-grid">
           {SURFACE_SWATCHES.map((s) => (
-            <div key={s.name} className="pk-fnd-swatch">
+            <AutoLayoutFlow key={s.name} className="pk-fnd-swatch">
               <SmoothSurface
                 radius="md"
                 border
@@ -146,14 +147,14 @@ function ColorMatrixPanel({ theme }: { theme: 'light' | 'dark' }) {
               <Text variant="caption-2-regular" color="tertiary">
                 {s.varName}
               </Text>
-            </div>
+            </AutoLayoutFlow>
           ))}
-        </div>
+        </AutoLayoutFlow>
 
         <Text variant="body-3-strong">Brand, Trading &amp; Semantic</Text>
-        <div className="pk-fnd-swatch-grid">
+        <AutoLayoutFlow className="pk-fnd-swatch-grid">
           {ACCENT_SWATCHES.map((s) => (
-            <div key={s.name} className="pk-fnd-swatch">
+            <AutoLayoutFlow key={s.name} className="pk-fnd-swatch">
               <SmoothSurface
                 radius="md"
                 border
@@ -164,12 +165,12 @@ function ColorMatrixPanel({ theme }: { theme: 'light' | 'dark' }) {
               <Text variant="caption-2-regular" color="tertiary">
                 {s.varName}
               </Text>
-            </div>
+            </AutoLayoutFlow>
           ))}
-        </div>
+        </AutoLayoutFlow>
 
         <Text variant="body-3-strong">Ink Hierarchy</Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Text variant="body-3-strong" color="primary">
             Primary
           </Text>
@@ -194,7 +195,7 @@ function ColorMatrixPanel({ theme }: { theme: 'light' | 'dark' }) {
           <Text variant="body-3-strong" color="red">
             No
           </Text>
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     </PolyThemeProvider>
   );
@@ -203,18 +204,18 @@ function ColorMatrixPanel({ theme }: { theme: 'light' | 'dark' }) {
 export const Colors: Story = {
   name: 'Colors (Light & Dark)',
   render: () => (
-    <div className="pk-fnd-section">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-fnd-section">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Color Tokens (Light &amp; Dark)</Text>
         <Text variant="body-3-regular" color="secondary">
           Dual light-dark semantic tokens switched via [data-theme] or CSS color-scheme.
         </Text>
-      </div>
-      <div className="pk-story-dual-themes">
+      </AutoLayoutFlow>
+      <AutoLayoutFlow className="pk-story-dual-themes">
         <ColorMatrixPanel theme="light" />
         <ColorMatrixPanel theme="dark" />
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   ),
 };
 
@@ -286,13 +287,13 @@ const TYPOGRAPHY_ROWS: Array<{
 
 export const Typography: Story = {
   render: () => (
-    <div className="pk-fnd-section">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-fnd-section">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Typography Scale</Text>
         <Text variant="body-3-regular" color="secondary">
           Inter Variable (480/580), Barlow Condensed (700 uppercase headers), and tabular figures.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -300,28 +301,28 @@ export const Typography: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-fnd-type-table">
+        <AutoLayoutFlow className="pk-fnd-type-table">
           {TYPOGRAPHY_ROWS.map((row) => (
-            <div key={row.variant} className="pk-fnd-type-row">
-              <div>
+            <AutoLayoutFlow key={row.variant} className="pk-fnd-type-row">
+              <AutoLayoutFlow display="block">
                 <Text variant="body-4-strong">{row.variant}</Text>
-                <div>
+                <AutoLayoutFlow display="block">
                   <Text variant="caption-2-regular" color="tertiary">
                     {row.spec}
                   </Text>
-                </div>
-              </div>
+                </AutoLayoutFlow>
+              </AutoLayoutFlow>
               <Text variant={row.variant} tabular>
                 {row.sample}
               </Text>
               <Badge variant="neutral" size="xs">
                 --pk-text-*
               </Badge>
-            </div>
+            </AutoLayoutFlow>
           ))}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   ),
 };
 
@@ -351,13 +352,13 @@ const CONTROL_HEIGHTS = [
 export const SizeAndSpacing: Story = {
   name: 'Size & Spacing',
   render: () => (
-    <div className="pk-fnd-section">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-fnd-section">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Size &amp; Spacing System</Text>
         <Text variant="body-3-regular" color="secondary">
           All spacing, control heights, and shell dimensions resolve through --pk-* variables.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -366,9 +367,9 @@ export const SizeAndSpacing: Story = {
         clipClassName="pk-fnd-card"
       >
         <Text variant="body-2-strong">Spacing Scale</Text>
-        <div className="pk-fnd-space-list">
+        <AutoLayoutFlow className="pk-fnd-space-list">
           {SPACE_SAMPLES.map((item) => (
-            <div key={item.name} className="pk-fnd-space-row">
+            <AutoLayoutFlow key={item.name} className="pk-fnd-space-row">
               <Text variant="body-4-strong">--pk-{item.name}</Text>
               <Text variant="caption-1-regular" color="tertiary" tabular>
                 {item.pxLabel}
@@ -379,9 +380,9 @@ export const SizeAndSpacing: Story = {
                 className="pk-fnd-space-bar"
                 style={{ inlineSize: item.varName }}
               />
-            </div>
+            </AutoLayoutFlow>
           ))}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
 
       <SmoothSurface
@@ -391,7 +392,7 @@ export const SizeAndSpacing: Story = {
         clipClassName="pk-fnd-card"
       >
         <Text variant="body-2-strong">Control Heights (--pk-control-*)</Text>
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           {CONTROL_HEIGHTS.map((ctrl) => (
             <SmoothSurface
               key={ctrl.name}
@@ -409,9 +410,9 @@ export const SizeAndSpacing: Story = {
               </Text>
             </SmoothSurface>
           ))}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   ),
 };
 
@@ -435,14 +436,14 @@ function SmoothCurvePlayground() {
   const ratio = smoothing / 100;
 
   return (
-    <div className="pk-fnd-section">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-fnd-section">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Continuous Corners</Text>
         <Text variant="body-3-regular" color="secondary">
           Continuous G2 superellipse SVG clip-path and inset crisp stroke with 60% smoothing as the
           theme default.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -450,7 +451,7 @@ function SmoothCurvePlayground() {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div style={{ maxInlineSize: 'var(--pk-popover-search-width)' }}>
+        <AutoLayoutFlow display="block" style={{ maxInlineSize: 'var(--pk-popover-search-width)' }}>
           <Slider
             label="Corner Smoothing"
             value={smoothing}
@@ -460,9 +461,9 @@ function SmoothCurvePlayground() {
             onChange={setSmoothing}
             formatValue={(v) => `${v}%`}
           />
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-fnd-curve-compare">
+        <AutoLayoutFlow className="pk-fnd-curve-compare">
           <SmoothSurface
             radius="2xl"
             border
@@ -504,7 +505,7 @@ function SmoothCurvePlayground() {
               PolyUI theme default
             </Text>
           </SmoothSurface>
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
 
       <SmoothSurface
@@ -514,7 +515,7 @@ function SmoothCurvePlayground() {
         clipClassName="pk-fnd-card"
       >
         <Text variant="body-2-strong">Default Radius Scale</Text>
-        <div className="pk-fnd-radius-grid">
+        <AutoLayoutFlow className="pk-fnd-radius-grid">
           {RADIUS_SCALE.map((r) => (
             <SmoothSurface
               key={r}
@@ -527,9 +528,9 @@ function SmoothCurvePlayground() {
               <Text variant="body-4-strong">--pk-radius-{r}</Text>
             </SmoothSurface>
           ))}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -583,13 +584,13 @@ function MotionAndIconsDemo() {
   const [sprung, setSprung] = useState(false);
 
   return (
-    <div className="pk-fnd-section">
-      <div className="pk-story-section-head">
+    <AutoLayoutFlow className="pk-fnd-section">
+      <AutoLayoutFlow className="pk-story-section-head">
         <Text variant="heading-2-strong">Physics Motion &amp; Octicons</Text>
         <Text variant="body-3-regular" color="secondary">
           CSS linear() spring curves with 60% squircle active states and GitHub Octicons.
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
       <SmoothSurface
         radius="xl"
@@ -607,14 +608,14 @@ function MotionAndIconsDemo() {
           <Button variant="primary" size="md" onClick={() => setSprung((s) => !s)}>
             {sprung ? 'Reset Spring' : 'Trigger Spring'}
           </Button>
-          <div style={{ flex: '1 1 auto' }}>
+          <AutoLayoutFlow display="block" style={{ flex: '1 1 auto' }}>
             <SmoothSurface
               radius="sm"
               background="var(--pk-color-buttons-brand)"
               className="pk-fnd-motion-thumb"
               data-active={sprung ? 'true' : undefined}
             />
-          </div>
+          </AutoLayoutFlow>
           <Text variant="caption-1-regular" color="tertiary">
             --pk-ease-spring (0.3s)
           </Text>
@@ -628,7 +629,7 @@ function MotionAndIconsDemo() {
         clipClassName="pk-fnd-card"
       >
         <Text variant="body-2-strong">GitHub Octicons (@primer/octicons-react)</Text>
-        <div className="pk-fnd-icon-grid">
+        <AutoLayoutFlow className="pk-fnd-icon-grid">
           {OCTICON_CATALOG.map((item) => (
             <SmoothSurface
               key={item.name}
@@ -643,9 +644,9 @@ function MotionAndIconsDemo() {
               </Text>
             </SmoothSurface>
           ))}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 

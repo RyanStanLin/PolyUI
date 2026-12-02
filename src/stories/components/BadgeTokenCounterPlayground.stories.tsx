@@ -6,6 +6,7 @@ import { Badge, CounterLabel, DeltaIndicator, Token } from '../../components/Bad
 import { Button } from '../../components/Button/Button';
 import { SmoothSurface } from '../../components/SmoothSurface/SmoothSurface';
 import { Text } from '../../components/Typography/Typography';
+import { AutoLayoutFlow } from '../../components/AutoLayout/Flow';
 
 const meta: Meta<typeof Token> = {
   title: 'Playgrounds & Docs/Badge, CounterLabel & Token',
@@ -60,13 +61,13 @@ export const Playground: Story = {
       background="var(--pk-color-elevated)"
       clipClassName="pk-fnd-card"
     >
-      <div className="pk-story-row">
+      <AutoLayoutFlow className="pk-story-row">
         <Token
           {...args}
           leadingVisual={TagIcon}
           trailingVisual={<CounterLabel count={18} size="xs" variant="brand" />}
         />
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   ),
 };
@@ -87,7 +88,7 @@ export const DynamicTokensAndCounters: Story = {
         background="var(--pk-color-elevated)"
         clipClassName="pk-fnd-card"
       >
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Button
             variant="outline"
             size="sm"
@@ -122,9 +123,9 @@ export const DynamicTokensAndCounters: Story = {
               Restore Tags
             </Button>
           )}
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           {tags.map((tag) => (
             <Token
               key={tag.id}
@@ -146,9 +147,9 @@ export const DynamicTokensAndCounters: Story = {
               onRemove={() => setTags((prev) => prev.filter((item) => item.id !== tag.id))}
             />
           ))}
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-story-row">
+        <AutoLayoutFlow className="pk-story-row">
           <Badge variant="yes" leadingVisual={PulseIcon}>
             Live {tags[0]?.count ?? 0}%
           </Badge>
@@ -162,7 +163,7 @@ export const DynamicTokensAndCounters: Story = {
           <Text variant="caption-1-regular" color="tertiary">
             Press Delete or Backspace while a Token is focused to remove it cleanly.
           </Text>
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },
