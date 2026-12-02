@@ -5,7 +5,9 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@primer/octicons-react';
+import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { cn } from '../../utils/cn';
+import { allowsMotion, settledSpringEasing } from '../../utils/spring';
 import { Button, type ButtonSize, type ButtonVariant } from '../Button/Button';
 import { DynamicText } from '../DynamicContent/DynamicText';
 import { Icon, renderVisualSlot, type OcticonProps, type VisualSlot } from '../Icon/Icon';
@@ -82,7 +84,10 @@ export interface SelectProps {
   /** Custom active value renderer inside trigger button. */
   renderValue?: (option: SelectOption | undefined) => React.ReactNode;
   disabled?: boolean;
+  id?: string;
   ariaLabel?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
   className?: string;
 }
 
@@ -100,7 +105,10 @@ export function Select({
   trailingVisual,
   renderValue,
   disabled = false,
+  id,
   ariaLabel = 'Select option',
+  'aria-labelledby': labelledBy,
+  'aria-describedby': describedBy,
   className,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
@@ -127,6 +135,9 @@ export function Select({
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={ariaLabel}
+          aria-labelledby={labelledBy}
+          aria-describedby={describedBy}
+          id={id}
           onClick={() => !disabled && setOpen((o) => !o)}
           className="pk-select-inline-trigger"
         >
@@ -159,6 +170,9 @@ export function Select({
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={ariaLabel}
+          aria-labelledby={labelledBy}
+          aria-describedby={describedBy}
+          id={id}
           onClick={() => !disabled && setOpen((o) => !o)}
           className={cn(
             'pk-select-box-trigger',
@@ -309,20 +323,106 @@ export function DropdownMenu({
   className,
 }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
-  const [submenuId, setSubmenuId] = useState<string | null>(null);
+  const [path, setPath] = useState<string[]>([]);
+  const [slide, setSlide] = useState<{ previous: string[]; forward: boolean } | null>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const outgoingRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const animations = useRef<Animation[]>([]);
 
   const closeMenu = useCallback(() => {
     setOpen(false);
-    setSubmenuId(null);
+    setSlide(null);
   }, []);
 
-  const activeSubmenu = items.find((i) => i.id === submenuId);
-  const visibleItems = activeSubmenu?.children ?? items;
-  const hasLeading = visibleItems.some((i) => Boolean(i.leadingVisual ?? i.icon));
+  const navigate = (next: string[]) => {
+    const active = listRef.current?.ownerDocument.activeElement;
+    if (active instanceof HTMLElement && listRef.current?.contains(active)) active.blur();
+    setSlide({ previous: path, forward: next.length > path.length });
+    setPath(next);
+  };
 
-  const renderMenuItem = (item: DropdownMenuItem) => {
+  useIsomorphicLayoutEffect(() => {
+    const entering = listRef.current;
+    const leaving = outgoingRef.current;
+    const stage = stageRef.current;
+    if (!slide || !entering || !leaving || !stage) {
+      animations.current.forEach((animation) => animation.cancel());
+      animations.current = [];
+      return;
+    }
+
+    leaving.inert = true;
+    entering.inert = false;
+    const returnId = slide.forward ? undefined : slide.previous.at(-1);
+    const rows = Array.from(
+      entering.querySelectorAll<HTMLElement>('[role^="menuitem"]:not(:disabled)'),
+    );
+    (
+      rows.find((row) => row.dataset.menuItem === returnId && returnId !== undefined) ?? rows[0]
+    )?.focus({ preventScroll: true });
+    if (!allowsMotion(stage)) {
+      setSlide(null);
+      return;
+    }
+
+    const width = stage.clientWidth;
+    const direction =
+      (slide.forward ? 1 : -1) * (getComputedStyle(stage).direction === 'rtl' ? -1 : 1);
+    const readOffset = (page: HTMLElement, fallback: number) => {
+      const current = parseFloat(getComputedStyle(page).translate);
+      return Number.isFinite(current) ? current : fallback;
+    };
+    const fromX = readOffset(leaving, 0);
+    const enterX = readOffset(entering, direction * width);
+    const oldHeight = animations.current.some(
+      (animation) => animation.playState === 'running' || animation.playState === 'paused',
+    )
+      ? stage.getBoundingClientRect().height
+      : leaving.offsetHeight;
+    const newHeight = entering.offsetHeight;
+    animations.current.forEach((animation) => animation.cancel());
+    const timing = {
+      duration: 300,
+      easing: settledSpringEasing(stage),
+      fill: 'backwards',
+    } as const;
+    const slideOut = leaving.animate(
+      [{ translate: `${fromX}px` }, { translate: `${-direction * width}px` }],
+      { ...timing, id: 'polyui-menu-slide-out' },
+    );
+    const slideIn = entering.animate([{ translate: `${enterX}px` }, { translate: '0px' }], {
+      ...timing,
+      id: 'polyui-menu-slide-in',
+    });
+    animations.current = [slideOut, slideIn];
+    if (oldHeight !== newHeight) {
+      animations.current.push(
+        stage.animate([{ height: `${oldHeight}px` }, { height: `${newHeight}px` }], timing),
+      );
+    }
+    slideIn.onfinish = () => setSlide((current) => (current === slide ? null : current));
+  }, [slide]);
+
+  useIsomorphicLayoutEffect(
+    () => () => animations.current.forEach((animation) => animation.cancel()),
+    [],
+  );
+
+  function getPage(route: string[]) {
+    let visibleItems = items;
+    let parent: DropdownMenuItem | undefined;
+    for (const id of route) {
+      const next = visibleItems.find((item) => item.id === id);
+      if (!next?.children) break;
+      parent = next;
+      visibleItems = next.children;
+    }
+    return { visibleItems, parent };
+  }
+
+  const renderMenuItem = (item: DropdownMenuItem, hasLeading: boolean) => {
     if (item.type === 'separator') {
       return <hr key={item.id} className="pk-menu-separator" />;
     }
@@ -340,6 +440,7 @@ export function DropdownMenu({
         background="transparent"
         role={hasSub ? 'menuitem' : item.checked !== undefined ? 'menuitemradio' : 'menuitem'}
         aria-haspopup={hasSub ? 'menu' : undefined}
+        data-menu-item={item.id}
         aria-checked={item.checked}
         disabled={!item.href ? item.disabled : undefined}
         data-danger={isDanger ? 'true' : undefined}
@@ -348,7 +449,7 @@ export function DropdownMenu({
         onClick={() => {
           if (item.disabled) return;
           if (hasSub) {
-            setSubmenuId(item.id);
+            navigate([...path, item.id]);
           } else {
             item.onSelect?.();
             closeMenu();
@@ -385,13 +486,57 @@ export function DropdownMenu({
     );
   };
 
+  const renderPage = (route: string[], outgoing: boolean) => {
+    const { visibleItems, parent } = getPage(route);
+    const hasLeading = visibleItems.some((item) => Boolean(item.leadingVisual ?? item.icon));
+    return (
+      <div
+        key={JSON.stringify(route)}
+        ref={outgoing ? outgoingRef : listRef}
+        aria-hidden={outgoing || undefined}
+        className={cn('pk-menu-list', 'pk-dropdown-page', outgoing && 'pk-dropdown-page--outgoing')}
+      >
+        {parent && (
+          <>
+            <SmoothSurface
+              as="button"
+              type="button"
+              role="menuitem"
+              radius="sm"
+              background="transparent"
+              className="pk-menu-item pk-menu-item--submenu-back"
+              clipClassName="pk-menu-item__clip"
+              aria-label={`Back from ${parent.label}`}
+              onClick={() => navigate(path.slice(0, -1))}
+            >
+              <span className="pk-menu-item__lead">
+                <span className="pk-menu-item__visual-slot">
+                  <Icon icon={ChevronLeftIcon} size="sm" className="pk-menu-item__icon" />
+                </span>
+                <Text variant="body-3-strong">{parent.label}</Text>
+              </span>
+              <Text variant="caption-1-regular" color="tertiary">
+                Back
+              </Text>
+            </SmoothSurface>
+            <hr className="pk-menu-separator" />
+          </>
+        )}
+        {visibleItems.map((item) => renderMenuItem(item, hasLeading))}
+      </div>
+    );
+  };
+
   return (
     <div ref={anchorRef} className={cn('pk-select-root', className)}>
       {trigger({
         open,
         onClick: () => {
-          setSubmenuId(null);
-          setOpen((o) => !o);
+          if (open) closeMenu();
+          else {
+            setPath([]);
+            setOpen(true);
+          }
         },
         'aria-expanded': open,
         'aria-haspopup': 'menu',
@@ -406,48 +551,36 @@ export function DropdownMenu({
         widthMode={widthMode}
       >
         <div
-          ref={listRef}
+          ref={stageRef}
           role="menu"
           tabIndex={-1}
           aria-label={ariaLabel}
           onKeyDown={(e) => {
-            if (e.key === 'Escape' && submenuId) {
+            const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+            if (
+              (e.key === 'Escape' || e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) &&
+              path.length
+            ) {
+              e.preventDefault();
               e.stopPropagation();
-              setSubmenuId(null);
+              navigate(path.slice(0, -1));
               return;
+            }
+            if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && e.target instanceof HTMLElement) {
+              const id = e.target.closest<HTMLElement>('[data-menu-item][aria-haspopup]')?.dataset
+                .menuItem;
+              if (id !== undefined) {
+                e.preventDefault();
+                navigate([...path, id]);
+                return;
+              }
             }
             handleListKeyNavigation(e, listRef.current);
           }}
-          className="pk-menu-list"
+          className="pk-dropdown-stage"
         >
-          {activeSubmenu?.children ? (
-            <>
-              <SmoothSurface
-                as="button"
-                type="button"
-                role="menuitem"
-                radius="sm"
-                background="transparent"
-                className="pk-menu-item pk-menu-item--submenu-back"
-                clipClassName="pk-menu-item__clip"
-                onClick={() => setSubmenuId(null)}
-              >
-                <span className="pk-menu-item__lead">
-                  <span className="pk-menu-item__visual-slot">
-                    <Icon icon={ChevronLeftIcon} size="sm" className="pk-menu-item__icon" />
-                  </span>
-                  <Text variant="body-3-strong">{activeSubmenu.label}</Text>
-                </span>
-                <Text variant="caption-1-regular" color="tertiary">
-                  Back
-                </Text>
-              </SmoothSurface>
-              <hr className="pk-menu-separator" />
-              {activeSubmenu.children.map(renderMenuItem)}
-            </>
-          ) : (
-            items.map(renderMenuItem)
-          )}
+          {slide && renderPage(slide.previous, true)}
+          {renderPage(path, false)}
         </div>
       </AnchoredOverlay>
     </div>
@@ -658,6 +791,7 @@ function ActionListRoot({
 
 export interface ActionListItemProps {
   onSelect?: () => void;
+  /** Pass a boolean for a selectable item. Omit it for a command. */
   selected?: boolean;
   disabled?: boolean;
   variant?: 'default' | 'danger';
@@ -680,12 +814,12 @@ function ActionListItem({
   className,
 }: ActionListItemProps) {
   const { selectionVariant, closeMenu } = useContext(ActionListContext);
-  const role =
-    selectionVariant === 'single'
+  const selectable = selected !== undefined;
+  const role = !selectable
+    ? 'menuitem'
+    : selectionVariant === 'single'
       ? 'menuitemradio'
-      : selectionVariant === 'multiple'
-        ? 'menuitemcheckbox'
-        : 'menuitem';
+      : 'menuitemcheckbox';
 
   return (
     <SmoothSurface
@@ -694,12 +828,12 @@ function ActionListItem({
       radius="sm"
       background="transparent"
       role={role}
-      aria-checked={selectionVariant ? Boolean(selected) : selected}
+      aria-checked={selected}
       disabled={disabled}
       onClick={() => {
         if (disabled) return;
         onSelect?.();
-        if (selectionVariant !== 'multiple') {
+        if (!selectable || selectionVariant !== 'multiple') {
           closeMenu?.();
         }
       }}
@@ -723,7 +857,7 @@ function ActionListItem({
       </span>
       <span className="pk-menu-item__trail">
         {renderVisualSlot(trailingVisual, 'xs', 'pk-menu-item__trailing-visual')}
-        {(selectionVariant || selected) && (
+        {selectable && (
           <span className="pk-menu-item__check-slot" aria-hidden="true">
             {selected && (
               <Icon icon={CheckIcon} size="sm" style={{ color: 'var(--pk-color-brand-500)' }} />
@@ -799,10 +933,14 @@ function ActionListLinkItem({
 function ActionListGroup({
   title,
   children,
+  selectionVariant,
 }: {
   title?: React.ReactNode;
   children: React.ReactNode;
+  /** Optional selection behavior for this group inside a mixed action list. */
+  selectionVariant?: 'single' | 'multiple';
 }) {
+  const parent = useContext(ActionListContext);
   return (
     <div role="group" className="pk-menu-group">
       {title && (
@@ -812,7 +950,14 @@ function ActionListGroup({
           </Text>
         </div>
       )}
-      {children}
+      <ActionListContext.Provider
+        value={{
+          selectionVariant: selectionVariant ?? parent.selectionVariant,
+          closeMenu: parent.closeMenu,
+        }}
+      >
+        {children}
+      </ActionListContext.Provider>
     </div>
   );
 }

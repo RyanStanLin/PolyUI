@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useSelectionPulse } from '../../hooks/useSelectionPulse';
 import { usePolyTheme } from '../../providers/PolyThemeProvider';
 import type { OddsFormat } from '../../tokens';
 import { cn } from '../../utils/cn';
@@ -52,6 +53,8 @@ export function OutcomeButton({
   className,
   ...rest
 }: OutcomeButtonProps) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  useSelectionPulse(buttonRef, selected, animate);
   const { oddsFormat: ctxFormat } = usePolyTheme();
   const formatted = formatOdds(priceCents, propFormat ?? ctxFormat);
 
@@ -66,6 +69,7 @@ export function OutcomeButton({
 
   return (
     <Button
+      ref={buttonRef}
       variant={variant}
       size={size}
       depth={depth}

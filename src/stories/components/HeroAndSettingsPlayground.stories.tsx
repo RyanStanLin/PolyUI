@@ -3,8 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { FileIcon, GraphIcon, ShieldCheckIcon } from '@primer/octicons-react';
 import {
   HeroHeading,
+  SettingsDrawerRow,
   SettingsGroup,
   SettingsRow,
+  SettingsSelectRow,
+  SettingsSubtitle,
+  SettingsTextInputRow,
   SettingsView,
   type HeroArtworkLayer,
 } from '../../index';
@@ -139,3 +143,56 @@ function PrivacyExample() {
 }
 
 export const PrivacySettings: Story = { render: () => <PrivacyExample /> };
+
+function AccountSettingsExample() {
+  const [name, setName] = useState('Alex Trader');
+  const [odds, setOdds] = useState('percentage');
+  const [preview, setPreview] = useState(true);
+  const [notifications, setNotifications] = useState(false);
+
+  return (
+    <main className="pk-reference-page">
+      <SettingsView
+        title="Account settings"
+        description="Manage your profile and trading preferences."
+      >
+        <SettingsGroup title="Profile">
+          <SettingsTextInputRow
+            label="Display name"
+            description="Shown beside your comments."
+            inputProps={{ value: name, onChange: (event) => setName(event.target.value) }}
+          />
+        </SettingsGroup>
+        <SettingsGroup title="Preferences">
+          <SettingsSubtitle description="Choose how order information appears in the interface.">
+            Trading display
+          </SettingsSubtitle>
+          <SettingsSelectRow
+            label="Odds format"
+            selectProps={{
+              value: odds,
+              onChange: setOdds,
+              options: [
+                { value: 'percentage', label: 'Percentage' },
+                { value: 'price', label: 'Cents' },
+                { value: 'decimal', label: 'Decimal' },
+              ],
+            }}
+          />
+          <SettingsRow label="Order previews" checked={preview} onChange={setPreview} />
+          <SettingsDrawerRow label="Notifications" drawerTitle="Notification settings">
+            <SettingsGroup>
+              <SettingsRow
+                label="Order updates"
+                checked={notifications}
+                onChange={setNotifications}
+              />
+            </SettingsGroup>
+          </SettingsDrawerRow>
+        </SettingsGroup>
+      </SettingsView>
+    </main>
+  );
+}
+
+export const AccountSettings: Story = { render: () => <AccountSettingsExample /> };

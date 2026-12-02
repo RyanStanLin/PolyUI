@@ -94,7 +94,7 @@ test('capsule indicator retains its contour and the switch has a border in eithe
     await travel.evaluate((element) => getComputedStyle(element).transitionTimingFunction),
   ).toContain('linear(');
   expect(await original?.evaluate((element) => element.isConnected)).toBe(true);
-  expect((await chrome.boundingBox())?.height).toBe(size?.height);
+  await expect.poll(async () => (await chrome.boundingBox())?.height).toBe(size?.height);
 
   await openStory(page, 'controls-all-controls--selection-controls', colorScheme);
   const toggle = page.getByRole('switch');

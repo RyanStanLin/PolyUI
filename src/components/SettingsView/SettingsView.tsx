@@ -1,7 +1,10 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ChevronRightIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { Icon, renderVisualSlot, type VisualSlot } from '../Icon/Icon';
+import { TextInput, type TextInputProps } from '../Input/Input';
+import { Drawer } from '../Overlays/Overlays';
+import { Select, type SelectProps } from '../Select/Select';
 import './SettingsView.css';
 
 export interface SettingsViewProps {
@@ -66,15 +69,42 @@ interface SettingsRowContent {
   className?: string;
 }
 
+export interface SettingsControlBindings {
+  id: string;
+  'aria-labelledby': string;
+  'aria-describedby'?: string;
+  disabled?: boolean;
+}
+
 export type SettingsRowProps = SettingsRowContent &
   (
-    | { href: string; onClick?: never; checked?: never; onChange?: never }
-    | { href?: never; onClick: () => void; checked?: never; onChange?: never }
-    | { href?: never; onClick?: never; checked: boolean; onChange: (checked: boolean) => void }
-    | { href?: never; onClick?: never; checked?: never; onChange?: never }
+    | { href: string; onClick?: never; checked?: never; onChange?: never; control?: never }
+    | {
+        href?: never;
+        onClick: () => void;
+        checked?: never;
+        onChange?: never;
+        control?: never;
+        'aria-haspopup'?: 'dialog';
+        'aria-expanded'?: boolean;
+      }
+    | {
+        href?: never;
+        onClick?: never;
+        checked: boolean;
+        onChange: (checked: boolean) => void;
+        control?: never;
+      }
+    | {
+        href?: never;
+        onClick?: never;
+        checked?: never;
+        onChange?: never;
+        control?: (bindings: SettingsControlBindings) => ReactNode;
+      }
   );
 
-export function SettingsRow(props: SettingsRowProps) {
+function SettingsRowElement({ panel, ...props }: SettingsRowProps & { panel?: ReactNode }) {
   const {
     label,
     icon,
@@ -87,9 +117,12 @@ export function SettingsRow(props: SettingsRowProps) {
     onClick,
     checked,
     onChange,
+    control,
   } = props;
   const labelId = useId();
   const descriptionId = useId();
+  const controlId = useId();
+  const Label = control ? 'label' : 'span';
   const interactive = href !== undefined || onClick !== undefined || checked !== undefined;
   const common = {
     className: 'pk-settings-row__control',
@@ -104,9 +137,13 @@ export function SettingsRow(props: SettingsRowProps) {
         </span>
       )}
       <span className="pk-settings-row__text">
-        <span id={labelId} className="pk-settings-row__label">
+        <Label
+          id={labelId}
+          htmlFor={control ? controlId : undefined}
+          className="pk-settings-row__label"
+        >
           {label}
-        </span>
+        </Label>
         {description && (
           <span id={descriptionId} className="pk-settings-row__description">
             {description}
@@ -114,6 +151,16 @@ export function SettingsRow(props: SettingsRowProps) {
         )}
       </span>
       {detail && <span className="pk-settings-row__detail">{detail}</span>}
+      {control && (
+        <div className="pk-settings-row__field">
+          {control({
+            id: controlId,
+            'aria-labelledby': labelId,
+            'aria-describedby': description ? descriptionId : undefined,
+            disabled,
+          })}
+        </div>
+      )}
       {checked !== undefined ? (
         <span className="pk-settings-row__switch" data-checked={checked} aria-hidden="true" />
       ) : (
@@ -124,7 +171,10 @@ export function SettingsRow(props: SettingsRowProps) {
     </>
   );
   return (
-    <li className={cn('pk-settings-row', className)} data-destructive={destructive || undefined}>
+    <li
+      className={cn('pk-settings-row', control && 'pk-settings-row--field', className)}
+      data-destructive={destructive || undefined}
+    >
       {href !== undefined && !disabled ? (
         <a {...common} href={href}>
           {body}
@@ -141,7 +191,17 @@ export function SettingsRow(props: SettingsRowProps) {
           {body}
         </button>
       ) : onClick ? (
-        <button {...common} type="button" disabled={disabled} onClick={onClick}>
+        <button
+          {...common}
+          type="button"
+          disabled={disabled}
+          onClick={(event) => {
+            if (props['aria-haspopup'] === 'dialog') event.currentTarget.focus();
+            onClick();
+          }}
+          aria-haspopup={props['aria-haspopup']}
+          aria-expanded={props['aria-expanded']}
+        >
           {body}
         </button>
       ) : (
@@ -149,6 +209,81 @@ export function SettingsRow(props: SettingsRowProps) {
           {body}
         </div>
       )}
+      {panel}
+    </li>
+  );
+}
+
+export function SettingsRow(props: SettingsRowProps) {
+  return <SettingsRowElement {...props} />;
+}
+
+export interface SettingsTextInputRowProps extends Omit<SettingsRowContent, 'detail'> {
+  inputProps: Omit<TextInputProps, keyof SettingsControlBindings>;
+}
+
+export function SettingsTextInputRow({ inputProps, ...row }: SettingsTextInputRowProps) {
+  return (
+    <SettingsRow {...row} control={(bindings) => <TextInput {...inputProps} {...bindings} />} />
+  );
+}
+
+export interface SettingsSelectRowProps extends Omit<SettingsRowContent, 'detail'> {
+  selectProps: Omit<SelectProps, keyof SettingsControlBindings>;
+}
+
+export function SettingsSelectRow({ selectProps, ...row }: SettingsSelectRowProps) {
+  return <SettingsRow {...row} control={(bindings) => <Select {...selectProps} {...bindings} />} />;
+}
+
+export interface SettingsDrawerRowProps extends SettingsRowContent {
+  drawerTitle: string;
+  children: ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export function SettingsDrawerRow({
+  drawerTitle,
+  children,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  ...row
+}: SettingsDrawerRowProps) {
+  const [localOpen, setLocalOpen] = useState(defaultOpen);
+  const visible = open ?? localOpen;
+  const changeOpen = (next: boolean) => {
+    if (open === undefined) setLocalOpen(next);
+    onOpenChange?.(next);
+  };
+  return (
+    <SettingsRowElement
+      {...row}
+      aria-haspopup="dialog"
+      aria-expanded={visible}
+      onClick={() => changeOpen(true)}
+      panel={
+        <Drawer open={visible} onClose={() => changeOpen(false)} title={drawerTitle}>
+          {children}
+        </Drawer>
+      }
+    />
+  );
+}
+
+export interface SettingsSubtitleProps {
+  children: ReactNode;
+  description?: ReactNode;
+  className?: string;
+}
+
+export function SettingsSubtitle({ children, description, className }: SettingsSubtitleProps) {
+  return (
+    <li className={cn('pk-settings-row', 'pk-settings-subtitle', className)}>
+      <h3>{children}</h3>
+      {description && <div className="pk-settings-row__description">{description}</div>}
     </li>
   );
 }

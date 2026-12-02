@@ -108,7 +108,16 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
   render: function Example() {
     const [mode, setMode] = useState('market');
     const [expiry, setExpiry] = useState('gtc');
-    const [sortBy, setSortBy] = useState('volume');
+    const [sortBy, setSortBy] = useState('newest');
+    const [filters, setFilters] = useState<string[]>([]);
+
+    const toggleFilter = (filter: string) => {
+      setFilters((current) =>
+        current.includes(filter)
+          ? current.filter((option) => option !== filter)
+          : [...current, filter],
+      );
+    };
 
     return (
       <SmoothSurface
@@ -173,6 +182,18 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
                   </ActionList.Item>
                 </ActionList.Group>
                 <ActionList.Divider />
+                <ActionList.Group title="Market filters" selectionVariant="multiple">
+                  {['Live markets', 'Closing soon'].map((filter) => (
+                    <ActionList.Item
+                      key={filter}
+                      selected={filters.includes(filter)}
+                      onSelect={() => toggleFilter(filter)}
+                    >
+                      {filter}
+                    </ActionList.Item>
+                  ))}
+                </ActionList.Group>
+                <ActionList.Divider />
                 <ActionList.Item leadingVisual={CopyIcon} trailingVisual="⌘C" onSelect={() => {}}>
                   Copy View URL
                 </ActionList.Item>
@@ -180,7 +201,7 @@ export const PrimerActionMenuAndUnifiedMenus: Story = {
                   variant="danger"
                   leadingVisual={TrashIcon}
                   trailingVisual="⌘⌫"
-                  onSelect={() => {}}
+                  onSelect={() => setFilters([])}
                 >
                   Reset Filters
                 </ActionList.Item>

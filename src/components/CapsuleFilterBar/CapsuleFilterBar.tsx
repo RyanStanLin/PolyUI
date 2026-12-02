@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useActiveIndicator } from '../../hooks/useActiveIndicator';
+import { useSelectionPulse } from '../../hooks/useSelectionPulse';
 import { cn } from '../../utils/cn';
 import { DynamicText } from '../DynamicContent/DynamicText';
 import { renderVisualSlot, type VisualSlot } from '../Icon/Icon';
@@ -31,6 +32,8 @@ export function CapsuleFilterBar({
   className,
 }: CapsuleFilterBarProps) {
   const { trackRef: barRef, itemRefs, geometry: geom } = useActiveIndicator(value);
+  const chromeRef = useRef<HTMLElement>(null);
+  useSelectionPulse(chromeRef, value);
 
   return (
     <div
@@ -52,6 +55,7 @@ export function CapsuleFilterBar({
             }}
           >
             <SmoothSurface
+              ref={chromeRef}
               radius="max"
               border
               borderColor="var(--pk-color-border)"

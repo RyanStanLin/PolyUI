@@ -129,8 +129,46 @@ Button 的 leadingVisual／trailingVisual／trailingAction 和元信息组件的
 
 `Button.colors` 可覆盖背景、文字、描边、底板、悬停和焦点色。`OutcomeButton.colors` 用于选中或 `alwaysColored` 的状态。`TradeTicket` 的 `binary-split` 模式通过 `yesColors` 和 `noColors` 向下传递两套色板。
 
+## CurrencyInput
+
+`CurrencyInput` 使用受控的数值 `value` 和 `onChange`，保留原生输入、粘贴、光标和非零文本选区。数字使用 NumberFlow，光标随编辑位置做 Spring 过渡。单独的零值不可选中，按 Backspace 或 Delete 时给出短暂横向反馈。用户可以直接键入数字或小数替换零值。
+
+## 下拉菜单与成交预估
+
+`DropdownMenu` 的 `children` 定义子菜单，进入和返回时向相反方向滑动。键盘支持方向键与 Escape。`ActionList.Item` 传入布尔 `selected` 即为可选项，省略则为普通命令，`trailingVisual` 靠尾端对齐。把 `selectionVariant="multiple"` 放在 `ActionList` 或 `ActionList.Group` 上，可以在同一弹层内独立勾选多个选项。普通命令与单选项执行后关闭弹层。
+
+`TradeTicket` 的 **Odds 35%** 是使用 `Popover` 显示的成交预估。弹层包含赔率、合约数量、预估费用、预估成本和派彩。点击弹层外或按 Escape 可关闭。设置 `defaultAmountUsd` 可以为示例预填金额。
+
 ## HeroHeading 与 SettingsView
 
 `HeroHeading` 接受标题、眉题、图片、纹理和分层插画。`image` 或 `colorSource` 的不透明边缘用于提取底色。图片可渲染但无法读取像素时，使用 `fallbackColor`。`backgroundColor` 适合配置已知的品牌色。在带吸顶栏的页面里用 `stickyOffset` 指定遮罩开始的位置，用 `bleedTop` 将背景延伸到页头后面。
 
-`SettingsView` 放置标题、说明、标记及一个或多个 `SettingsGroup`。`SettingsRow` 支持链接、操作按钮、受控开关和静态行。开关使用 `checked` 和 `onChange`。是否保存偏好、如何保存以及如何处理失败由消费方决定。桌面使用分组卡片，窄屏使用无边框的原生交互行。
+`SettingsView` 可组合任意数量的 `SettingsGroup`。桌面以分组卡片呈现，窄屏的字段会重新排列。各行可以混合使用。
+
+| 组件                   | 用途                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| `SettingsSubtitle`     | 组内小标题和说明                                                                  |
+| `SettingsRow`          | 链接、操作按钮、受控开关或静态信息                                                |
+| `SettingsTextInputRow` | 通过 `inputProps` 配置 `TextInput`                                                |
+| `SettingsSelectRow`    | 通过 `selectProps` 配置选择按钮，包含选项、当前值和变更回调                       |
+| `SettingsDrawerRow`    | 通过 `drawerTitle` 和 `children` 配置侧边抽屉，可用 `open` 和 `onOpenChange` 控制 |
+| `SettingsRow control`  | 渲染自定义控件并接收已生成的标签、描述和禁用状态                                  |
+
+```tsx
+<SettingsView title="账户设置">
+  <SettingsGroup title="偏好">
+    <SettingsSubtitle>交易显示</SettingsSubtitle>
+    <SettingsTextInputRow
+      label="显示名称"
+      inputProps={{ value: name, onChange: (event) => setName(event.target.value) }}
+    />
+    <SettingsRow label="订单预览" checked={preview} onChange={setPreview} />
+    <SettingsSelectRow label="赔率格式" selectProps={{ options, value, onChange: setValue }} />
+    <SettingsDrawerRow label="通知" drawerTitle="通知设置">
+      <SettingsGroup>
+        <SettingsRow label="订单更新" checked={updates} onChange={setUpdates} />
+      </SettingsGroup>
+    </SettingsDrawerRow>
+  </SettingsGroup>
+</SettingsView>
+```

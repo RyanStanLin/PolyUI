@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
 import { AlertIcon, DashIcon, PlusIcon, SearchIcon, XIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { CounterLabel } from '../Badge/Badge';
@@ -291,82 +291,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
   },
 );
 
-export interface CurrencyInputProps {
-  value: number;
-  onChange: (value: number) => void;
-  currencySymbol?: string;
-  max?: number;
-  ariaLabel?: string;
-  className?: string;
-}
-
-export function CurrencyInput({
-  value,
-  onChange,
-  currencySymbol = '$',
-  max = 1000000,
-  ariaLabel = 'Amount',
-  className,
-}: CurrencyInputProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [rawText, setRawText] = useState<string>(() => (value <= 0 ? '0' : String(value)));
-
-  useEffect(() => {
-    const normalized = value <= 0 ? '0' : String(value);
-    const parsedDraft = rawText === '' || rawText === '.' ? 0 : Number(rawText);
-    if (Number.isNaN(parsedDraft) || parsedDraft !== value) {
-      setRawText(normalized);
-    }
-  }, [value, rawText]);
-
-  const isZero = value <= 0 && !rawText.startsWith('0.');
-  const displayValue = rawText || '0';
-
-  return (
-    <label className={cn('pk-currency', isZero && 'pk-currency--zero', className)}>
-      <span className="pk-currency__symbol pk-text-display-4-condensed" aria-hidden="true">
-        {currencySymbol}
-      </span>
-      <span className="pk-currency__sizer">
-        <span className="pk-currency__mirror pk-text-display-4-condensed" aria-hidden="true">
-          {displayValue}
-        </span>
-        <input
-          ref={inputRef}
-          type="text"
-          inputMode="decimal"
-          aria-label={ariaLabel}
-          value={displayValue}
-          onFocus={(e) => {
-            if (isZero) {
-              const target = e.currentTarget;
-              requestAnimationFrame(() => target.select());
-            }
-          }}
-          onChange={(e) => {
-            const cleaned = e.target.value.replace(/[^0-9.]/g, '');
-            if (!cleaned) {
-              setRawText('0');
-              onChange(0);
-              return;
-            }
-            const dotParts = cleaned.split('.');
-            const normalized =
-              dotParts.length > 2 ? `${dotParts[0]}.${dotParts.slice(1).join('')}` : cleaned;
-            const stripped = normalized.replace(/^0+(?=\d)/, '');
-            const num = stripped === '.' ? 0 : Number(stripped);
-            if (!Number.isNaN(num)) {
-              const clamped = Math.min(max, Math.max(0, num));
-              setRawText(num > max ? String(clamped) : stripped || '0');
-              onChange(clamped);
-            }
-          }}
-          className="pk-currency__native pk-text-display-4-condensed"
-        />
-      </span>
-    </label>
-  );
-}
+export { CurrencyInput, type CurrencyInputProps } from './CurrencyInput';
 
 export interface StepperInputProps {
   value: number;

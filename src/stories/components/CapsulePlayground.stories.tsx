@@ -28,6 +28,7 @@ export const ControlledFilter: Story = {
   render: function ControlledFilterExample() {
     const [value, setValue] = useState('all');
     const [expanded, setExpanded] = useState(false);
+    const [watchlist, setWatchlist] = useState(false);
     return (
       <div className="pk-story-stack">
         <CapsuleFilterBar
@@ -45,6 +46,9 @@ export const ControlledFilter: Story = {
             { id: 'settled', label: 'Settled', disabled: true },
           ]}
         />
+        <CapsulePill selected={watchlist} onClick={() => setWatchlist((selected) => !selected)}>
+          Watchlist
+        </CapsulePill>
         <Button onClick={() => setExpanded((current) => !current)}>Change category labels</Button>
       </div>
     );

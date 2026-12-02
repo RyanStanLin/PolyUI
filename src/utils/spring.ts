@@ -12,3 +12,17 @@ export function settledSpringEasing(element?: Element): string {
     CSS.supports('animation-timing-function', SETTLED_SPRING);
   return themed || (supported ? SETTLED_SPRING : SPRING_FALLBACK);
 }
+
+export function allowsMotion(element: HTMLElement): boolean {
+  return (
+    typeof element.animate === 'function' &&
+    !element.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+/** A spring step with zero velocity at both boundaries for joining two motion phases. */
+export function springStep(progress: number): number {
+  const response = (t: number) => 1 - (1 + 5 * t) * Math.exp(-5 * t);
+  const normalized = response(progress) / response(1);
+  return Math.sin((Math.PI / 2) * normalized) ** 2;
+}

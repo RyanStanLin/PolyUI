@@ -242,8 +242,11 @@ export interface PopoverProps {
     open: boolean;
     onClick: () => void;
     'aria-expanded': boolean;
+    'aria-controls': string;
   }) => React.ReactNode;
   content: React.ReactNode;
+  /** Accessible name for the panel when it presents a distinct section of information. */
+  ariaLabel?: string;
   align?: 'start' | 'end';
   placement?: 'bottom' | 'top';
   className?: string;
@@ -252,12 +255,14 @@ export interface PopoverProps {
 export function Popover({
   trigger,
   content,
+  ariaLabel,
   align = 'start',
   placement = 'bottom',
   className,
 }: PopoverProps) {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
 
   return (
     <div ref={anchorRef} className={cn('pk-popover-anchor', className)}>
@@ -265,8 +270,12 @@ export function Popover({
         open,
         onClick: () => setOpen((o) => !o),
         'aria-expanded': open,
+        'aria-controls': panelId,
       })}
       <AnchoredOverlay
+        id={panelId}
+        role={ariaLabel ? 'region' : undefined}
+        ariaLabel={ariaLabel}
         open={open}
         onClose={() => setOpen(false)}
         anchorRef={anchorRef}

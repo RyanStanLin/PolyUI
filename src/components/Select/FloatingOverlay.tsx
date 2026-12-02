@@ -229,14 +229,18 @@ export function AnchoredOverlay({
       if (e.key === 'Escape') {
         e.stopPropagation();
         onClose();
-        anchorRef.current?.focus();
+        const anchor = anchorRef.current;
+        const trigger = anchor?.matches('button, [href], input, [tabindex]')
+          ? anchor
+          : anchor?.querySelector<HTMLElement>('button, [href], input, [tabindex]');
+        trigger?.focus({ preventScroll: true });
       }
     };
 
-    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose, anchorRef]);
@@ -256,6 +260,7 @@ export function AnchoredOverlay({
         ref={panelRef}
         id={id}
         role={role}
+        aria-hidden={!open || undefined}
         aria-label={ariaLabel}
         data-closing={closing ? 'true' : undefined}
         data-placement={pos.actualPlacement}

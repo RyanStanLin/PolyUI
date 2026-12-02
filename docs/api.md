@@ -6,7 +6,7 @@ Import public components, hooks, utilities, and types from `polyui`. Import `pol
 
 Defaults and usage contracts: [component guide](components.md). Architecture: [maintenance guide](architecture.md).
 
-The root entry exports 108 runtime values and 151 types.
+The root entry exports 112 runtime values and 156 types.
 
 | Export | Kind | Owning source |
 | --- | --- | --- |
@@ -94,8 +94,8 @@ The root entry exports 108 runtime values and 151 types.
 | `CounterLabel` | value | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
 | `CounterLabelProps` | type | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
 | `CounterLabelVariant` | type | [src/components/Badge/Badge.tsx](../src/components/Badge/Badge.tsx) |
-| `CurrencyInput` | value | [src/components/Input/Input.tsx](../src/components/Input/Input.tsx) |
-| `CurrencyInputProps` | type | [src/components/Input/Input.tsx](../src/components/Input/Input.tsx) |
+| `CurrencyInput` | value | [src/components/Input/CurrencyInput.tsx](../src/components/Input/CurrencyInput.tsx) |
+| `CurrencyInputProps` | type | [src/components/Input/CurrencyInput.tsx](../src/components/Input/CurrencyInput.tsx) |
 | `DataColumn` | type | [src/components/DataTable/DataTable.tsx](../src/components/DataTable/DataTable.tsx) |
 | `DataTable` | value | [src/components/DataTable/DataTable.tsx](../src/components/DataTable/DataTable.tsx) |
 | `DataTableProps` | type | [src/components/DataTable/DataTable.tsx](../src/components/DataTable/DataTable.tsx) |
@@ -211,10 +211,19 @@ The root entry exports 108 runtime values and 151 types.
 | `Select` | value | [src/components/Select/Select.tsx](../src/components/Select/Select.tsx) |
 | `SelectOption` | type | [src/components/Select/Select.tsx](../src/components/Select/Select.tsx) |
 | `SelectProps` | type | [src/components/Select/Select.tsx](../src/components/Select/Select.tsx) |
+| `SettingsControlBindings` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsDrawerRow` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsDrawerRowProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SettingsGroup` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SettingsGroupProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SettingsRow` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SettingsRowProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsSelectRow` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsSelectRowProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsSubtitle` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsSubtitleProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsTextInputRow` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
+| `SettingsTextInputRowProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SettingsView` | value | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SettingsViewProps` | type | [src/components/SettingsView/SettingsView.tsx](../src/components/SettingsView/SettingsView.tsx) |
 | `SHADOW_DROP_VAR_MAP` | value | [src/tokens/index.ts](../src/tokens/index.ts) |
@@ -1138,6 +1147,23 @@ export declare function renderVisualSlot(slot: VisualSlot | undefined, size?: Ic
 export declare function Icon({ icon: OcticonComponent, size, label, className, style }: IconProps): React.JSX.Element;
 ```
 
+## components/Input/CurrencyInput
+
+[Source](../src/components/Input/CurrencyInput.tsx)
+
+```ts
+import './Input.css';
+export interface CurrencyInputProps {
+    value: number;
+    onChange: (value: number) => void;
+    currencySymbol?: string;
+    max?: number;
+    ariaLabel?: string;
+    className?: string;
+}
+export declare function CurrencyInput({ value, onChange, currencySymbol, max, ariaLabel, className, }: CurrencyInputProps): import("react").JSX.Element;
+```
+
 ## components/Input/Input
 
 [Source](../src/components/Input/Input.tsx)
@@ -1199,15 +1225,7 @@ export interface SearchInputProps extends Omit<React.InputHTMLAttributes<HTMLInp
     trailingAction?: React.ReactNode;
 }
 export declare const SearchInput: React.ForwardRefExoticComponent<SearchInputProps & React.RefAttributes<HTMLInputElement>>;
-export interface CurrencyInputProps {
-    value: number;
-    onChange: (value: number) => void;
-    currencySymbol?: string;
-    max?: number;
-    ariaLabel?: string;
-    className?: string;
-}
-export declare function CurrencyInput({ value, onChange, currencySymbol, max, ariaLabel, className, }: CurrencyInputProps): React.JSX.Element;
+export { CurrencyInput, type CurrencyInputProps } from './CurrencyInput';
 export interface StepperInputProps {
     value: number;
     onChange: (value: number) => void;
@@ -1637,13 +1655,16 @@ export interface PopoverProps {
         open: boolean;
         onClick: () => void;
         'aria-expanded': boolean;
+        'aria-controls': string;
     }) => React.ReactNode;
     content: React.ReactNode;
+    /** Accessible name for the panel when it presents a distinct section of information. */
+    ariaLabel?: string;
     align?: 'start' | 'end';
     placement?: 'bottom' | 'top';
     className?: string;
 }
-export declare function Popover({ trigger, content, align, placement, className, }: PopoverProps): React.JSX.Element;
+export declare function Popover({ trigger, content, ariaLabel, align, placement, className, }: PopoverProps): React.JSX.Element;
 export interface TooltipProps {
     content: string;
     children: React.ReactElement;
@@ -1798,10 +1819,13 @@ export interface SelectProps {
     /** Custom active value renderer inside trigger button. */
     renderValue?: (option: SelectOption | undefined) => React.ReactNode;
     disabled?: boolean;
+    id?: string;
     ariaLabel?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
     className?: string;
 }
-export declare function Select({ options, value, onChange, variant, size, align, placement, matchTriggerWidth, placeholder, leadingVisual, trailingVisual, renderValue, disabled, ariaLabel, className, }: SelectProps): React.JSX.Element;
+export declare function Select({ options, value, onChange, variant, size, align, placement, matchTriggerWidth, placeholder, leadingVisual, trailingVisual, renderValue, disabled, id, ariaLabel, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, className, }: SelectProps): React.JSX.Element;
 export interface DropdownMenuItem {
     id: string;
     label: string;
@@ -1878,6 +1902,7 @@ export interface ActionListProps {
 declare function ActionListRoot({ selectionVariant, ariaLabel, children, className, }: ActionListProps): React.JSX.Element;
 export interface ActionListItemProps {
     onSelect?: () => void;
+    /** Pass a boolean for a selectable item. Omit it for a command. */
     selected?: boolean;
     disabled?: boolean;
     variant?: 'default' | 'danger';
@@ -1895,9 +1920,11 @@ export interface ActionListLinkItemProps extends Omit<ActionListItemProps, 'onSe
     onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 declare function ActionListLinkItem({ href, target, rel, leadingVisual, trailingVisual, description, variant, children, onClick, className, }: ActionListLinkItemProps): React.JSX.Element;
-declare function ActionListGroup({ title, children, }: {
+declare function ActionListGroup({ title, children, selectionVariant, }: {
     title?: React.ReactNode;
     children: React.ReactNode;
+    /** Optional selection behavior for this group inside a mixed action list. */
+    selectionVariant?: 'single' | 'multiple';
 }): React.JSX.Element;
 declare function ActionListDivider(): React.JSX.Element;
 export declare const ActionList: typeof ActionListRoot & {
@@ -1916,6 +1943,8 @@ export {};
 ```ts
 import { type ReactNode } from 'react';
 import { type VisualSlot } from '../Icon/Icon';
+import { type TextInputProps } from '../Input/Input';
+import { type SelectProps } from '../Select/Select';
 import './SettingsView.css';
 export interface SettingsViewProps {
     title: ReactNode;
@@ -1941,28 +1970,62 @@ interface SettingsRowContent {
     disabled?: boolean;
     className?: string;
 }
+export interface SettingsControlBindings {
+    id: string;
+    'aria-labelledby': string;
+    'aria-describedby'?: string;
+    disabled?: boolean;
+}
 export type SettingsRowProps = SettingsRowContent & ({
     href: string;
     onClick?: never;
     checked?: never;
     onChange?: never;
+    control?: never;
 } | {
     href?: never;
     onClick: () => void;
     checked?: never;
     onChange?: never;
+    control?: never;
+    'aria-haspopup'?: 'dialog';
+    'aria-expanded'?: boolean;
 } | {
     href?: never;
     onClick?: never;
     checked: boolean;
     onChange: (checked: boolean) => void;
+    control?: never;
 } | {
     href?: never;
     onClick?: never;
     checked?: never;
     onChange?: never;
+    control?: (bindings: SettingsControlBindings) => ReactNode;
 });
 export declare function SettingsRow(props: SettingsRowProps): import("react").JSX.Element;
+export interface SettingsTextInputRowProps extends Omit<SettingsRowContent, 'detail'> {
+    inputProps: Omit<TextInputProps, keyof SettingsControlBindings>;
+}
+export declare function SettingsTextInputRow({ inputProps, ...row }: SettingsTextInputRowProps): import("react").JSX.Element;
+export interface SettingsSelectRowProps extends Omit<SettingsRowContent, 'detail'> {
+    selectProps: Omit<SelectProps, keyof SettingsControlBindings>;
+}
+export declare function SettingsSelectRow({ selectProps, ...row }: SettingsSelectRowProps): import("react").JSX.Element;
+export interface SettingsDrawerRowProps extends SettingsRowContent {
+    drawerTitle: string;
+    children: ReactNode;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+}
+export declare function SettingsDrawerRow({ drawerTitle, children, open, defaultOpen, onOpenChange, ...row }: SettingsDrawerRowProps): import("react").JSX.Element;
+export interface SettingsSubtitleProps {
+    children: ReactNode;
+    description?: ReactNode;
+    className?: string;
+}
+export declare function SettingsSubtitle({ children, description, className }: SettingsSubtitleProps): import("react").JSX.Element;
 export {};
 ```
 
@@ -2129,6 +2192,8 @@ export interface TradeTicketProps {
     bidCents?: number;
     askCents?: number;
     orderMode?: 'market' | 'limit';
+    /** Initial market order amount. Defaults to 0. */
+    defaultAmountUsd?: number;
     onOrderModeChange?: (mode: 'market' | 'limit') => void;
     showPositionsTab?: boolean;
     showOrderBookButton?: boolean;
@@ -2148,7 +2213,7 @@ export interface TradeTicketProps {
     }) => void;
     className?: string;
 }
-export declare function TradeTicket({ eventTitle, outcomeLabel, thumbnailSrc, thumbnailFallback, thumbnailBg, variant, side: controlledSide, onSideChange, yesLabel, noLabel, yesPriceCents, noPriceCents, yesTeamColor, noTeamColor, yesColors, noColors, bidCents, askCents, orderMode: controlledMode, onOrderModeChange, showPositionsTab, showOrderBookButton, showComboButton, showTradeChatToggle, chatCount, ctaLabel, onOpenOrderBook, onBuildCombo, onSubmitOrder, className, }: TradeTicketProps): import("react").JSX.Element;
+export declare function TradeTicket({ eventTitle, outcomeLabel, thumbnailSrc, thumbnailFallback, thumbnailBg, variant, side: controlledSide, onSideChange, yesLabel, noLabel, yesPriceCents, noPriceCents, yesTeamColor, noTeamColor, yesColors, noColors, bidCents, askCents, orderMode: controlledMode, defaultAmountUsd, onOrderModeChange, showPositionsTab, showOrderBookButton, showComboButton, showTradeChatToggle, chatCount, ctaLabel, onOpenOrderBook, onBuildCombo, onSubmitOrder, className, }: TradeTicketProps): import("react").JSX.Element;
 export interface ChatMessage {
     id: string;
     user: string;

@@ -23,7 +23,7 @@
   block-size: 100%;
   inline-size: auto;
 }
-.pk-settings-view h1 {
+.pk-settings-view__header > h1 {
   margin: 0;
   font-size: var(--pk-text-heading-2-size);
   line-height: var(--pk-space-7);
@@ -43,7 +43,7 @@
   gap: var(--pk-space-3);
   padding-block-end: var(--pk-space-3);
 }
-.pk-settings-group h2 {
+.pk-settings-group > h2 {
   margin: 0;
   font-size: var(--pk-text-body-2-size);
   line-height: var(--pk-space-5);
@@ -183,5 +183,41 @@
   .pk-settings-row__switch,
   .pk-settings-row__switch::before {
     transition: none;
+  }
+}
+
+.pk-settings-row--field .pk-settings-row__control {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pk-settings-row__field {
+  display: flex;
+  justify-content: end;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.pk-settings-subtitle {
+  padding: var(--pk-settings-row-padding) 0;
+}
+
+.pk-settings-subtitle h3 {
+  margin: 0;
+  font: inherit;
+  font-weight: var(--pk-font-weight-strong);
+}
+
+@media (width < 40rem) {
+  .pk-settings-row--field .pk-settings-row__text,
+  .pk-settings-row__field {
+    flex-basis: 100%;
+    justify-content: start;
+  }
+}
+
+@media (width >= 64rem) {
+  .pk-settings-subtitle {
+    padding: var(--pk-space-3) var(--pk-space-4);
   }
 }

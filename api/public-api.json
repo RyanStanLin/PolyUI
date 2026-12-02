@@ -424,12 +424,12 @@
     {
       "name": "CurrencyInput",
       "kind": "value",
-      "source": "src/components/Input/Input.tsx"
+      "source": "src/components/Input/CurrencyInput.tsx"
     },
     {
       "name": "CurrencyInputProps",
       "kind": "type",
-      "source": "src/components/Input/Input.tsx"
+      "source": "src/components/Input/CurrencyInput.tsx"
     },
     {
       "name": "DataColumn",
@@ -1007,6 +1007,21 @@
       "source": "src/components/Select/Select.tsx"
     },
     {
+      "name": "SettingsControlBindings",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsDrawerRow",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsDrawerRowProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
       "name": "SettingsGroup",
       "kind": "value",
       "source": "src/components/SettingsView/SettingsView.tsx"
@@ -1023,6 +1038,36 @@
     },
     {
       "name": "SettingsRowProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsSelectRow",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsSelectRowProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsSubtitle",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsSubtitleProps",
+      "kind": "type",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsTextInputRow",
+      "kind": "value",
+      "source": "src/components/SettingsView/SettingsView.tsx"
+    },
+    {
+      "name": "SettingsTextInputRowProps",
       "kind": "type",
       "source": "src/components/SettingsView/SettingsView.tsx"
     },

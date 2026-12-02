@@ -276,3 +276,26 @@ export const TradeTicketsAndChat: Story = {
     </div>
   ),
 };
+
+export const OddsEstimatePopover: Story = {
+  name: 'Trade estimate Popover',
+  render: () => (
+    <div className="pk-story-stack">
+      <div className="pk-story-section-head">
+        <Text as="h2" variant="heading-2-strong">
+          Trade estimate
+        </Text>
+        <Text variant="body-3-regular" color="secondary">
+          Open Odds 35% to see the estimate. Click outside the panel or press Escape to close it.
+        </Text>
+      </div>
+      <TradeTicket
+        eventTitle="Government shutdown before October 1"
+        outcomeLabel="Before October 1"
+        yesPriceCents={35}
+        noPriceCents={65}
+        defaultAmountUsd={25}
+      />
+    </div>
+  ),
+};

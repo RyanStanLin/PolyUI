@@ -119,23 +119,10 @@
   inline-size: auto;
 }
 
-.pk-ticket__estimate-box {
-  position: relative;
-}
-
-.pk-ticket__estimate-popover {
-  position: absolute;
-  inset-block-end: calc(100% + var(--pk-space-2));
-  inset-inline-start: 0;
-  z-index: var(--pk-z-popup);
-  min-inline-size: var(--pk-popover-menu-width);
-}
-
 .pk-ticket__estimate-inner {
   display: flex;
   flex-direction: column;
   gap: var(--pk-space-2);
-  padding: var(--pk-space-3);
 }
 
 .pk-ticket__estimate-row {

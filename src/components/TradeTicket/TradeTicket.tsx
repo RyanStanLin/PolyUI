@@ -14,6 +14,7 @@ import { Button, IconButton, type ButtonColors } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
 import { CurrencyInput, StepperInput, TextInput } from '../Input/Input';
 import { OutcomeButton, QuickPresetChip } from '../OutcomeButton/OutcomeButton';
+import { Popover } from '../Overlays/Overlays';
 import { Select } from '../Select/Select';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
 import { SegmentedControl } from '../Tabs/Tabs';
@@ -40,6 +41,8 @@ export interface TradeTicketProps {
   bidCents?: number;
   askCents?: number;
   orderMode?: 'market' | 'limit';
+  /** Initial market order amount. Defaults to 0. */
+  defaultAmountUsd?: number;
   onOrderModeChange?: (mode: 'market' | 'limit') => void;
   showPositionsTab?: boolean;
   showOrderBookButton?: boolean;
@@ -80,6 +83,7 @@ export function TradeTicket({
   bidCents = 35,
   askCents = 36,
   orderMode: controlledMode,
+  defaultAmountUsd = 0,
   onOrderModeChange,
   showPositionsTab = true,
   showOrderBookButton = true,
@@ -96,11 +100,12 @@ export function TradeTicket({
   const [uncontrolledMode, setUncontrolledMode] = useState<'market' | 'limit'>('market');
   const [activeTab, setActiveTab] = useState<'trade' | 'positions'>('trade');
   const [railMode, setRailMode] = useState<'trade' | 'chat'>('trade');
-  const [amountUsd, setAmountUsd] = useState<number>(0);
+  const [amountUsd, setAmountUsd] = useState(() =>
+    Math.max(0, Number.isFinite(defaultAmountUsd) ? defaultAmountUsd : 0),
+  );
   const [limitPrice, setLimitPrice] = useState<number>(yesPriceCents);
   const [shares, setShares] = useState<number>(0);
   const [expiry, setExpiry] = useState<string>('gtc');
-  const [estimateOpen, setEstimateOpen] = useState(false);
 
   const side = controlledSide ?? uncontrolledSide;
   const orderMode = controlledMode ?? uncontrolledMode;
@@ -299,24 +304,21 @@ export function TradeTicket({
                         <Text as="div" variant="body-3-strong" color="primary">
                           To win
                         </Text>
-                        <button
-                          type="button"
-                          aria-expanded={estimateOpen}
-                          onClick={() => setEstimateOpen((o) => !o)}
-                          className="pk-ticket__dotted-btn"
-                        >
-                          <Text variant="body-4-regular">Odds {activePriceCents}%</Text>
-                        </button>
-
-                        {estimateOpen && (
-                          <SmoothSurface
-                            radius="md"
-                            border
-                            borderColor="var(--pk-color-border)"
-                            background="var(--pk-color-elevated)"
-                            shadow="middle"
-                            className="pk-ticket__estimate-popover"
-                          >
+                        <Popover
+                          align="start"
+                          placement="top"
+                          ariaLabel="Trade estimate"
+                          trigger={({ onClick, ...aria }) => (
+                            <button
+                              type="button"
+                              {...aria}
+                              onClick={onClick}
+                              className="pk-ticket__dotted-btn"
+                            >
+                              <Text variant="body-4-regular">Odds {activePriceCents}%</Text>
+                            </button>
+                          )}
+                          content={
                             <div className="pk-ticket__estimate-inner">
                               <div className="pk-ticket__estimate-row">
                                 <Text variant="body-4-regular" color="tertiary">
@@ -359,8 +361,8 @@ export function TradeTicket({
                                 </Text>
                               </div>
                             </div>
-                          </SmoothSurface>
-                        )}
+                          }
+                        />
                       </div>
 
                       <Text variant="heading-1-condensed" color="green" tabular>

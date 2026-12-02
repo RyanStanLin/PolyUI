@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- CapsulePill、筛选胶囊与 YES/NO 切换保留连续压扁和回弹，快速切换从当前轮廓接续。
+- CurrencyInput 用动画呈现光标与数字，零值禁止选中并为删除提供轻微横向反馈。
+- DropdownMenu 支持双向子菜单滑动。成交预估复用可在外部点击时关闭的 Popover。
+- ActionList 支持同菜单的单选、多选和普通命令，普通命令的尾部视觉不预留勾选位。
+
 - 胶囊指示器用同一层连续滑动，输入框恢复焦点描边，搜索只显示一个清空按钮并在离开输入与结果区域后收起。
 - Stepper 滚动数字、Switch 描边、Accordion 渐变揭示、Sidebar 整行开合、Tooltip 暗色和 Token 插槽间距。
 - 表格动画不会改变滚动区域布局，倒计时线条以 Spring 过渡，Secondary 深度按钮的底板跟随边框颜色。
@@ -19,6 +24,8 @@
 - 动态数字提供完整的可访问文本，避免读屏按分离的数字位逐个朗读。
 
 ### Added
+
+- SettingsView 增加可组合的文本输入、选择、抽屉和小标题行，以及自定义控件插槽。
 
 - `AutoLayout` 默认平滑过渡 Frame 与子项几何和裁切边界，可用 `withoutAnimation` 关闭。
 

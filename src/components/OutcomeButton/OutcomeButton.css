@@ -4,7 +4,7 @@
 
 .pk-outcome-btn.pk-btn--secondary {
   --pk-btn-border: var(--pk-color-border-strong);
-  --pk-btn-depth-color: var(--pk-color-border-solid);
+  --pk-btn-depth-color: var(--pk-btn-border);
 }
 
 .pk-outcome-btn--row {

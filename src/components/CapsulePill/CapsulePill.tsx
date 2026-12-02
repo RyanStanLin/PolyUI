@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useImperativeHandle, useRef } from 'react';
+import { useSelectionPulse } from '../../hooks/useSelectionPulse';
 import { cn } from '../../utils/cn';
 import { DynamicText } from '../DynamicContent/DynamicText';
 import { renderVisualSlot, type VisualSlot } from '../Icon/Icon';
@@ -27,10 +28,13 @@ export const CapsulePill = React.forwardRef<HTMLButtonElement, CapsulePillProps>
     },
     ref,
   ) {
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    useImperativeHandle(ref, () => buttonRef.current!, []);
+    useSelectionPulse(buttonRef, selected, animate);
     return (
       <SmoothSurface
         as="button"
-        ref={ref as React.Ref<HTMLElement>}
+        ref={buttonRef as React.Ref<HTMLElement>}
         type="button"
         radius="max"
         border={selected}
