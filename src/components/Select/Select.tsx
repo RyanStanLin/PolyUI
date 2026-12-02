@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useId, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -123,12 +124,13 @@ export function Select({
   const triggerLeading = leadingVisual ?? activeOption?.leadingVisual ?? activeOption?.icon;
 
   return (
-    <div
+    <AutoLayoutFlow
       ref={anchorRef}
       className={cn('pk-select-root', variant !== 'inline' && 'pk-select-root--block', className)}
     >
       {variant === 'inline' ? (
-        <button
+        <AutoLayoutFlow
+          as="button"
           type="button"
           disabled={disabled}
           aria-haspopup="listbox"
@@ -142,13 +144,13 @@ export function Select({
           className="pk-select-inline-trigger"
         >
           {renderVisualSlot(triggerLeading, 'xs', 'pk-menu-item__icon')}
-          <span className="pk-select-trigger__label">
+          <AutoLayoutFlow as="span" className="pk-select-trigger__label">
             {renderValue ? (
               renderValue(activeOption)
             ) : (
               <Text variant="body-3-strong">{activeOption?.label ?? placeholder}</Text>
             )}
-          </span>
+          </AutoLayoutFlow>
           {renderVisualSlot(trailingVisual, 'xs', 'pk-menu-item__icon')}
           <Icon
             icon={ChevronDownIcon}
@@ -156,7 +158,7 @@ export function Select({
             className="pk-select-chevron"
             style={open ? { transform: 'rotate(180deg)' } : undefined}
           />
-        </button>
+        </AutoLayoutFlow>
       ) : (
         <SmoothSurface
           as="button"
@@ -180,10 +182,10 @@ export function Select({
             `pk-select-box-trigger--${variant}`,
           )}
         >
-          <span className="pk-select-box-trigger__inner">
-            <span className="pk-select-box-trigger__lead">
+          <AutoLayoutFlow as="span" className="pk-select-box-trigger__inner">
+            <AutoLayoutFlow as="span" className="pk-select-box-trigger__lead">
               {renderVisualSlot(triggerLeading, 'sm', 'pk-menu-item__icon')}
-              <span className="pk-select-trigger__label">
+              <AutoLayoutFlow as="span" className="pk-select-trigger__label">
                 {renderValue ? (
                   renderValue(activeOption)
                 ) : (
@@ -191,9 +193,9 @@ export function Select({
                     {activeOption?.label ?? placeholder}
                   </Text>
                 )}
-              </span>
-            </span>
-            <span className="pk-select-box-trigger__trail">
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
+            <AutoLayoutFlow as="span" className="pk-select-box-trigger__trail">
               {renderVisualSlot(trailingVisual, 'xs', 'pk-menu-item__icon')}
               <Icon
                 icon={ChevronDownIcon}
@@ -201,8 +203,8 @@ export function Select({
                 className="pk-select-chevron"
                 style={open ? { transform: 'rotate(180deg)' } : undefined}
               />
-            </span>
-          </span>
+            </AutoLayoutFlow>
+          </AutoLayoutFlow>
         </SmoothSurface>
       )}
 
@@ -215,7 +217,7 @@ export function Select({
         placement={placement}
         widthMode={widthMode}
       >
-        <div
+        <AutoLayoutFlow
           ref={listRef}
           role="listbox"
           tabIndex={-1}
@@ -243,24 +245,28 @@ export function Select({
                 className="pk-menu-item"
                 clipClassName="pk-menu-item__clip"
               >
-                <span className="pk-menu-item__lead">
+                <AutoLayoutFlow as="span" className="pk-menu-item__lead">
                   {(visual || hasOptionLeading) && (
-                    <span className="pk-menu-item__visual-slot" aria-hidden={!visual || undefined}>
+                    <AutoLayoutFlow
+                      as="span"
+                      className="pk-menu-item__visual-slot"
+                      aria-hidden={!visual || undefined}
+                    >
                       {renderVisualSlot(visual, 'sm', 'pk-menu-item__icon')}
-                    </span>
+                    </AutoLayoutFlow>
                   )}
-                  <span className="pk-menu-item__text">
+                  <AutoLayoutFlow as="span" className="pk-menu-item__text">
                     <Text variant={selected ? 'body-3-strong' : 'body-3-regular'}>{opt.label}</Text>
                     {opt.description && (
                       <Text variant="caption-1-regular" color="tertiary">
                         {opt.description}
                       </Text>
                     )}
-                  </span>
-                </span>
-                <span className="pk-menu-item__trail">
+                  </AutoLayoutFlow>
+                </AutoLayoutFlow>
+                <AutoLayoutFlow as="span" className="pk-menu-item__trail">
                   {renderVisualSlot(opt.trailingVisual, 'xs', 'pk-menu-item__trailing-visual')}
-                  <span className="pk-menu-item__check-slot" aria-hidden="true">
+                  <AutoLayoutFlow as="span" className="pk-menu-item__check-slot" aria-hidden="true">
                     {selected && (
                       <Icon
                         icon={CheckIcon}
@@ -268,14 +274,14 @@ export function Select({
                         style={{ color: 'var(--pk-color-brand-500)' }}
                       />
                     )}
-                  </span>
-                </span>
+                  </AutoLayoutFlow>
+                </AutoLayoutFlow>
               </SmoothSurface>
             );
           })}
-        </div>
+        </AutoLayoutFlow>
       </AnchoredOverlay>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -456,32 +462,36 @@ export function DropdownMenu({
           }
         }}
       >
-        <span className="pk-menu-item__lead">
+        <AutoLayoutFlow as="span" className="pk-menu-item__lead">
           {(visual || hasLeading) && (
-            <span className="pk-menu-item__visual-slot" aria-hidden={!visual || undefined}>
+            <AutoLayoutFlow
+              as="span"
+              className="pk-menu-item__visual-slot"
+              aria-hidden={!visual || undefined}
+            >
               {renderVisualSlot(visual, 'sm', 'pk-menu-item__icon')}
-            </span>
+            </AutoLayoutFlow>
           )}
-          <span className="pk-menu-item__text">
+          <AutoLayoutFlow as="span" className="pk-menu-item__text">
             <Text variant={item.checked ? 'body-3-strong' : 'body-3-regular'}>{item.label}</Text>
             {item.description && (
               <Text variant="caption-1-regular" color="tertiary">
                 {item.description}
               </Text>
             )}
-          </span>
-        </span>
-        <span className="pk-menu-item__trail">
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
+        <AutoLayoutFlow as="span" className="pk-menu-item__trail">
           {renderVisualSlot(item.trailingVisual, 'xs', 'pk-menu-item__trailing-visual')}
           {hasSub && <Icon icon={ChevronRightIcon} size="sm" className="pk-menu-item__icon" />}
           {!hasSub && item.checked !== undefined && (
-            <span className="pk-menu-item__check-slot" aria-hidden="true">
+            <AutoLayoutFlow as="span" className="pk-menu-item__check-slot" aria-hidden="true">
               {item.checked && (
                 <Icon icon={CheckIcon} size="sm" style={{ color: 'var(--pk-color-brand-500)' }} />
               )}
-            </span>
+            </AutoLayoutFlow>
           )}
-        </span>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   };
@@ -490,7 +500,7 @@ export function DropdownMenu({
     const { visibleItems, parent } = getPage(route);
     const hasLeading = visibleItems.some((item) => Boolean(item.leadingVisual ?? item.icon));
     return (
-      <div
+      <AutoLayoutFlow
         key={JSON.stringify(route)}
         ref={outgoing ? outgoingRef : listRef}
         aria-hidden={outgoing || undefined}
@@ -509,12 +519,12 @@ export function DropdownMenu({
               aria-label={`Back from ${parent.label}`}
               onClick={() => navigate(path.slice(0, -1))}
             >
-              <span className="pk-menu-item__lead">
-                <span className="pk-menu-item__visual-slot">
+              <AutoLayoutFlow as="span" className="pk-menu-item__lead">
+                <AutoLayoutFlow as="span" className="pk-menu-item__visual-slot">
                   <Icon icon={ChevronLeftIcon} size="sm" className="pk-menu-item__icon" />
-                </span>
+                </AutoLayoutFlow>
                 <Text variant="body-3-strong">{parent.label}</Text>
-              </span>
+              </AutoLayoutFlow>
               <Text variant="caption-1-regular" color="tertiary">
                 Back
               </Text>
@@ -523,12 +533,12 @@ export function DropdownMenu({
           </>
         )}
         {visibleItems.map((item) => renderMenuItem(item, hasLeading))}
-      </div>
+      </AutoLayoutFlow>
     );
   };
 
   return (
-    <div ref={anchorRef} className={cn('pk-select-root', className)}>
+    <AutoLayoutFlow ref={anchorRef} className={cn('pk-select-root', className)}>
       {trigger({
         open,
         onClick: () => {
@@ -583,7 +593,7 @@ export function DropdownMenu({
           {renderPage(path, false)}
         </div>
       </AnchoredOverlay>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -633,9 +643,9 @@ function ActionMenuRoot({
 
   return (
     <ActionMenuContext.Provider value={{ open, setOpen, close, anchorRef, menuId }}>
-      <div ref={anchorRef} className={cn('pk-select-root', className)}>
+      <AutoLayoutFlow ref={anchorRef} className={cn('pk-select-root', className)}>
         {children}
-      </div>
+      </AutoLayoutFlow>
     </ActionMenuContext.Provider>
   );
 }
@@ -776,7 +786,7 @@ function ActionListRoot({
 
   return (
     <ActionListContext.Provider value={{ selectionVariant, closeMenu: menuCtx?.close }}>
-      <div
+      <AutoLayoutFlow
         ref={listRef}
         role={menuCtx ? 'menu' : 'list'}
         aria-label={ariaLabel}
@@ -784,7 +794,7 @@ function ActionListRoot({
         className={cn('pk-menu-list', className)}
       >
         {children}
-      </div>
+      </AutoLayoutFlow>
     </ActionListContext.Provider>
   );
 }
@@ -840,31 +850,31 @@ function ActionListItem({
       className={cn('pk-menu-item', variant === 'danger' && 'pk-menu-item--danger', className)}
       clipClassName="pk-menu-item__clip"
     >
-      <span className="pk-menu-item__lead">
+      <AutoLayoutFlow as="span" className="pk-menu-item__lead">
         {leadingVisual && (
-          <span className="pk-menu-item__visual-slot">
+          <AutoLayoutFlow as="span" className="pk-menu-item__visual-slot">
             {renderVisualSlot(leadingVisual, 'sm', 'pk-menu-item__icon')}
-          </span>
+          </AutoLayoutFlow>
         )}
-        <span className="pk-menu-item__text">
+        <AutoLayoutFlow as="span" className="pk-menu-item__text">
           <Text variant={selected ? 'body-3-strong' : 'body-3-regular'}>{children}</Text>
           {description && (
             <Text variant="caption-1-regular" color="tertiary">
               {description}
             </Text>
           )}
-        </span>
-      </span>
-      <span className="pk-menu-item__trail">
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
+      <AutoLayoutFlow as="span" className="pk-menu-item__trail">
         {renderVisualSlot(trailingVisual, 'xs', 'pk-menu-item__trailing-visual')}
         {selectable && (
-          <span className="pk-menu-item__check-slot" aria-hidden="true">
+          <AutoLayoutFlow as="span" className="pk-menu-item__check-slot" aria-hidden="true">
             {selected && (
               <Icon icon={CheckIcon} size="sm" style={{ color: 'var(--pk-color-brand-500)' }} />
             )}
-          </span>
+          </AutoLayoutFlow>
         )}
-      </span>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }
@@ -906,25 +916,25 @@ function ActionListLinkItem({
       className={cn('pk-menu-item', variant === 'danger' && 'pk-menu-item--danger', className)}
       clipClassName="pk-menu-item__clip"
     >
-      <span className="pk-menu-item__lead">
+      <AutoLayoutFlow as="span" className="pk-menu-item__lead">
         {leadingVisual && (
-          <span className="pk-menu-item__visual-slot">
+          <AutoLayoutFlow as="span" className="pk-menu-item__visual-slot">
             {renderVisualSlot(leadingVisual, 'sm', 'pk-menu-item__icon')}
-          </span>
+          </AutoLayoutFlow>
         )}
-        <span className="pk-menu-item__text">
+        <AutoLayoutFlow as="span" className="pk-menu-item__text">
           <Text variant="body-3-regular">{children}</Text>
           {description && (
             <Text variant="caption-1-regular" color="tertiary">
               {description}
             </Text>
           )}
-        </span>
-      </span>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
       {trailingVisual && (
-        <span className="pk-menu-item__trail">
+        <AutoLayoutFlow as="span" className="pk-menu-item__trail">
           {renderVisualSlot(trailingVisual, 'xs', 'pk-menu-item__trailing-visual')}
-        </span>
+        </AutoLayoutFlow>
       )}
     </SmoothSurface>
   );
@@ -942,7 +952,7 @@ function ActionListGroup({
 }) {
   const parent = useContext(ActionListContext);
   return (
-    <div role="group" className="pk-menu-group">
+    <AutoLayoutFlow role="group" className="pk-menu-group">
       {title && (
         <div className="pk-menu-group__heading">
           <Text variant="caption-1-regular" color="tertiary">
@@ -958,7 +968,7 @@ function ActionListGroup({
       >
         {children}
       </ActionListContext.Provider>
-    </div>
+    </AutoLayoutFlow>
   );
 }
 

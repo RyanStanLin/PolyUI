@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useSmoothCorners, type SmoothCornersDOMRefs } from './useSmoothCorners';
 export { useSmoothCorners } from './useSmoothCorners';
 export type { SmoothCornersDOMRefs, SmoothShapeMetrics } from './useSmoothCorners';
@@ -166,7 +167,8 @@ export const SmoothSurface = React.forwardRef<HTMLElement, SmoothSurfaceProps>(
             </span>
 
             <span ref={faceRef} className="pk-squircle__face-cap">
-              <span
+              <AutoLayoutFlow
+                as="span"
                 ref={(el) => {
                   domRefs.current.faceClipEl = el;
                 }}
@@ -180,7 +182,7 @@ export const SmoothSurface = React.forwardRef<HTMLElement, SmoothSurfaceProps>(
                 }
               >
                 <span className="pk-squircle__content">{children}</span>
-              </span>
+              </AutoLayoutFlow>
               {hasOutline && metrics?.capStrokePath && (
                 <svg
                   ref={(el) => {
@@ -206,7 +208,7 @@ export const SmoothSurface = React.forwardRef<HTMLElement, SmoothSurfaceProps>(
             </span>
           </span>
         ) : (
-          <span className="pk-squircle__shell">
+          <AutoLayoutFlow as="span" className="pk-squircle__shell">
             {!round && shadow !== 'none' && metrics?.clipPath && (
               <span className="pk-squircle__shadow" aria-hidden="true">
                 <span
@@ -218,7 +220,8 @@ export const SmoothSurface = React.forwardRef<HTMLElement, SmoothSurfaceProps>(
                 />
               </span>
             )}
-            <span
+            <AutoLayoutFlow
+              as="span"
               ref={clipRef}
               className={cn(
                 'pk-squircle__clip',
@@ -228,7 +231,7 @@ export const SmoothSurface = React.forwardRef<HTMLElement, SmoothSurfaceProps>(
               style={metrics?.clipPath ? { clipPath: `path('${metrics.clipPath}')` } : undefined}
             >
               <span className="pk-squircle__content">{children}</span>
-            </span>
+            </AutoLayoutFlow>
             {hasOutline && metrics?.strokePath && (
               <svg
                 ref={(el) => {
@@ -251,7 +254,7 @@ export const SmoothSurface = React.forwardRef<HTMLElement, SmoothSurfaceProps>(
                 />
               </svg>
             )}
-          </span>
+          </AutoLayoutFlow>
         )}
       </Component>
     );

@@ -22,6 +22,12 @@ tests/browser/      在实际浏览器中运行的 Storybook 回归
 
 一个组件族可以包含共享同一语义的多个小组件，例如 `Button` 与 `IconButton`。独立布局或生命周期应拆到单独文件：`CapsuleFilterBar` 已从 `CapsulePill` 分离，圆角测量已从 `SmoothSurface` 分离。不要仅为减少行数把代码拆成没有明确所有者的小碎片。
 
+### 组件布局
+
+组件内的横向、纵向和网格容器统一复用 AutoLayout 的布局层。用内部的 `AutoLayoutFlow` 直接渲染原有的 HTML 元素。尺寸、换行和响应式分支来自组件 CSS 时，通过 `--pk-flow-*` 变量提交给同一个布局层。内部 Flow 保留浏览器的伸缩规则和组件自身的交互动效。
+
+对外的 `AutoLayout` 在这层之上提供 Figma 尺寸约束、Spring 布局动画和滚动行为。原生表格结构、输入元素、文字排版和绝对定位的视觉层由各组件持有。
+
 ## 公共 API 与兼容性
 
 - 应用只从 `polyui` 导入组件、hooks、工具与类型。

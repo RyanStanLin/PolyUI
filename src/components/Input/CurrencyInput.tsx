@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { cn } from '../../utils/cn';
 import { allowsMotion, springStep } from '../../utils/spring';
@@ -85,11 +86,15 @@ export function CurrencyInput({
   useEffect(() => () => feedback.current?.cancel(), []);
 
   return (
-    <label ref={surfaceRef} className={cn('pk-currency', isZero && 'pk-currency--zero', className)}>
+    <AutoLayoutFlow
+      as="label"
+      ref={surfaceRef}
+      className={cn('pk-currency', isZero && 'pk-currency--zero', className)}
+    >
       <span className="pk-currency__symbol pk-text-display-4-condensed" aria-hidden="true">
         {currencySymbol}
       </span>
-      <span className="pk-currency__sizer" dir="ltr">
+      <AutoLayoutFlow as="span" className="pk-currency__sizer" dir="ltr">
         <span className="pk-currency__mirror pk-text-display-4-condensed" aria-hidden="true">
           {rawText}
         </span>
@@ -155,7 +160,7 @@ export function CurrencyInput({
           }}
           className="pk-currency__native pk-text-display-4-condensed"
         />
-      </span>
-    </label>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useActiveIndicator } from '../../hooks/useActiveIndicator';
 import { cn } from '../../utils/cn';
 import { Badge, CounterLabel } from '../Badge/Badge';
@@ -76,13 +77,19 @@ export function Tabs({
   const activeItem = items.find((i) => i.id === activeId);
 
   return (
-    <div className={cn('pk-tabs-root', className)}>
-      <div className={cn('pk-tabs-list-wrap', size === 'md' && 'pk-tabs-list-wrap--md')}>
-        <div ref={listRef} role="tablist" aria-label={ariaLabel} className="pk-tabs-list">
+    <AutoLayoutFlow className={cn('pk-tabs-root', className)}>
+      <AutoLayoutFlow className={cn('pk-tabs-list-wrap', size === 'md' && 'pk-tabs-list-wrap--md')}>
+        <AutoLayoutFlow
+          ref={listRef}
+          role="tablist"
+          aria-label={ariaLabel}
+          className="pk-tabs-list"
+        >
           {items.map((item, idx) => {
             const selected = item.id === activeId;
             return (
-              <button
+              <AutoLayoutFlow
+                as="button"
                 key={item.id}
                 ref={(el) => {
                   tabRefs.current[item.id] = el;
@@ -114,7 +121,7 @@ export function Tabs({
                   </Badge>
                 )}
                 {renderVisualSlot(item.trailingVisual, 'xs')}
-              </button>
+              </AutoLayoutFlow>
             );
           })}
           <span
@@ -125,8 +132,8 @@ export function Tabs({
               ['--pk-tab-w' as string]: `${glide.w}px`,
             }}
           />
-        </div>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
 
       {renderPanels && activeItem?.content !== undefined && (
         <div
@@ -138,7 +145,7 @@ export function Tabs({
           {activeItem.content}
         </div>
       )}
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -192,6 +199,7 @@ export function SegmentedControl({
       background="var(--pk-color-grouped-light)"
       inline={!fullWidth}
       className={cn(
+        'pk-auto-layout-flow',
         'pk-segmented',
         `pk-segmented--${size}`,
         fullWidth && 'pk-segmented--full',
@@ -199,7 +207,12 @@ export function SegmentedControl({
       )}
       clipClassName="pk-segmented__clip"
     >
-      <div ref={trackRef} role="radiogroup" aria-label={ariaLabel} className="pk-segmented__track">
+      <AutoLayoutFlow
+        ref={trackRef}
+        role="radiogroup"
+        aria-label={ariaLabel}
+        className="pk-segmented__track"
+      >
         {thumb.w > 0 && (
           <SmoothSurface
             radius={shape === 'rounded' ? 'md' : 'max'}
@@ -215,7 +228,8 @@ export function SegmentedControl({
         {options.map((opt) => {
           const selected = opt.id === value;
           return (
-            <button
+            <AutoLayoutFlow
+              as="button"
               key={opt.id}
               ref={(el) => {
                 itemRefs.current[opt.id] = el;
@@ -252,10 +266,10 @@ export function SegmentedControl({
                 <CounterLabel count={opt.count} variant="critical" size="xs" />
               )}
               {renderVisualSlot(opt.trailingVisual, 'xs')}
-            </button>
+            </AutoLayoutFlow>
           );
         })}
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }

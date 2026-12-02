@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   ChevronRightIcon,
   LockIcon,
@@ -131,9 +132,9 @@ export function Modal({
         shadow="dialog"
         className="pk-dialog__surface"
       >
-        <div className="pk-dialog__body">
+        <AutoLayoutFlow className="pk-dialog__body">
           {!hideHeader ? (
-            <div className="pk-dialog__header">
+            <AutoLayoutFlow className="pk-dialog__header">
               {title ? (
                 <Text id={titleId} as="h1" variant="heading-2-strong" color="primary">
                   {title}
@@ -149,9 +150,9 @@ export function Modal({
                 aria-label="Close dialog"
                 onClick={onClose}
               />
-            </div>
+            </AutoLayoutFlow>
           ) : (
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <AutoLayoutFlow display="flex" justifyContent="flex-end">
               <IconButton
                 icon={XIcon}
                 variant="ghost"
@@ -160,10 +161,10 @@ export function Modal({
                 aria-label="Close dialog"
                 onClick={onClose}
               />
-            </div>
+            </AutoLayoutFlow>
           )}
           {children}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     </dialog>
   );
@@ -216,8 +217,8 @@ export function Drawer({ open, onClose, title, children, className }: DrawerProp
         shadow="dialog"
         className="pk-drawer__surface"
       >
-        <div className="pk-drawer__inner">
-          <div className="pk-dialog__header">
+        <AutoLayoutFlow className="pk-drawer__inner">
+          <AutoLayoutFlow className="pk-dialog__header">
             <Text id={titleId} as="h1" variant="heading-3-strong" color="primary">
               {title}
             </Text>
@@ -229,9 +230,9 @@ export function Drawer({ open, onClose, title, children, className }: DrawerProp
               aria-label="Close drawer"
               onClick={onClose}
             />
-          </div>
+          </AutoLayoutFlow>
           {children}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     </dialog>
   );
@@ -283,7 +284,7 @@ export function Popover({
         placement={placement}
         widthMode="medium"
         className="pk-popover-panel--floating"
-        contentClassName="pk-popover-panel__inner"
+        contentClassName="pk-auto-layout-flow pk-popover-panel__inner"
       >
         {content}
       </AnchoredOverlay>
@@ -303,7 +304,8 @@ export function Tooltip({ content, children, className }: TooltipProps) {
   const childProps = children.props as React.DOMAttributes<Element> & React.AriaAttributes;
 
   return (
-    <span
+    <AutoLayoutFlow
+      as="span"
       className={cn('pk-tooltip-wrap', className)}
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
@@ -338,7 +340,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
           </span>
         </SmoothSurface>
       )}
-    </span>
+    </AutoLayoutFlow>
   );
 }
 
@@ -391,7 +393,11 @@ export function SearchPopover({
       shadow="strong"
       className={cn('pk-search-popover', className)}
     >
-      <div className="pk-search-popover__inner" role="region" aria-label="Search results">
+      <AutoLayoutFlow
+        className="pk-search-popover__inner"
+        role="region"
+        aria-label="Search results"
+      >
         <CapsuleFilterBar
           options={topics}
           value={topic}
@@ -402,7 +408,7 @@ export function SearchPopover({
         />
 
         {loading || !query.trim() ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}>
+          <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-2)">
             <Text variant="caption-1-regular" color="tertiary">
               Trending
             </Text>
@@ -418,7 +424,7 @@ export function SearchPopover({
                 }}
               />
             ))}
-          </div>
+          </AutoLayoutFlow>
         ) : results.length === 0 ? (
           <div style={{ paddingBlock: 'var(--pk-space-4)', textAlign: 'center' }}>
             <Text variant="body-3-regular" color="tertiary">
@@ -428,19 +434,19 @@ export function SearchPopover({
         ) : (
           <>
             {results.map((item) => (
-              <button
+              <AutoLayoutFlow
+                as="button"
                 key={item.id}
                 type="button"
                 onClick={() => onSelectResult?.(item.id)}
                 className="pk-search-popover__row"
               >
-                <span
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 'var(--pk-space-2-5)',
-                    minInlineSize: 0,
-                  }}
+                <AutoLayoutFlow
+                  display="flex"
+                  as="span"
+                  alignItems="center"
+                  gap="var(--pk-space-2-5)"
+                  style={{ minInlineSize: 0 }}
                 >
                   <Avatar
                     alt={item.title}
@@ -448,19 +454,24 @@ export function SearchPopover({
                     bgColor={item.avatarColor}
                     size="md"
                   />
-                  <span style={{ display: 'flex', flexDirection: 'column', minInlineSize: 0 }}>
+                  <AutoLayoutFlow
+                    display="flex"
+                    as="span"
+                    direction="vertical"
+                    style={{ minInlineSize: 0 }}
+                  >
                     <Text variant="body-3-strong" color="primary" truncate>
                       {item.title}
                     </Text>
                     <Text variant="caption-1-regular" color="tertiary" truncate>
                       {item.subtitle}
                     </Text>
-                  </span>
-                </span>
+                  </AutoLayoutFlow>
+                </AutoLayoutFlow>
                 <Text variant="body-3-strong" color="primary" tabular>
                   {item.probabilityPercent}%
                 </Text>
-              </button>
+              </AutoLayoutFlow>
             ))}
             {onSeeAll && (
               <Button variant="ghost" size="md" trailingIcon={ChevronRightIcon} onClick={onSeeAll}>
@@ -469,7 +480,7 @@ export function SearchPopover({
             )}
           </>
         )}
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }
@@ -493,7 +504,7 @@ export function AuthModal({
 
   return (
     <Modal open={open} onClose={onClose} size="sm" hideHeader>
-      <div className="pk-auth-modal">
+      <AutoLayoutFlow className="pk-auth-modal">
         <SmoothSurface
           radius="md"
           background="var(--pk-color-brand-500)"
@@ -511,7 +522,7 @@ export function AuthModal({
           {title}
         </Text>
 
-        <div className="pk-auth-modal__actions">
+        <AutoLayoutFlow className="pk-auth-modal__actions">
           <Button
             variant="primary"
             size="2xl"
@@ -530,12 +541,15 @@ export function AuthModal({
             Continue with Apple
           </Button>
 
-          <form
+          <AutoLayoutFlow
+            display="flex"
             onSubmit={(e) => {
               e.preventDefault();
               if (email.trim()) onContinueEmail?.(email.trim());
             }}
-            style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}
+            as="form"
+            direction="vertical"
+            gap="var(--pk-space-2)"
           >
             <TextInput
               type="email"
@@ -547,13 +561,13 @@ export function AuthModal({
             <Button type="submit" variant="brand" size="2xl" depth fullWidth>
               Continue
             </Button>
-          </form>
-        </div>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
 
         <Text variant="caption-1-regular" color="tertiary">
           By continuing, you agree to Polymarket&apos;s legal terms.
         </Text>
-      </div>
+      </AutoLayoutFlow>
     </Modal>
   );
 }
@@ -628,8 +642,8 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
         ]}
       />
 
-      <div className="pk-combo-layout">
-        <div className="pk-combo-legs">
+      <AutoLayoutFlow className="pk-combo-layout">
+        <AutoLayoutFlow className="pk-combo-legs">
           {filtered.map((m) => (
             <SmoothSurface
               key={m.id}
@@ -638,13 +652,11 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
               borderColor="var(--pk-color-border)"
               background="var(--pk-color-surface)"
             >
-              <div
-                style={{
-                  padding: 'var(--pk-space-3-5)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 'var(--pk-space-2-5)',
-                }}
+              <AutoLayoutFlow
+                display="flex"
+                direction="vertical"
+                gap="var(--pk-space-2-5)"
+                style={{ padding: 'var(--pk-space-3-5)' }}
               >
                 <div>
                   <Text as="div" variant="body-2-strong" color="primary">
@@ -654,7 +666,7 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                     {m.subtitle}
                   </Text>
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--pk-space-2)' }}>
+                <AutoLayoutFlow display="flex" wrap gap="var(--pk-space-2)">
                   {m.options.map((opt) => (
                     <OutcomeButton
                       key={opt.id}
@@ -664,11 +676,11 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                       onClick={() => toggleLeg(m, opt)}
                     />
                   ))}
-                </div>
-              </div>
+                </AutoLayoutFlow>
+              </AutoLayoutFlow>
             </SmoothSurface>
           ))}
-        </div>
+        </AutoLayoutFlow>
 
         <SmoothSurface
           radius="lg"
@@ -676,17 +688,14 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
           borderColor="color-mix(in srgb, var(--pk-color-combo-stop-1) 45%, var(--pk-color-combo-stop-2))"
           background="var(--pk-color-surface)"
         >
-          <div className="pk-combo-slip">
+          <AutoLayoutFlow className="pk-combo-slip">
             {legs.length < 2 ? (
-              <div
-                style={{
-                  paddingBlock: 'var(--pk-space-6)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 'var(--pk-space-2)',
-                  textAlign: 'center',
-                }}
+              <AutoLayoutFlow
+                display="flex"
+                direction="vertical"
+                alignItems="center"
+                gap="var(--pk-space-2)"
+                style={{ paddingBlock: 'var(--pk-space-6)', textAlign: 'center' }}
               >
                 <Icon icon={StackIcon} size="xl" style={{ color: 'var(--pk-color-purple-500)' }} />
                 <Text variant="body-3-strong" color="primary">
@@ -695,28 +704,25 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                 <Text variant="caption-1-regular" color="tertiary">
                   {legs.length}/2 legs selected
                 </Text>
-              </div>
+              </AutoLayoutFlow>
             ) : (
               <>
-                <div
-                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                >
+                <AutoLayoutFlow display="flex" justifyContent="space-between" alignItems="center">
                   <Text variant="body-3-strong" color="primary">
                     {legs.length} Leg Combo
                   </Text>
                   <Text variant="body-3-strong" color="brand" tabular>
                     {formatMultiplier(combinedCents)}
                   </Text>
-                </div>
+                </AutoLayoutFlow>
                 {legs.map((leg) => (
-                  <div
+                  <AutoLayoutFlow
+                    display="flex"
                     key={leg.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 'var(--pk-space-2)',
-                    }}
+                    as="div"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    gap="var(--pk-space-2)"
                   >
                     <div style={{ minInlineSize: 0 }}>
                       <Text as="div" variant="caption-1-regular" color="tertiary" truncate>
@@ -733,22 +739,18 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                       aria-label={`Remove ${leg.outcomeLabel}`}
                       onClick={() => setLegs((p) => p.filter((l) => l.id !== leg.id))}
                     />
-                  </div>
+                  </AutoLayoutFlow>
                 ))}
-                <div
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-                >
+                <AutoLayoutFlow display="flex" alignItems="center" justifyContent="space-between">
                   <Text variant="body-3-strong">Amount</Text>
                   <CurrencyInput value={stake} onChange={setStake} />
-                </div>
-                <div
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-                >
+                </AutoLayoutFlow>
+                <AutoLayoutFlow display="flex" alignItems="center" justifyContent="space-between">
                   <Text variant="body-3-strong">Est. payout</Text>
                   <Text variant="heading-2-condensed" color="green" tabular>
                     {formatCurrency(estPayout)}
                   </Text>
-                </div>
+                </AutoLayoutFlow>
                 <Button
                   variant="brand"
                   size="2xl"
@@ -760,9 +762,9 @@ export function ComboModal({ open, onClose, markets, onSubmitCombo }: ComboModal
                 </Button>
               </>
             )}
-          </div>
+          </AutoLayoutFlow>
         </SmoothSurface>
-      </div>
+      </AutoLayoutFlow>
     </Modal>
   );
 }

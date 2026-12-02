@@ -1,14 +1,14 @@
 .pk-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-1-5);
   inline-size: 100%;
 }
 
 .pk-field__label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-1);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-1);
   color: var(--pk-color-content-primary);
 }
 
@@ -21,9 +21,9 @@
 }
 
 .pk-field__error {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-1);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-1);
   color: var(--pk-color-content-accent-red);
 }
 
@@ -45,9 +45,9 @@
 }
 
 .pk-input-row {
-  display: flex;
-  align-items: center;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-2);
   inline-size: 100%;
   min-block-size: var(--pk-input-height, var(--pk-control-xl));
   padding-inline: var(--pk-space-3);
@@ -119,9 +119,9 @@
 }
 
 .pk-search-keycap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   min-inline-size: var(--pk-space-5);
   block-size: var(--pk-space-5);
   padding-inline: var(--pk-space-1-5);
@@ -145,9 +145,9 @@
 }
 
 .pk-search-clear {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   inline-size: var(--pk-control-2xs);
   block-size: var(--pk-control-2xs);
   padding: var(--pk-space-0);
@@ -162,9 +162,9 @@
 /* Currency Input (Market Order Ticket $0 / $10) */
 .pk-currency {
   position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: flex-end;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: baseline;
+  --pk-flow-justify-content: flex-end;
   min-block-size: var(--pk-control-2xl);
   color: var(--pk-color-content-primary);
   cursor: text;
@@ -184,8 +184,8 @@
 
 .pk-currency__sizer {
   position: relative;
-  display: inline-grid;
-  align-items: center;
+  --pk-flow-display: inline-grid;
+  --pk-flow-align-items: center;
   min-inline-size: var(--pk-space-4);
 }
 
@@ -244,10 +244,10 @@
 }
 
 .pk-stepper__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-2);
   block-size: var(--pk-control-xl);
   padding-inline: var(--pk-space-2-5);
   box-sizing: border-box;
@@ -255,8 +255,9 @@
 
 .pk-stepper__btn {
   position: relative;
-  display: inline-grid;
-  place-items: center;
+  --pk-flow-display: inline-grid;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-items: center;
   inline-size: var(--pk-control-2xs);
   block-size: var(--pk-control-2xs);
   padding: var(--pk-space-0);
@@ -293,15 +294,15 @@
 }
 
 .pk-stepper__value-wrap {
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: baseline;
+  --pk-flow-justify-content: center;
   flex: 1;
   min-inline-size: var(--pk-space-12);
 }
 
 .pk-stepper__number {
-  display: inline-grid;
+  --pk-flow-display: inline-grid;
   inline-size: var(--pk-space-10);
 }
 

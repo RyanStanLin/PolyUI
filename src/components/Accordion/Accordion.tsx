@@ -1,4 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { CheckIcon, ChevronRightIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { Icon, renderVisualSlot, type VisualSlot } from '../Icon/Icon';
@@ -62,7 +63,8 @@ function AccordionRow({
 
   return (
     <div data-open={isOpen ? 'true' : 'false'} className="pk-accordion__item">
-      <button
+      <AutoLayoutFlow
+        as="button"
         id={headerId}
         type="button"
         aria-expanded={isOpen}
@@ -70,18 +72,18 @@ function AccordionRow({
         onClick={onToggle}
         className="pk-accordion__summary"
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-2)' }}>
+        <AutoLayoutFlow as="span" display="inline-flex" alignItems="center" gap="var(--pk-space-2)">
           {renderVisualSlot(item.leadingVisual, 'md')}
           <Text variant="body-1-strong" color="primary">
             {item.title}
           </Text>
-        </span>
-        <span className="pk-accordion__right">
+        </AutoLayoutFlow>
+        <AutoLayoutFlow as="span" className="pk-accordion__right">
           {renderVisualSlot(item.trailingVisual, 'sm')}
           {item.trailingAdornment}
           <Icon icon={ChevronRightIcon} size="md" className="pk-accordion__chevron" />
-        </span>
-      </button>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
       <div
         ref={panelRef}
         id={panelId}
@@ -127,7 +129,7 @@ export function Accordion({ items, exclusiveGroupName, className }: AccordionPro
   };
 
   return (
-    <div className={cn('pk-accordion', className)}>
+    <AutoLayoutFlow className={cn('pk-accordion', className)}>
       {items.map((item) => (
         <AccordionRow
           key={item.id}
@@ -138,7 +140,7 @@ export function Accordion({ items, exclusiveGroupName, className }: AccordionPro
           onToggle={() => toggle(item.id)}
         />
       ))}
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -162,38 +164,50 @@ export function ResolutionTimeline({
 }: ResolutionTimelineProps) {
   if (mode === 'inline') {
     return (
-      <span className={cn('pk-timeline-inline', className)} aria-hidden="true">
+      <AutoLayoutFlow as="span" className={cn('pk-timeline-inline', className)} aria-hidden="true">
         {steps.map((step, i) => (
           <React.Fragment key={step.id}>
             {step.status === 'completed' ? (
-              <span className="pk-timeline-inline__node pk-timeline-inline__node--done">
+              <AutoLayoutFlow
+                as="span"
+                className="pk-timeline-inline__node pk-timeline-inline__node--done"
+              >
                 <Icon icon={CheckIcon} size="xs" />
-              </span>
+              </AutoLayoutFlow>
             ) : (
-              <span className="pk-timeline-inline__node pk-timeline-inline__node--upcoming" />
+              <AutoLayoutFlow
+                as="span"
+                className="pk-timeline-inline__node pk-timeline-inline__node--upcoming"
+              />
             )}
             {i < steps.length - 1 && <span className="pk-timeline-inline__line" />}
           </React.Fragment>
         ))}
-      </span>
+      </AutoLayoutFlow>
     );
   }
 
   return (
-    <ol className={cn('pk-timeline-vertical', className)}>
+    <AutoLayoutFlow as="ol" className={cn('pk-timeline-vertical', className)}>
       {steps.map((step) => (
-        <li key={step.id} className="pk-timeline-step">
-          <div className="pk-timeline-step__rail">
+        <AutoLayoutFlow as="li" key={step.id} className="pk-timeline-step">
+          <AutoLayoutFlow className="pk-timeline-step__rail">
             {step.status === 'completed' ? (
-              <span className="pk-timeline-inline__node pk-timeline-inline__node--done">
+              <AutoLayoutFlow
+                as="span"
+                className="pk-timeline-inline__node pk-timeline-inline__node--done"
+              >
                 <Icon icon={CheckIcon} size="xs" />
-              </span>
+              </AutoLayoutFlow>
             ) : (
-              <span className="pk-timeline-inline__node pk-timeline-inline__node--upcoming" />
+              <AutoLayoutFlow
+                as="span"
+                className="pk-timeline-inline__node pk-timeline-inline__node--upcoming"
+              />
             )}
             <span className="pk-timeline-step__connector" aria-hidden="true" />
-          </div>
-          <div className="pk-timeline-step__content">
+          </AutoLayoutFlow>
+          <AutoLayoutFlow className="pk-timeline-step__content">
             <Text
               variant="body-3-strong"
               color={step.status === 'completed' ? 'primary' : 'secondary'}
@@ -205,9 +219,9 @@ export function ResolutionTimeline({
                 {step.subtitle}
               </Text>
             )}
-          </div>
-        </li>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
       ))}
-    </ol>
+    </AutoLayoutFlow>
   );
 }

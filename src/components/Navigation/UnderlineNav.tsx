@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useActiveIndicator } from '../../hooks/useActiveIndicator';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { cn } from '../../utils/cn';
@@ -111,7 +112,7 @@ export function UnderlineNav({
 
   const focusId = items.some((item) => item.id === activeId) ? activeId : items[0]?.id;
   const navigation = (
-    <div
+    <AutoLayoutFlow
       ref={trackRef}
       role={renderPanel ? 'tablist' : 'navigation'}
       aria-label={ariaLabel}
@@ -121,7 +122,8 @@ export function UnderlineNav({
         const active = item.id === activeId;
         const id = `${baseId}-${item.id}`;
         return (
-          <button
+          <AutoLayoutFlow
+            as="button"
             key={item.id}
             ref={(element) => {
               if (element) itemRefs.current[item.id] = element;
@@ -166,7 +168,7 @@ export function UnderlineNav({
             }
           >
             {item.label}
-          </button>
+          </AutoLayoutFlow>
         );
       })}
       <span
@@ -177,7 +179,7 @@ export function UnderlineNav({
           ['--pk-cat-w' as string]: `${geometry.w}px`,
         }}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 
   return (

@@ -1,4 +1,5 @@
 import React from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import type { RadiusToken } from '../../tokens';
 import { cn } from '../../utils/cn';
 import { CounterLabel } from '../Badge/Badge';
@@ -162,6 +163,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       data-inactive={inactive ? 'true' : undefined}
       inline={!fullWidth}
       className={cn(
+        'pk-auto-layout-flow',
         'pk-btn',
         `pk-btn--${variant}`,
         `pk-btn--${size}`,
@@ -195,12 +197,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       {...(rest as Record<string, unknown>)}
     >
       <span className="pk-btn__hover-wash" aria-hidden="true" />
-      <span className="pk-btn__face">
-        <span className="pk-btn__label">
+      <AutoLayoutFlow as="span" className="pk-btn__face">
+        <AutoLayoutFlow as="span" className="pk-btn__label">
           {loading ? (
             <span className="pk-btn__spinner" aria-hidden="true" />
           ) : (
-            renderVisualSlot(resolvedLeading, iconSize, 'pk-btn__visual')
+            renderVisualSlot(resolvedLeading, iconSize, 'pk-auto-layout-flow pk-btn__visual')
           )}
           {flatLabel !== null ? (
             <DynamicText animate={animateText}>{flatLabel}</DynamicText>
@@ -221,14 +223,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
               }
             />
           )}
-          {!loading && renderVisualSlot(resolvedTrailing, iconSize, 'pk-btn__visual')}
-        </span>
+          {!loading &&
+            renderVisualSlot(resolvedTrailing, iconSize, 'pk-auto-layout-flow pk-btn__visual')}
+        </AutoLayoutFlow>
         {!loading && trailingAction && (
-          <span className="pk-btn__trailing-action">
-            {renderVisualSlot(trailingAction, iconSize, 'pk-btn__visual')}
-          </span>
+          <AutoLayoutFlow as="span" className="pk-btn__trailing-action">
+            {renderVisualSlot(trailingAction, iconSize, 'pk-auto-layout-flow pk-btn__visual')}
+          </AutoLayoutFlow>
         )}
-      </span>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 });

@@ -16,10 +16,10 @@
 }
 
 .pk-orderbook__spread {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-wrap: wrap;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-2);
 }
 
 .pk-orderbook__price {

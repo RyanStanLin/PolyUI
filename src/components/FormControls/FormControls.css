@@ -1,9 +1,9 @@
 /* Accessible Form Controls (Checkbox, Radio, Switch, Slider) with 100% Smooth-Curve Geometry */
 
 .pk-check-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-2-5);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-2-5);
   min-block-size: var(--pk-control-touch);
   cursor: pointer;
   user-select: none;
@@ -17,9 +17,9 @@
 
 .pk-checkbox-box {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   inline-size: var(--pk-checkbox-size);
   block-size: var(--pk-checkbox-size);
   flex-shrink: 0;
@@ -27,9 +27,9 @@
 }
 
 .pk-checkbox-box__clip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   transition: background-color var(--pk-duration-normal) var(--pk-ease-spring);
 }
 
@@ -50,9 +50,9 @@
 }
 
 .pk-checkbox-glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   inline-size: var(--pk-icon-md);
   block-size: var(--pk-icon-md);
   color: var(--pk-color-fixed-white);
@@ -88,15 +88,15 @@
   border: var(--pk-border-width-0);
   margin: var(--pk-space-0);
   padding: var(--pk-space-0);
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-1);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-1);
 }
 
 .pk-radio-group--row {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: var(--pk-space-4);
+  --pk-flow-direction: row;
+  --pk-flow-wrap: wrap;
+  --pk-flow-gap: var(--pk-space-4);
 }
 
 .pk-radio-legend {
@@ -107,9 +107,9 @@
 
 .pk-radio-ring {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   inline-size: var(--pk-checkbox-size);
   block-size: var(--pk-checkbox-size);
   aspect-ratio: 1;
@@ -142,10 +142,10 @@
 
 /* Switch */
 .pk-switch-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   min-block-size: var(--pk-control-touch);
   cursor: pointer;
   user-select: none;
@@ -201,17 +201,17 @@
 
 /* Range Slider */
 .pk-slider {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-2);
   inline-size: 100%;
 }
 
 .pk-slider__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-2);
 }
 
 .pk-slider__input {
@@ -301,9 +301,9 @@
 }
 
 .pk-slider__ticks {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
 }
 
 @media (prefers-reduced-motion: reduce) {

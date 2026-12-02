@@ -1,4 +1,5 @@
 import React from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   AlertIcon,
   CheckCircleFillIcon,
@@ -88,14 +89,14 @@ export function Banner({
       background={cfg.bg}
       className={className}
     >
-      <div className="pk-banner__inner">
-        <div className="pk-banner__lead">
+      <AutoLayoutFlow className="pk-banner__inner">
+        <AutoLayoutFlow className="pk-banner__lead">
           {leadingVisual !== undefined ? (
             renderVisualSlot(leadingVisual, 'md', undefined, { color: cfg.fg })
           ) : (
             <Icon icon={cfg.icon} size="md" style={{ color: cfg.fg }} />
           )}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-0-5)' }}>
+          <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-0-5)">
             <Text variant="body-3-strong" color="primary">
               {title}
             </Text>
@@ -104,9 +105,9 @@ export function Banner({
                 {description}
               </Text>
             )}
-          </div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-1-5)' }}>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
+        <AutoLayoutFlow display="flex" alignItems="center" gap="var(--pk-space-1-5)">
           {renderVisualSlot(trailingVisual, 'sm')}
           {trailingAction}
           {actionLabel && onAction && (
@@ -123,8 +124,8 @@ export function Banner({
               onClick={onDismiss}
             />
           )}
-        </div>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }
@@ -146,7 +147,7 @@ export function ToastStack({
   className?: string;
 }) {
   return (
-    <div
+    <AutoLayoutFlow
       role="region"
       aria-label="Notifications"
       aria-live="polite"
@@ -164,12 +165,10 @@ export function ToastStack({
             shadow="strong"
             className="pk-toast"
           >
-            <div className="pk-toast__inner">
-              <div className="pk-banner__lead">
+            <AutoLayoutFlow className="pk-toast__inner">
+              <AutoLayoutFlow className="pk-banner__lead">
                 <Icon icon={cfg.icon} size="md" style={{ color: cfg.fg }} />
-                <div
-                  style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-0-5)' }}
-                >
+                <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-0-5)">
                   <Text variant="body-3-strong" color="primary">
                     {t.title}
                   </Text>
@@ -178,8 +177,8 @@ export function ToastStack({
                       {t.description}
                     </Text>
                   )}
-                </div>
-              </div>
+                </AutoLayoutFlow>
+              </AutoLayoutFlow>
               <IconButton
                 icon={XIcon}
                 variant="ghost"
@@ -187,11 +186,11 @@ export function ToastStack({
                 aria-label="Close notification"
                 onClick={() => onDismiss(t.id)}
               />
-            </div>
+            </AutoLayoutFlow>
           </SmoothSurface>
         );
       })}
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -273,7 +272,7 @@ export function EmptyState({
       background="var(--pk-color-surface)"
       className={className}
     >
-      <div className="pk-empty-state">
+      <AutoLayoutFlow className="pk-empty-state">
         {leadingVisual !== undefined ? (
           renderVisualSlot(leadingVisual, 'xl', undefined, {
             color: 'var(--pk-color-content-tertiary)',
@@ -295,7 +294,7 @@ export function EmptyState({
           </Button>
         )}
         {trailingAction}
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }

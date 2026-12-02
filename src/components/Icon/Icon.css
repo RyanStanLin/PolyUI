@@ -1,7 +1,7 @@
 .pk-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   flex-shrink: 0;
   inline-size: var(--pk-icon-current-size, var(--pk-icon-md));
   block-size: var(--pk-icon-current-size, var(--pk-icon-md));

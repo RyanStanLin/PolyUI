@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   BookmarkFillIcon,
   BookmarkIcon,
@@ -35,7 +36,7 @@ const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : use
 
 export function BrandLogo({ className }: { className?: string }) {
   return (
-    <span className={cn('pk-brand', className)}>
+    <AutoLayoutFlow as="span" className={cn('pk-brand', className)}>
       <svg
         className="pk-brand__mark"
         viewBox="0 0 24 24"
@@ -49,7 +50,7 @@ export function BrandLogo({ className }: { className?: string }) {
         />
       </svg>
       <span className="pk-brand__wordmark">Polymarket</span>
-    </span>
+    </AutoLayoutFlow>
   );
 }
 
@@ -229,8 +230,8 @@ export function Navbar({
   const renderHeader = (navigation: React.ReactNode) => (
     <header className={cn('pk-navbar', className)}>
       <div className="pk-navbar__inner">
-        <div className="pk-navbar__top">
-          <div className="pk-navbar__left">
+        <AutoLayoutFlow className="pk-navbar__top">
+          <AutoLayoutFlow className="pk-navbar__left">
             <a
               href="#home"
               aria-label="Polymarket Home"
@@ -264,9 +265,9 @@ export function Navbar({
               />
               {!searchDismissed && searchPopover}
             </div>
-          </div>
+          </AutoLayoutFlow>
 
-          <div className="pk-navbar__actions">
+          <AutoLayoutFlow className="pk-navbar__actions">
             <Button variant="ghost" size="lg" onClick={onLoginClick}>
               Log In
             </Button>
@@ -287,8 +288,8 @@ export function Navbar({
                 />
               )}
             />
-          </div>
-        </div>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
 
         {navigation}
       </div>
@@ -324,13 +325,18 @@ export function Breadcrumb({
   className?: string;
 }) {
   return (
-    <nav aria-label="Event categories" className={cn('pk-breadcrumb', className)}>
-      <ol className="pk-breadcrumb__list">
+    <AutoLayoutFlow
+      as="nav"
+      aria-label="Event categories"
+      className={cn('pk-breadcrumb', className)}
+    >
+      <AutoLayoutFlow as="ol" className="pk-breadcrumb__list">
         {items.map((item, idx) => (
-          <li key={idx} className="pk-breadcrumb__item">
+          <AutoLayoutFlow as="li" key={idx} className="pk-breadcrumb__item">
             {idx > 0 && <span aria-hidden="true">{separator}</span>}
             {item.href || item.onClick ? (
-              <a
+              <AutoLayoutFlow
+                as="a"
                 href={item.href ?? '#'}
                 onClick={(e) => {
                   if (item.onClick) {
@@ -343,22 +349,25 @@ export function Breadcrumb({
                 {renderVisualSlot(item.leadingVisual, 'xs')}
                 <Text variant="body-3-strong">{item.label}</Text>
                 {renderVisualSlot(item.trailingVisual, 'xs')}
-              </a>
+              </AutoLayoutFlow>
             ) : (
-              <span
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1)' }}
+              <AutoLayoutFlow
+                as="span"
+                display="inline-flex"
+                alignItems="center"
+                gap="var(--pk-space-1)"
               >
                 {renderVisualSlot(item.leadingVisual, 'xs')}
                 <Text variant="body-3-strong" color="tertiary">
                   {item.label}
                 </Text>
                 {renderVisualSlot(item.trailingVisual, 'xs')}
-              </span>
+              </AutoLayoutFlow>
             )}
-          </li>
+          </AutoLayoutFlow>
         ))}
-      </ol>
-    </nav>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -419,9 +428,9 @@ function SidebarTreePanel({
           : undefined
       }
     >
-      <div ref={innerRef} className="pk-sidebar__children">
+      <AutoLayoutFlow ref={innerRef} className="pk-sidebar__children">
         {children}
-      </div>
+      </AutoLayoutFlow>
     </div>
   );
 }
@@ -453,22 +462,23 @@ export function SidebarNav({
   }, [activeId, items]);
 
   return (
-    <nav aria-label="Category sidebar" className={cn('pk-sidebar', className)}>
+    <AutoLayoutFlow as="nav" aria-label="Category sidebar" className={cn('pk-sidebar', className)}>
       <SmoothSurface
         radius="sm"
         background={activeId === 'all' ? 'var(--pk-color-grouped)' : 'transparent'}
         data-active={activeId === 'all' ? 'true' : undefined}
-        className="pk-sidebar__row"
+        className="pk-auto-layout-flow pk-sidebar__row"
         clipClassName="pk-sidebar__row-clip"
       >
-        <button
+        <AutoLayoutFlow
+          as="button"
           type="button"
           aria-current={activeId === 'all' ? 'page' : undefined}
           onClick={() => onSelect('all')}
           className="pk-sidebar__btn"
         >
           <Text variant="body-3-strong">{allLabel}</Text>
-        </button>
+        </AutoLayoutFlow>
       </SmoothSurface>
 
       <Text variant="caption-1-regular" className="pk-sidebar__section-label">
@@ -487,10 +497,11 @@ export function SidebarNav({
               radius="sm"
               background={active ? 'var(--pk-color-grouped)' : 'transparent'}
               data-active={active ? 'true' : undefined}
-              className="pk-sidebar__row"
+              className="pk-auto-layout-flow pk-sidebar__row"
               clipClassName="pk-sidebar__row-clip"
             >
-              <button
+              <AutoLayoutFlow
+                as="button"
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 aria-expanded={hasChildren ? isOpen : undefined}
@@ -506,13 +517,12 @@ export function SidebarNav({
                   {node.label}
                 </Text>
                 {(node.count !== undefined || node.trailingVisual) && (
-                  <span
-                    style={{
-                      marginInlineStart: 'auto',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 'var(--pk-space-1)',
-                    }}
+                  <AutoLayoutFlow
+                    as="span"
+                    display="inline-flex"
+                    alignItems="center"
+                    gap="var(--pk-space-1)"
+                    style={{ marginInlineStart: 'auto' }}
                   >
                     {node.count !== undefined && (
                       <CounterLabel
@@ -522,16 +532,20 @@ export function SidebarNav({
                       />
                     )}
                     {renderVisualSlot(node.trailingVisual, 'xs')}
-                  </span>
+                  </AutoLayoutFlow>
                 )}
                 {hasChildren && (
-                  <span aria-hidden="true" className="pk-sidebar__expand">
-                    <span className="pk-sidebar__chevron" data-open={isOpen ? 'true' : 'false'}>
+                  <AutoLayoutFlow as="span" aria-hidden="true" className="pk-sidebar__expand">
+                    <AutoLayoutFlow
+                      as="span"
+                      className="pk-sidebar__chevron"
+                      data-open={isOpen ? 'true' : 'false'}
+                    >
                       <Icon icon={ChevronDownIcon} size="sm" />
-                    </span>
-                  </span>
+                    </AutoLayoutFlow>
+                  </AutoLayoutFlow>
                 )}
-              </button>
+              </AutoLayoutFlow>
             </SmoothSurface>
 
             {hasChildren && (
@@ -544,10 +558,11 @@ export function SidebarNav({
                       radius="sm"
                       background={childActive ? 'var(--pk-color-grouped)' : 'transparent'}
                       data-active={childActive ? 'true' : undefined}
-                      className="pk-sidebar__row"
+                      className="pk-auto-layout-flow pk-sidebar__row"
                       clipClassName="pk-sidebar__row-clip"
                     >
-                      <button
+                      <AutoLayoutFlow
+                        as="button"
                         type="button"
                         aria-current={childActive ? 'page' : undefined}
                         tabIndex={isOpen ? undefined : -1}
@@ -558,7 +573,7 @@ export function SidebarNav({
                         <Text variant={childActive ? 'body-3-strong' : 'body-3-regular'} truncate>
                           {child.label}
                         </Text>
-                      </button>
+                      </AutoLayoutFlow>
                     </SmoothSurface>
                   );
                 })}
@@ -567,7 +582,7 @@ export function SidebarNav({
           </div>
         );
       })}
-    </nav>
+    </AutoLayoutFlow>
   );
 }
 
@@ -581,7 +596,7 @@ export interface SpreadPickerProps {
 export function SpreadPicker({ lines, value, onChange, className }: SpreadPickerProps) {
   const idx = Math.max(0, lines.indexOf(value));
   return (
-    <div
+    <AutoLayoutFlow
       className={cn('pk-spread-picker', className)}
       role="group"
       aria-label="Spread line selector"
@@ -595,7 +610,8 @@ export function SpreadPicker({ lines, value, onChange, className }: SpreadPicker
         onClick={() => onChange(lines[Math.max(0, idx - 1)])}
       />
       {lines.map((line) => (
-        <button
+        <AutoLayoutFlow
+          as="button"
           key={line}
           type="button"
           aria-pressed={line === value}
@@ -605,7 +621,7 @@ export function SpreadPicker({ lines, value, onChange, className }: SpreadPicker
           <Text variant={line === value ? 'body-3-strong' : 'body-4-regular'} tabular>
             {line}
           </Text>
-        </button>
+        </AutoLayoutFlow>
       ))}
       <IconButton
         icon={ChevronRightIcon}
@@ -615,7 +631,7 @@ export function SpreadPicker({ lines, value, onChange, className }: SpreadPicker
         disabled={idx >= lines.length - 1}
         onClick={() => onChange(lines[Math.min(lines.length - 1, idx + 1)])}
       />
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -641,9 +657,9 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className={cn('pk-footer', className)}>
-      <div className="pk-footer__inner">
-        <div className="pk-footer__grid">
-          <div className="pk-footer__col">
+      <AutoLayoutFlow className="pk-footer__inner">
+        <AutoLayoutFlow className="pk-footer__grid">
+          <AutoLayoutFlow className="pk-footer__col">
             <BrandLogo />
             <Text variant="body-3-regular" color="secondary">
               {tagline}
@@ -651,22 +667,22 @@ export function Footer({
             <Text variant="caption-1-condensed" color="tertiary">
               GET THE APP
             </Text>
-            <div className="pk-footer__apps">
+            <AutoLayoutFlow className="pk-footer__apps">
               <Button variant="primary" size="md" leadingIcon={DeviceMobileIcon}>
                 App Store
               </Button>
               <Button variant="outline" size="md" leadingIcon={DeviceMobileIcon}>
                 Google Play
               </Button>
-            </div>
-          </div>
+            </AutoLayoutFlow>
+          </AutoLayoutFlow>
 
           {columns.map((col) => (
-            <div key={col.heading} className="pk-footer__col">
+            <AutoLayoutFlow key={col.heading} className="pk-footer__col">
               <Text variant="caption-1-condensed" color="tertiary">
                 {col.heading}
               </Text>
-              <ul className="pk-footer__links">
+              <AutoLayoutFlow as="ul" className="pk-footer__links">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <a href={link.href} className="pk-footer__link">
@@ -674,25 +690,25 @@ export function Footer({
                     </a>
                   </li>
                 ))}
-              </ul>
-            </div>
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
           ))}
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-footer__legal">
-          <div className="pk-footer__legal-row">
+        <AutoLayoutFlow className="pk-footer__legal">
+          <AutoLayoutFlow className="pk-footer__legal-row">
             <Text variant="caption-1-regular" color="tertiary">
               {copyright}
             </Text>
             <Text variant="caption-1-regular" color="tertiary">
               Terms · Privacy · Regulatory Disclosures
             </Text>
-          </div>
+          </AutoLayoutFlow>
           <Text variant="caption-2-regular" color="tertiary" wrap="pretty">
             {disclaimer}
           </Text>
-        </div>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
     </footer>
   );
 }
@@ -785,9 +801,11 @@ export function MobileBottomNav({
       background="var(--pk-color-elevated)"
       className={cn('pk-mobile-nav', isDocked && 'pk-mobile-nav--docked', className)}
     >
-      <div className="pk-mobile-nav__frame">
-        {leadingVisual && <div className="pk-mobile-nav__side-slot">{leadingVisual}</div>}
-        <div ref={listRef} className="pk-mobile-nav__list">
+      <AutoLayoutFlow className="pk-mobile-nav__frame">
+        {leadingVisual && (
+          <AutoLayoutFlow className="pk-mobile-nav__side-slot">{leadingVisual}</AutoLayoutFlow>
+        )}
+        <AutoLayoutFlow ref={listRef} className="pk-mobile-nav__list">
           {indicator.w > 0 && (
             <SmoothSurface
               radius="lg"
@@ -825,10 +843,10 @@ export function MobileBottomNav({
                 className={cn('pk-mobile-nav__item', active && 'pk-mobile-nav__item--active')}
                 clipClassName="pk-mobile-nav__item-clip"
               >
-                <span className="pk-mobile-nav__icon-frame">
-                  <span className="pk-mobile-nav__icon-wrap">
+                <AutoLayoutFlow as="span" className="pk-mobile-nav__icon-frame">
+                  <AutoLayoutFlow as="span" className="pk-mobile-nav__icon-wrap">
                     {renderVisualSlot(visualSlot, 'md', 'pk-mobile-nav__icon')}
-                  </span>
+                  </AutoLayoutFlow>
                   {item.badge !== undefined && (
                     <span className="pk-mobile-nav__badge">
                       <CounterLabel
@@ -841,9 +859,9 @@ export function MobileBottomNav({
                   {item.badge === undefined && item.showLiveDot && (
                     <span className="pk-mobile-nav__live-dot pk-live-dot" aria-hidden="true" />
                   )}
-                </span>
+                </AutoLayoutFlow>
                 {showLabels && (
-                  <span className="pk-mobile-nav__label-row">
+                  <AutoLayoutFlow as="span" className="pk-mobile-nav__label-row">
                     <Text
                       variant={active ? 'body-4-strong' : 'caption-2-regular'}
                       className="pk-mobile-nav__label"
@@ -851,14 +869,16 @@ export function MobileBottomNav({
                       {item.label}
                     </Text>
                     {renderVisualSlot(item.trailingVisual, '2xs')}
-                  </span>
+                  </AutoLayoutFlow>
                 )}
               </SmoothSurface>
             );
           })}
-        </div>
-        {trailingVisual && <div className="pk-mobile-nav__side-slot">{trailingVisual}</div>}
-      </div>
+        </AutoLayoutFlow>
+        {trailingVisual && (
+          <AutoLayoutFlow className="pk-mobile-nav__side-slot">{trailingVisual}</AutoLayoutFlow>
+        )}
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }
@@ -905,12 +925,13 @@ export function CondensedEventHeader({
   };
 
   return (
-    <header
+    <AutoLayoutFlow
+      as="header"
       data-condensed={condensed ? 'true' : undefined}
       style={{ ['--pk-condense' as string]: condensed ? 1 : 0 }}
       className={cn('pk-event-header', className)}
     >
-      <div className="pk-event-header__main">
+      <AutoLayoutFlow className="pk-event-header__main">
         <Avatar
           src={thumbnailSrc}
           alt={title}
@@ -920,9 +941,9 @@ export function CondensedEventHeader({
           shape="square"
           className="pk-event-header__thumb"
         />
-        <div className="pk-event-header__meta">
+        <AutoLayoutFlow className="pk-event-header__meta">
           {(categoryLabel || volumeLabel) && !condensed && (
-            <div className="pk-event-header__tags">
+            <AutoLayoutFlow className="pk-event-header__tags">
               {categoryLabel && (
                 <Text variant="caption-1-condensed" color="secondary">
                   {categoryLabel}
@@ -933,7 +954,7 @@ export function CondensedEventHeader({
                   {volumeLabel}
                 </Text>
               )}
-            </div>
+            </AutoLayoutFlow>
           )}
           <Text
             variant={condensed ? 'heading-3-strong' : 'heading-2-strong'}
@@ -942,10 +963,10 @@ export function CondensedEventHeader({
           >
             {title}
           </Text>
-        </div>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
 
-      <div className="pk-event-header__actions">
+      <AutoLayoutFlow className="pk-event-header__actions">
         {extraActions}
         {onToggleBookmark && (
           <IconButton
@@ -982,7 +1003,7 @@ export function CondensedEventHeader({
             onClick={onShare}
           />
         )}
-      </div>
-    </header>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }

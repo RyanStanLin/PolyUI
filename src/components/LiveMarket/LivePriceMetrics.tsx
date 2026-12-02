@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { cn } from '../../utils/cn';
 import { AnimatedNumber, DynamicText, MorphText } from '../DynamicContent/DynamicText';
 import './LiveMarket.css';
@@ -88,23 +89,26 @@ export function LivePriceMetrics({
           )}
         </div>
       )}
-      <div className="pk-live-metrics__row">
-        <div className="pk-live-metrics__metric">
+      <AutoLayoutFlow className="pk-live-metrics__row">
+        <AutoLayoutFlow className="pk-live-metrics__metric">
           <span className="pk-live-metrics__label">
             <MorphText text={priceToBeatLabel} animate={animate} />
           </span>
-          <span className="pk-live-metrics__value pk-live-metrics__target">
+          <AutoLayoutFlow as="span" className="pk-live-metrics__value pk-live-metrics__target">
             {amountDisplay(priceToBeat)}
-          </span>
-        </div>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
         <span className="pk-live-metrics__divider" aria-hidden="true" />
-        <div className="pk-live-metrics__metric pk-live-metrics__current" data-direction={tone}>
-          <span className="pk-live-metrics__caption">
+        <AutoLayoutFlow
+          className="pk-live-metrics__metric pk-live-metrics__current"
+          data-direction={tone}
+        >
+          <AutoLayoutFlow as="span" className="pk-live-metrics__caption">
             <span className="pk-live-metrics__label">
               <MorphText text={currentPriceLabel} animate={animate} />
             </span>
             {amount !== null && (
-              <span className="pk-live-metrics__delta">
+              <AutoLayoutFlow as="span" className="pk-live-metrics__delta">
                 {tone !== 'flat' && (
                   <svg className="pk-live-metrics__caret" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="M2 3.5h8a1 1 0 0 1 .82 1.57L6.82 10.8a1 1 0 0 1-1.64 0L1.18 5.07A1 1 0 0 1 2 3.5Z" />
@@ -129,12 +133,14 @@ export function LivePriceMetrics({
                     )}
                   </span>
                 )}
-              </span>
+              </AutoLayoutFlow>
             )}
-          </span>
-          <span className="pk-live-metrics__value">{amountDisplay(currentPrice)}</span>
-        </div>
-      </div>
+          </AutoLayoutFlow>
+          <AutoLayoutFlow as="span" className="pk-live-metrics__value">
+            {amountDisplay(currentPrice)}
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
     </div>
   );
 }

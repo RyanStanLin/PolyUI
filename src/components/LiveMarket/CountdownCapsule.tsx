@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { cn } from '../../utils/cn';
 import { AnimatedNumber, MorphText } from '../DynamicContent/DynamicText';
@@ -112,7 +113,8 @@ export function CountdownCapsule({
   const end = width - HEIGHT / 2;
   const contour = `M ${center} ${top} H 20 A ${RADIUS} ${RADIUS} 0 0 0 20 ${bottom} H ${end} A ${RADIUS} ${RADIUS} 0 0 0 ${end} ${top} H ${center}`;
   return (
-    <span
+    <AutoLayoutFlow
+      as="span"
       className={cn('pk-countdown-capsule', className)}
       role={phase === 'ended' ? 'status' : 'timer'}
       aria-label={phase === 'live' ? label(clock) : phaseText}
@@ -140,7 +142,7 @@ export function CountdownCapsule({
           style={{ strokeDashoffset: dashOffset, opacity: phase === 'live' ? 1 : 0 }}
         />
       </svg>
-      <span className="pk-countdown-capsule__label" aria-hidden="true">
+      <AutoLayoutFlow as="span" className="pk-countdown-capsule__label" aria-hidden="true">
         <span ref={digitsRef}>
           {phase === 'live' ? (
             <>
@@ -152,7 +154,7 @@ export function CountdownCapsule({
             <MorphText text={phaseText} animate={animate} />
           )}
         </span>
-      </span>
-    </span>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }

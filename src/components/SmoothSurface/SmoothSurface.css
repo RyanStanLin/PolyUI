@@ -59,8 +59,8 @@
 
 .pk-squircle__shell {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
   inline-size: 100%;
   block-size: 100%;
   min-block-size: inherit;
@@ -70,9 +70,9 @@
 
 :where(.pk-squircle__clip) {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-surface-gap);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-surface-gap);
   inline-size: 100%;
   block-size: 100%;
   min-block-size: inherit;
@@ -128,9 +128,9 @@
 
 :where(.pk-squircle__face-clip) {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-surface-gap);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-surface-gap);
   inline-size: 100%;
   block-size: 100%;
   padding: var(--pk-surface-padding);
@@ -142,10 +142,10 @@
 }
 
 :where(.pk-squircle__clip--inline) {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-direction: row;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
 }
 
 .pk-squircle__content {

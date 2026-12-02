@@ -1,4 +1,5 @@
 import React from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { cn } from '../../utils/cn';
 import './Icon.css';
 
@@ -62,7 +63,8 @@ export function renderVisualSlot(
  */
 export function Icon({ icon: OcticonComponent, size = 'md', label, className, style }: IconProps) {
   return (
-    <span
+    <AutoLayoutFlow
+      as="span"
       className={cn('pk-icon', className)}
       style={{
         ['--pk-icon-current-size' as string]: ICON_SIZE_VARS[size],
@@ -71,6 +73,6 @@ export function Icon({ icon: OcticonComponent, size = 'md', label, className, st
       aria-hidden={label ? undefined : true}
     >
       <OcticonComponent aria-label={label} aria-hidden={label ? undefined : true} />
-    </span>
+    </AutoLayoutFlow>
   );
 }

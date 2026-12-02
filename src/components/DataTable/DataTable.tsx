@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   ArrowDownIcon,
   ArrowSwitchIcon,
@@ -200,7 +201,7 @@ export function DataTable<T extends { id: string }>({
       background="var(--pk-color-elevated)"
       className={cn('pk-table-surface', `pk-table-surface--${density}`, className)}
     >
-      {toolbar && <div className="pk-table__toolbar">{toolbar}</div>}
+      {toolbar && <AutoLayoutFlow className="pk-table__toolbar">{toolbar}</AutoLayoutFlow>}
       {/* Scroll regions need a tab stop for keyboard-only horizontal scrolling. */}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="pk-table-wrap" tabIndex={0} role="region" aria-label={caption}>
@@ -236,7 +237,8 @@ export function DataTable<T extends { id: string }>({
                       )}
                     >
                       {col.sortable ? (
-                        <button
+                        <AutoLayoutFlow
+                          as="button"
                           type="button"
                           onClick={() => toggleSort(col.id)}
                           className={cn(
@@ -262,9 +264,10 @@ export function DataTable<T extends { id: string }>({
                               isSorted && 'pk-table__sort-icon--active',
                             )}
                           />
-                        </button>
+                        </AutoLayoutFlow>
                       ) : (
-                        <span
+                        <AutoLayoutFlow
+                          as="span"
                           className={cn(
                             'pk-table__header-static',
                             align === 'end' && 'pk-table__header-static--end',
@@ -274,7 +277,7 @@ export function DataTable<T extends { id: string }>({
                           {renderVisualSlot(col.leadingVisual, 'xs')}
                           <Text variant="caption-1-regular">{col.header}</Text>
                           {renderVisualSlot(col.trailingVisual, 'xs')}
-                        </span>
+                        </AutoLayoutFlow>
                       )}
                     </th>
                   );
@@ -286,21 +289,21 @@ export function DataTable<T extends { id: string }>({
                 [0, 1, 2, 3].map((idx) => (
                   <tr key={`skeleton-${idx}`}>
                     {columns.map((col) => (
-                      <td key={col.id}>
+                      <AutoLayoutFlow as="td" key={col.id}>
                         <Skeleton height="var(--pk-control-xs)" width="85%" />
-                      </td>
+                      </AutoLayoutFlow>
                     ))}
                   </tr>
                 ))
               ) : sortedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={columns.length} className="pk-table__empty-cell">
+                  <AutoLayoutFlow as="td" colSpan={columns.length} className="pk-table__empty-cell">
                     {emptyState ?? (
                       <Text variant="body-3-regular" color="tertiary">
                         No rows to display.
                       </Text>
                     )}
-                  </td>
+                  </AutoLayoutFlow>
                 </tr>
               ) : (
                 sortedRows.map((row) => {
@@ -320,14 +323,19 @@ export function DataTable<T extends { id: string }>({
                       style={interactive ? { cursor: 'pointer' } : undefined}
                     >
                       {fullWidth ? (
-                        <td colSpan={columns.length} className="pk-table__spanning-cell">
+                        <AutoLayoutFlow
+                          as="td"
+                          colSpan={columns.length}
+                          className="pk-table__spanning-cell"
+                        >
                           {fullWidthContent}
-                        </td>
+                        </AutoLayoutFlow>
                       ) : (
                         columns.map((col) => {
                           const align = col.align ?? 'start';
                           return (
-                            <td
+                            <AutoLayoutFlow
+                              as="td"
                               key={col.id}
                               data-label={typeof col.header === 'string' ? col.header : col.id}
                               className={cn(
@@ -336,7 +344,7 @@ export function DataTable<T extends { id: string }>({
                               )}
                             >
                               {renderCellContent(col, row)}
-                            </td>
+                            </AutoLayoutFlow>
                           );
                         })
                       )}
@@ -348,7 +356,7 @@ export function DataTable<T extends { id: string }>({
           </table>
         </div>
       </div>
-      {footer && <div className="pk-table__footer">{footer}</div>}
+      {footer && <AutoLayoutFlow className="pk-table__footer">{footer}</AutoLayoutFlow>}
     </SmoothSurface>
   );
 }
@@ -366,7 +374,7 @@ export function Pagination({
 }) {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
   return (
-    <nav aria-label="Pagination" className={cn('pk-pagination', className)}>
+    <AutoLayoutFlow as="nav" aria-label="Pagination" className={cn('pk-pagination', className)}>
       <IconButton
         icon={ChevronLeftIcon}
         variant="outline"
@@ -394,7 +402,7 @@ export function Pagination({
         disabled={page >= totalPages}
         onClick={() => onChange(Math.min(totalPages, page + 1))}
       />
-    </nav>
+    </AutoLayoutFlow>
   );
 }
 
@@ -432,15 +440,16 @@ export function PopularLeagues({
       >
         {title}
       </Text>
-      <div className="pk-leagues-list">
+      <AutoLayoutFlow className="pk-leagues-list">
         {items.map((item) => (
-          <button
+          <AutoLayoutFlow
+            as="button"
             key={item.id}
             type="button"
             onClick={() => onSelect?.(item.id)}
             className="pk-league-row"
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2-5)' }}>
+            <AutoLayoutFlow display="flex" as="span" alignItems="center" gap="var(--pk-space-2-5)">
               {item.leadingVisual !== undefined ? (
                 renderVisualSlot(item.leadingVisual, 'md')
               ) : (
@@ -453,23 +462,22 @@ export function PopularLeagues({
                   shape="circle"
                 />
               )}
-              <span style={{ display: 'flex', flexDirection: 'column' }}>
+              <AutoLayoutFlow display="flex" as="span" direction="vertical">
                 <Text variant="caption-1-regular" color="tertiary">
                   {item.sport}
                 </Text>
                 <Text variant="body-3-strong" color="primary">
                   {item.league}
                 </Text>
-              </span>
-            </span>
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
 
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 'var(--pk-space-1-5)',
-                color: 'var(--pk-color-content-tertiary)',
-              }}
+            <AutoLayoutFlow
+              as="span"
+              display="inline-flex"
+              alignItems="center"
+              gap="var(--pk-space-1-5)"
+              style={{ color: 'var(--pk-color-content-tertiary)' }}
             >
               <Text variant="caption-1-regular" color="tertiary" tabular>
                 {item.eventsCount} events
@@ -477,10 +485,10 @@ export function PopularLeagues({
               {renderVisualSlot(item.trailingVisual, 'sm') ?? (
                 <Icon icon={ChevronRightIcon} size="sm" />
               )}
-            </span>
-          </button>
+            </AutoLayoutFlow>
+          </AutoLayoutFlow>
         ))}
-      </div>
+      </AutoLayoutFlow>
     </section>
   );
 }

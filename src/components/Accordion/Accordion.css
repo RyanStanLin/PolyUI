@@ -1,6 +1,6 @@
 .pk-accordion {
-  display: flex;
-  flex-direction: column;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
   inline-size: 100%;
 }
 
@@ -13,10 +13,10 @@
   border: var(--pk-border-width-0);
   background: transparent;
   text-align: start;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   min-block-size: var(--pk-accordion-height);
   padding-inline: var(--pk-space-0);
   padding-block: var(--pk-space-4);
@@ -39,9 +39,9 @@
 }
 
 .pk-accordion__right {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-3);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-3);
 }
 
 .pk-accordion__chevron {
@@ -93,14 +93,14 @@
 
 /* Resolution Timeline (Inline Preview & Vertical Steps) */
 .pk-timeline-inline {
-  display: inline-flex;
-  align-items: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
 }
 
 .pk-timeline-inline__node {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   inline-size: var(--pk-timeline-node-size);
   block-size: var(--pk-timeline-node-size);
   border-radius: var(--pk-radius-max);
@@ -128,8 +128,8 @@
 }
 
 .pk-timeline-vertical {
-  display: flex;
-  flex-direction: column;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
   margin: var(--pk-space-0);
   padding: var(--pk-space-0);
   list-style: none;
@@ -137,9 +137,9 @@
 
 .pk-timeline-step {
   position: relative;
-  display: grid;
-  grid-template-columns: var(--pk-timeline-node-size) 1fr;
-  gap: var(--pk-space-3);
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: var(--pk-timeline-node-size) 1fr;
+  --pk-flow-gap: var(--pk-space-3);
   padding-block-end: var(--pk-space-4);
 }
 
@@ -149,9 +149,9 @@
 
 .pk-timeline-step__rail {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-align-items: center;
 }
 
 .pk-timeline-step__connector {
@@ -166,9 +166,9 @@
 }
 
 .pk-timeline-step__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-0-5);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-0-5);
 }
 
 @media (prefers-reduced-motion: reduce) {

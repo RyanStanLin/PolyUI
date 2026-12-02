@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -85,9 +86,9 @@ export function MarketCard({
         shadow="minimal-soft"
         className={cn('pk-market-card', className)}
       >
-        <div className="pk-compact-market-card__grid">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-3)' }}>
-            <div className="pk-market-card__title-group">
+        <AutoLayoutFlow className="pk-compact-market-card__grid">
+          <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-3)">
+            <AutoLayoutFlow className="pk-market-card__title-group">
               <Avatar
                 src={thumbnailSrc}
                 alt={title}
@@ -95,24 +96,24 @@ export function MarketCard({
                 bgColor={thumbnailBg}
                 size="lg"
               />
-              <div className="pk-market-card__meta-stack">
+              <AutoLayoutFlow className="pk-market-card__meta-stack">
                 <Text variant="body-2-strong" color="primary" truncate>
                   {title}
                 </Text>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2)' }}>
+                <AutoLayoutFlow display="flex" alignItems="center" gap="var(--pk-space-2)">
                   {liveText && <LiveBadge label={liveText} />}
                   {subtitle && (
                     <Text variant="body-4-regular" color="tertiary">
                       {subtitle}
                     </Text>
                   )}
-                </div>
-              </div>
-            </div>
+                </AutoLayoutFlow>
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
             {visual}
-          </div>
+          </AutoLayoutFlow>
 
-          <div className="pk-compact-market-card__actions">
+          <AutoLayoutFlow className="pk-compact-market-card__actions">
             {outcomes.slice(0, 2).map((o) => (
               <OutcomeButton
                 key={o.id}
@@ -125,8 +126,8 @@ export function MarketCard({
                 onClick={() => onSelectOutcome?.(o.id)}
               />
             ))}
-          </div>
-        </div>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   }
@@ -143,9 +144,11 @@ export function MarketCard({
         shadow="minimal-soft"
         className={cn('pk-market-card', className)}
       >
-        <div className={cn('pk-hero-card__grid', showAside && 'pk-hero-card__grid--with-aside')}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-4)' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-1)' }}>
+        <AutoLayoutFlow
+          className={cn('pk-hero-card__grid', showAside && 'pk-hero-card__grid--with-aside')}
+        >
+          <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-4)">
+            <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-1)">
               {categoryLabel && (
                 <Text variant="body-4-regular" color="tertiary">
                   {categoryLabel}
@@ -154,16 +157,16 @@ export function MarketCard({
               <Text as="h2" variant="heading-2-strong" color="primary" wrap="balance">
                 {title}
               </Text>
-            </div>
+            </AutoLayoutFlow>
 
-            <div className="pk-market-card__outcomes">
+            <AutoLayoutFlow className="pk-market-card__outcomes">
               {outcomes.slice(0, 3).map((o) => (
-                <div key={o.id} className="pk-market-card__outcome-row">
-                  <div className="pk-market-card__outcome-left">
+                <AutoLayoutFlow key={o.id} className="pk-market-card__outcome-row">
+                  <AutoLayoutFlow className="pk-market-card__outcome-left">
                     {(o.avatarSrc || o.avatarColor) && (
                       <Avatar src={o.avatarSrc} alt={o.label} size="md" bgColor={o.avatarColor} />
                     )}
-                    <div className="pk-market-card__outcome-text">
+                    <AutoLayoutFlow className="pk-market-card__outcome-text">
                       <Text variant="body-3-strong" color="primary" truncate>
                         {o.label}
                       </Text>
@@ -171,8 +174,8 @@ export function MarketCard({
                         value={o.priceCents}
                         tone={o.tone === 'yes' ? 'yes' : o.tone === 'no' ? 'no' : 'brand'}
                       />
-                    </div>
-                  </div>
+                    </AutoLayoutFlow>
+                  </AutoLayoutFlow>
                   <Text variant="body-3-regular" color="tertiary" tabular>
                     {formatMultiplier(o.priceCents)}
                   </Text>
@@ -183,9 +186,9 @@ export function MarketCard({
                     selected={selectedOutcomeId === o.id}
                     onClick={() => onSelectOutcome?.(o.id)}
                   />
-                </div>
+                </AutoLayoutFlow>
               ))}
-            </div>
+            </AutoLayoutFlow>
 
             {moreCount !== undefined && moreCount > 0 && (
               <Text variant="body-3-regular" color="tertiary">
@@ -194,30 +197,28 @@ export function MarketCard({
             )}
 
             {heroComments && heroComments.length > 0 && (
-              <div className="pk-hero-card__comments">
+              <AutoLayoutFlow className="pk-hero-card__comments">
                 {heroComments.slice(0, 2).map((c, idx) => (
-                  <div key={idx} className="pk-hero-card__comment">
+                  <AutoLayoutFlow key={idx} className="pk-hero-card__comment">
                     <Avatar alt={c.user} size="xs" shape="circle" />
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <AutoLayoutFlow display="flex" direction="vertical">
                       <Text variant="caption-1-regular" color="tertiary">
                         {c.user}
                       </Text>
                       <Text variant="body-4-regular" color="primary" truncate={2}>
                         {c.text}
                       </Text>
-                    </div>
-                  </div>
+                    </AutoLayoutFlow>
+                  </AutoLayoutFlow>
                 ))}
-              </div>
+              </AutoLayoutFlow>
             )}
-          </div>
+          </AutoLayoutFlow>
 
           {showAside && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-2)' }}>
+            <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-2)">
               {(onCarouselPrev || onCarouselNext) && (
-                <div
-                  style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--pk-space-1)' }}
-                >
+                <AutoLayoutFlow display="flex" justifyContent="flex-end" gap="var(--pk-space-1)">
                   <IconButton
                     icon={ChevronLeftIcon}
                     variant="ghost"
@@ -232,12 +233,12 @@ export function MarketCard({
                     aria-label="Next featured market"
                     onClick={onCarouselNext}
                   />
-                </div>
+                </AutoLayoutFlow>
               )}
               {visual}
-            </div>
+            </AutoLayoutFlow>
           )}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   }
@@ -252,9 +253,9 @@ export function MarketCard({
       shadow="minimal-soft"
       className={cn('pk-market-card', className)}
     >
-      <div className="pk-market-card__body">
-        <div className="pk-market-card__header">
-          <div className="pk-market-card__title-group">
+      <AutoLayoutFlow className="pk-market-card__body">
+        <AutoLayoutFlow className="pk-market-card__header">
+          <AutoLayoutFlow className="pk-market-card__title-group">
             {(thumbnailSrc || thumbnailFallback) && (
               <Avatar
                 src={thumbnailSrc}
@@ -264,23 +265,23 @@ export function MarketCard({
                 size="lg"
               />
             )}
-            <div className="pk-market-card__meta-stack">
+            <AutoLayoutFlow className="pk-market-card__meta-stack">
               <Text as="h3" variant="body-2-strong" color="primary" wrap="balance">
                 {title}
               </Text>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--pk-space-2)' }}>
+              <AutoLayoutFlow display="flex" alignItems="center" gap="var(--pk-space-2)">
                 {liveText && <LiveBadge label={liveText} />}
                 {subtitle && (
                   <Text variant="body-4-regular" color="tertiary">
                     {subtitle}
                   </Text>
                 )}
-              </div>
-            </div>
-          </div>
-        </div>
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
+          </AutoLayoutFlow>
+        </AutoLayoutFlow>
 
-        <div className="pk-market-card__outcomes">
+        <AutoLayoutFlow className="pk-market-card__outcomes">
           {outcomes.map((o) => {
             const barTone =
               o.tone === 'yes'
@@ -292,8 +293,8 @@ export function MarketCard({
                     : 'brand';
 
             return (
-              <div key={o.id} className="pk-market-card__outcome-row">
-                <div className="pk-market-card__outcome-left">
+              <AutoLayoutFlow key={o.id} className="pk-market-card__outcome-row">
+                <AutoLayoutFlow className="pk-market-card__outcome-left">
                   {o.directionIcon ? (
                     <SmoothSurface
                       as="span"
@@ -330,13 +331,13 @@ export function MarketCard({
                     )
                   )}
 
-                  <div className="pk-market-card__outcome-text">
+                  <AutoLayoutFlow className="pk-market-card__outcome-text">
                     <Text variant="body-3-strong" color="primary" truncate>
                       {o.label}
                     </Text>
                     <ProgressBar value={o.priceCents} tone={barTone} color={o.teamColor} />
-                  </div>
-                </div>
+                  </AutoLayoutFlow>
+                </AutoLayoutFlow>
 
                 <Text variant="body-3-regular" color="tertiary" tabular>
                   {formatMultiplier(o.priceCents)}
@@ -351,24 +352,27 @@ export function MarketCard({
                   selected={selectedOutcomeId === o.id}
                   onClick={() => onSelectOutcome?.(o.id)}
                 />
-              </div>
+              </AutoLayoutFlow>
             );
           })}
-        </div>
+        </AutoLayoutFlow>
 
         {marketCountLabel && (
-          <div className="pk-market-card__footer">
-            <span
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--pk-space-1-5)' }}
+          <AutoLayoutFlow className="pk-market-card__footer">
+            <AutoLayoutFlow
+              as="span"
+              display="inline-flex"
+              alignItems="center"
+              gap="var(--pk-space-1-5)"
             >
               <Icon icon={GraphIcon} size="xs" />
               <Text variant="caption-1-regular" color="tertiary">
                 {marketCountLabel}
               </Text>
-            </span>
-          </div>
+            </AutoLayoutFlow>
+          </AutoLayoutFlow>
         )}
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }
@@ -406,8 +410,9 @@ export function OutcomeRow({
 
   return (
     <div className={cn('pk-outcome-detail-row', className)}>
-      <div className="pk-outcome-detail-row__header">
-        <button
+      <AutoLayoutFlow className="pk-outcome-detail-row__header">
+        <AutoLayoutFlow
+          as="button"
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((e) => !e)}
@@ -416,16 +421,16 @@ export function OutcomeRow({
           <Text variant="body-2-strong" color="primary" truncate>
             {title}
           </Text>
-        </button>
+        </AutoLayoutFlow>
 
-        <div className="pk-outcome-detail-row__prob">
+        <AutoLayoutFlow className="pk-outcome-detail-row__prob">
           <Text variant="heading-3-strong" color="primary" tabular>
             {probabilityPercent}%
           </Text>
           {deltaPercent && <DeltaIndicator value={deltaPercent} direction={deltaDirection} />}
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-outcome-detail-row__btns">
+        <AutoLayoutFlow className="pk-outcome-detail-row__btns">
           <OutcomeButton
             label="Yes"
             priceCents={yesPriceCents}
@@ -442,8 +447,8 @@ export function OutcomeRow({
             selected={selectedSide === 'no'}
             onClick={() => onSelectSide?.('no')}
           />
-        </div>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
 
       {expanded && (
         <div className="pk-outcome-detail-row__drawer">
@@ -478,8 +483,8 @@ export function MatchupScorebug({
   className,
 }: MatchupScorebugProps) {
   return (
-    <div className={cn('pk-scorebug', className)}>
-      <div className="pk-scorebug__team">
+    <AutoLayoutFlow className={cn('pk-scorebug', className)}>
+      <AutoLayoutFlow className="pk-scorebug__team">
         <Avatar
           alt={awayAbbr}
           fallback={awayAbbr}
@@ -494,18 +499,18 @@ export function MatchupScorebug({
         <Text variant="caption-1-regular" color="tertiary" tabular>
           {awayRecord}
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-scorebug__center">
+      <AutoLayoutFlow className="pk-scorebug__center">
         <Text variant="body-3-strong" color="primary">
           {dateLabel}
         </Text>
         <Text variant="caption-1-regular" color="tertiary">
           {timeLabel}
         </Text>
-      </div>
+      </AutoLayoutFlow>
 
-      <div className="pk-scorebug__team">
+      <AutoLayoutFlow className="pk-scorebug__team">
         <Avatar
           alt={homeAbbr}
           fallback={homeAbbr}
@@ -520,8 +525,8 @@ export function MatchupScorebug({
         <Text variant="caption-1-regular" color="tertiary" tabular>
           {homeRecord}
         </Text>
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -555,12 +560,12 @@ export function PredictionHubCard({
       background="var(--pk-color-elevated)"
       className={cn('pk-hub-card', className)}
     >
-      <div className="pk-hub-card__body">
-        <div className="pk-hub-card__head">
+      <AutoLayoutFlow className="pk-hub-card__body">
+        <AutoLayoutFlow className="pk-hub-card__head">
           <SmoothSurface
             radius="md"
             background="var(--pk-color-brand-subtle)"
-            className="pk-hub-card__icon-box"
+            className="pk-auto-layout-flow pk-hub-card__icon-box"
           >
             <Icon icon={icon} size="md" />
           </SmoothSurface>
@@ -569,18 +574,18 @@ export function PredictionHubCard({
               {badgeLabel}
             </Text>
           )}
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-hub-card__copy">
+        <AutoLayoutFlow className="pk-hub-card__copy">
           <Text variant="body-2-strong" color="primary">
             {title}
           </Text>
           <Text variant="body-3-regular" color="secondary" wrap="pretty">
             {description}
           </Text>
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-hub-card__actions">
+        <AutoLayoutFlow className="pk-hub-card__actions">
           <Button variant="brand" size="md" onClick={onCtaClick}>
             {ctaLabel}
           </Button>
@@ -589,8 +594,8 @@ export function PredictionHubCard({
               {secondaryLabel}
             </Button>
           )}
-        </div>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }

@@ -11,22 +11,22 @@
 }
 
 .pk-table__toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-wrap: wrap;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   padding-inline: var(--pk-table-cell-padding-x);
   padding-block: var(--pk-space-3);
   border-block-end: var(--pk-border-width-default) solid var(--pk-color-border-light);
 }
 
 .pk-table__footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-wrap: wrap;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   padding-inline: var(--pk-table-cell-padding-x);
   padding-block: var(--pk-space-3);
   border-block-start: var(--pk-border-width-default) solid var(--pk-color-border-light);
@@ -83,25 +83,25 @@
 }
 
 .pk-table__header-static {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-1-5);
   vertical-align: middle;
 }
 
 .pk-table__header-static--center {
-  justify-content: center;
+  --pk-flow-justify-content: center;
 }
 
 .pk-table__header-static--end {
-  justify-content: flex-end;
+  --pk-flow-justify-content: flex-end;
 }
 
 .pk-table__sort-btn {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: flex-start;
+  --pk-flow-gap: var(--pk-space-1-5);
   inline-size: 100%;
   min-block-size: var(--pk-control-lg);
   padding-inline: var(--pk-table-cell-padding-x);
@@ -116,12 +116,12 @@
 }
 
 .pk-table__sort-btn--center {
-  justify-content: center;
+  --pk-flow-justify-content: center;
   text-align: center;
 }
 
 .pk-table__sort-btn--end {
-  justify-content: flex-end;
+  --pk-flow-justify-content: flex-end;
   text-align: end;
 }
 
@@ -178,23 +178,23 @@
 
 /* Pagination */
 .pk-pagination {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-1-5);
 }
 
 /* Popular Leagues List (Right Rail) */
 .pk-leagues-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-1);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-1);
 }
 
 .pk-league-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   padding-inline: var(--pk-space-2);
   padding-block: var(--pk-space-2);
   border: var(--pk-border-width-0);
@@ -233,9 +233,14 @@
 
   .pk-table,
   .pk-table tbody,
+  .pk-table tr {
+    display: block;
+  }
+
+  .pk-table,
+  .pk-table tbody,
   .pk-table tr,
   .pk-table td {
-    display: block;
     inline-size: 100%;
     box-sizing: border-box;
   }
@@ -246,10 +251,10 @@
   }
 
   .pk-table tbody td {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--pk-space-3);
+    --pk-flow-display: flex;
+    --pk-flow-align-items: center;
+    --pk-flow-justify-content: space-between;
+    --pk-flow-gap: var(--pk-space-3);
     border-block-end: var(--pk-border-width-0);
     padding-block: var(--pk-space-1);
     text-align: end;

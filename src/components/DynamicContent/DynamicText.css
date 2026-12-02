@@ -12,9 +12,9 @@
 }
 
 .pk-dyn-text--morphing {
-  display: inline-grid;
-  align-items: baseline;
-  grid-template-areas: 'slot';
+  --pk-flow-display: inline-grid;
+  --pk-flow-align-items: baseline;
+  --pk-flow-grid-areas: 'slot';
   vertical-align: baseline;
 }
 

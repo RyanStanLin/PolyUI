@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useSelectionPulse } from '../../hooks/useSelectionPulse';
 import { usePolyTheme } from '../../providers/PolyThemeProvider';
 import type { OddsFormat } from '../../tokens';
@@ -92,7 +93,7 @@ export function OutcomeButton({
       )}
       {...rest}
     >
-      <span className="pk-outcome-btn__inner">
+      <AutoLayoutFlow as="span" className="pk-outcome-btn__inner">
         {label !== undefined && (
           <span className="pk-outcome-btn__label">
             <DynamicText animate={animate}>{label}</DynamicText>
@@ -101,7 +102,7 @@ export function OutcomeButton({
         <span className="pk-outcome-btn__price">
           <DynamicText animate={animate}>{formatted}</DynamicText>
         </span>
-      </span>
+      </AutoLayoutFlow>
     </Button>
   );
 }

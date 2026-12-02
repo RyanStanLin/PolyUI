@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { cn } from '../../utils/cn';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
 import { Text } from '../Typography/Typography';
@@ -40,7 +41,8 @@ export function Checkbox({
   const active = checked || indeterminate;
 
   return (
-    <label
+    <AutoLayoutFlow
+      as="label"
       htmlFor={id}
       className={cn('pk-check-label', className)}
       data-disabled={disabled ? 'true' : 'false'}
@@ -55,7 +57,7 @@ export function Checkbox({
         inline
         data-checked={checked ? 'true' : 'false'}
         data-indeterminate={indeterminate ? 'true' : 'false'}
-        className="pk-checkbox-box"
+        className="pk-auto-layout-flow pk-checkbox-box"
         clipClassName="pk-checkbox-box__clip"
       >
         <input
@@ -68,7 +70,11 @@ export function Checkbox({
           onChange={(e) => onChange?.(e.target.checked)}
           className="pk-checkbox-native"
         />
-        <span className="pk-checkbox-glyph" data-visible={active ? 'true' : 'false'}>
+        <AutoLayoutFlow
+          as="span"
+          className="pk-checkbox-glyph"
+          data-visible={active ? 'true' : 'false'}
+        >
           <svg viewBox="0 0 16 16" fill="none" className="pk-checkbox-svg" aria-hidden="true">
             {indeterminate ? (
               <path
@@ -91,9 +97,9 @@ export function Checkbox({
               />
             )}
           </svg>
-        </span>
+        </AutoLayoutFlow>
       </SmoothSurface>
-      <span style={{ display: 'flex', flexDirection: 'column' }}>
+      <AutoLayoutFlow display="flex" as="span" direction="vertical">
         <Text variant="body-3-regular" color="primary">
           {label}
         </Text>
@@ -102,8 +108,8 @@ export function Checkbox({
             {description}
           </Text>
         )}
-      </span>
-    </label>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }
 
@@ -134,7 +140,8 @@ export function RadioGroup({
   className,
 }: RadioGroupProps) {
   return (
-    <fieldset
+    <AutoLayoutFlow
+      as="fieldset"
       className={cn('pk-radio-group', orientation === 'row' && 'pk-radio-group--row', className)}
     >
       {legend && (
@@ -145,7 +152,8 @@ export function RadioGroup({
       {options.map((opt) => {
         const checked = opt.value === value;
         return (
-          <label
+          <AutoLayoutFlow
+            as="label"
             key={opt.value}
             className="pk-check-label"
             data-disabled={opt.disabled ? 'true' : 'false'}
@@ -157,7 +165,7 @@ export function RadioGroup({
               borderColor={checked ? 'var(--pk-color-brand-500)' : 'var(--pk-color-border-strong)'}
               background="var(--pk-color-surface)"
               inline
-              className="pk-radio-ring"
+              className="pk-auto-layout-flow pk-radio-ring"
             >
               <input
                 type="radio"
@@ -170,7 +178,7 @@ export function RadioGroup({
               />
               <span className="pk-radio-dot" data-checked={checked ? 'true' : 'false'} />
             </SmoothSurface>
-            <span style={{ display: 'flex', flexDirection: 'column' }}>
+            <AutoLayoutFlow display="flex" as="span" direction="vertical">
               <Text variant="body-3-regular" color="primary">
                 {opt.label}
               </Text>
@@ -179,11 +187,11 @@ export function RadioGroup({
                   {opt.description}
                 </Text>
               )}
-            </span>
-          </label>
+            </AutoLayoutFlow>
+          </AutoLayoutFlow>
         );
       })}
-    </fieldset>
+    </AutoLayoutFlow>
   );
 }
 
@@ -210,13 +218,14 @@ export function Switch({
   const id = providedId ?? autoId;
 
   return (
-    <label
+    <AutoLayoutFlow
+      as="label"
       htmlFor={id}
       className={cn('pk-switch-label', className)}
       data-disabled={disabled ? 'true' : 'false'}
     >
       {(label || description) && (
-        <span style={{ display: 'flex', flexDirection: 'column' }}>
+        <AutoLayoutFlow display="flex" as="span" direction="vertical">
           {label && (
             <Text variant="body-3-strong" color="primary">
               {label}
@@ -227,7 +236,7 @@ export function Switch({
               {description}
             </Text>
           )}
-        </span>
+        </AutoLayoutFlow>
       )}
       <SmoothSurface
         as="span"
@@ -258,7 +267,7 @@ export function Switch({
           data-checked={checked ? 'true' : 'false'}
         />
       </SmoothSurface>
-    </label>
+    </AutoLayoutFlow>
   );
 }
 
@@ -294,9 +303,9 @@ export function Slider({
   const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
 
   return (
-    <div className={cn('pk-slider', className)}>
+    <AutoLayoutFlow className={cn('pk-slider', className)}>
       {label && (
-        <div className="pk-slider__header">
+        <AutoLayoutFlow className="pk-slider__header">
           <label htmlFor={id}>
             <Text variant="body-3-strong" color="primary">
               {label}
@@ -305,7 +314,7 @@ export function Slider({
           <Text variant="body-3-strong" color="brand" tabular>
             {formatValue(value)}
           </Text>
-        </div>
+        </AutoLayoutFlow>
       )}
       <input
         id={id}
@@ -321,14 +330,14 @@ export function Slider({
         style={{ ['--pk-slider-progress' as string]: `${pct}%` }}
       />
       {ticks && ticks.length > 0 && (
-        <div className="pk-slider__ticks" aria-hidden="true">
+        <AutoLayoutFlow className="pk-slider__ticks" aria-hidden="true">
           {ticks.map((t) => (
             <Text key={t} variant="caption-1-regular" color="tertiary" tabular>
               {formatValue(t)}
             </Text>
           ))}
-        </div>
+        </AutoLayoutFlow>
       )}
-    </div>
+    </AutoLayoutFlow>
   );
 }

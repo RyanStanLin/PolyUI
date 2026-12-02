@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import type { RadiusToken } from '../../tokens';
 import { cn } from '../../utils/cn';
 import { SmoothSurface } from '../SmoothSurface/SmoothSurface';
@@ -66,7 +67,7 @@ export function Avatar({
       borderColor="var(--pk-color-border-light)"
       background={bgColor}
       inline
-      className={cn('pk-avatar', className)}
+      className={cn('pk-auto-layout-flow', 'pk-avatar', className)}
       style={{
         ['--pk-avatar-current' as string]: SIZE_VAR[size],
         ...(textColor ? { color: textColor } : null),
@@ -89,7 +90,7 @@ export interface AvatarStackProps {
 
 export function AvatarStack({ items, size = 'xs', className }: AvatarStackProps) {
   return (
-    <span className={cn('pk-avatar-stack', className)}>
+    <AutoLayoutFlow as="span" className={cn('pk-avatar-stack', className)}>
       {items.map((item, idx) => (
         <Avatar
           key={`${item.alt}-${idx}`}
@@ -101,6 +102,6 @@ export function AvatarStack({ items, size = 'xs', className }: AvatarStackProps)
           shape="circle"
         />
       ))}
-    </span>
+    </AutoLayoutFlow>
   );
 }

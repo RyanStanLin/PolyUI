@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import NumberFlow, {
   NumberFlowGroup,
   continuous as numberFlowContinuous,
@@ -281,7 +282,7 @@ export function MorphText({ text, animate = true, className }: MorphTextProps) {
   }
 
   return (
-    <span className={cn('pk-dyn-text', 'pk-dyn-text--morphing', className)}>
+    <AutoLayoutFlow as="span" className={cn('pk-dyn-text', 'pk-dyn-text--morphing', className)}>
       <span
         key={`out-${transition.seq}`}
         aria-hidden="true"
@@ -293,7 +294,7 @@ export function MorphText({ text, animate = true, className }: MorphTextProps) {
       <span key={`in-${transition.seq}`} className="pk-dyn-text__in">
         {text}
       </span>
-    </span>
+    </AutoLayoutFlow>
   );
 }
 

@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { ChevronRightIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { Icon, renderVisualSlot, type VisualSlot } from '../Icon/Icon';
@@ -23,18 +24,18 @@ export function SettingsView({
   children,
 }: SettingsViewProps) {
   return (
-    <div className={cn('pk-settings-view', className)}>
-      <header className="pk-settings-view__header">
+    <AutoLayoutFlow className={cn('pk-settings-view', className)}>
+      <AutoLayoutFlow as="header" className="pk-settings-view__header">
         {emblem && (
-          <span className="pk-settings-view__emblem" aria-hidden="true">
+          <AutoLayoutFlow as="span" className="pk-settings-view__emblem" aria-hidden="true">
             {emblem}
-          </span>
+          </AutoLayoutFlow>
         )}
         <h1>{title}</h1>
         {description && <div className="pk-settings-view__description">{description}</div>}
-      </header>
+      </AutoLayoutFlow>
       {children}
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -48,14 +49,15 @@ export interface SettingsGroupProps {
 export function SettingsGroup({ title, description, className, children }: SettingsGroupProps) {
   const id = useId();
   return (
-    <section
+    <AutoLayoutFlow
+      as="section"
       className={cn('pk-settings-group', className)}
       aria-labelledby={title ? id : undefined}
     >
       {title && <h2 id={id}>{title}</h2>}
       {description && <div className="pk-settings-group__description">{description}</div>}
       <ul className="pk-settings-group__list">{children}</ul>
-    </section>
+    </AutoLayoutFlow>
   );
 }
 
@@ -125,18 +127,18 @@ function SettingsRowElement({ panel, ...props }: SettingsRowProps & { panel?: Re
   const Label = control ? 'label' : 'span';
   const interactive = href !== undefined || onClick !== undefined || checked !== undefined;
   const common = {
-    className: 'pk-settings-row__control',
+    className: 'pk-auto-layout-flow pk-settings-row__control',
     'aria-labelledby': interactive ? labelId : undefined,
     'aria-describedby': interactive && description ? descriptionId : undefined,
   };
   const body = (
     <>
       {icon && (
-        <span className="pk-settings-row__icon" aria-hidden="true">
+        <AutoLayoutFlow as="span" className="pk-settings-row__icon" aria-hidden="true">
           {renderVisualSlot(icon, 'lg')}
-        </span>
+        </AutoLayoutFlow>
       )}
-      <span className="pk-settings-row__text">
+      <AutoLayoutFlow as="span" className="pk-settings-row__text">
         <Label
           id={labelId}
           htmlFor={control ? controlId : undefined}
@@ -149,17 +151,17 @@ function SettingsRowElement({ panel, ...props }: SettingsRowProps & { panel?: Re
             {description}
           </span>
         )}
-      </span>
+      </AutoLayoutFlow>
       {detail && <span className="pk-settings-row__detail">{detail}</span>}
       {control && (
-        <div className="pk-settings-row__field">
+        <AutoLayoutFlow className="pk-settings-row__field">
           {control({
             id: controlId,
             'aria-labelledby': labelId,
             'aria-describedby': description ? descriptionId : undefined,
             disabled,
           })}
-        </div>
+        </AutoLayoutFlow>
       )}
       {checked !== undefined ? (
         <span className="pk-settings-row__switch" data-checked={checked} aria-hidden="true" />

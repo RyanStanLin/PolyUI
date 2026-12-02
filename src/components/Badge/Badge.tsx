@@ -1,4 +1,5 @@
 import React from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -109,20 +110,20 @@ export function Badge({
       borderColor={palette.borderColor}
       inline
       clipClassName="pk-badge__inner"
-      className={cn('pk-badge', `pk-badge--${size}`, className)}
+      className={cn('pk-auto-layout-flow', 'pk-badge', `pk-badge--${size}`, className)}
       style={{ color: palette.fg }}
     >
-      {renderVisualSlot(resolvedLeading, 'xs', 'pk-badge__visual')}
+      {renderVisualSlot(resolvedLeading, 'xs', 'pk-auto-layout-flow pk-badge__visual')}
       <Text
         variant={condensed ? 'caption-1-condensed' : 'caption-1-regular'}
         tabular
         animate={animate}
         continuous={continuous}
-        className="pk-badge__label"
+        className="pk-auto-layout-flow pk-badge__label"
       >
         {children}
       </Text>
-      {renderVisualSlot(trailingVisual, 'xs', 'pk-badge__visual')}
+      {renderVisualSlot(trailingVisual, 'xs', 'pk-auto-layout-flow pk-badge__visual')}
     </SmoothSurface>
   );
 }
@@ -200,10 +201,10 @@ export function CounterLabel({
       inline
       aria-label={ariaLabel}
       clipClassName="pk-counter__inner"
-      className={cn('pk-counter', `pk-counter--${size}`, className)}
+      className={cn('pk-auto-layout-flow', 'pk-counter', `pk-counter--${size}`, className)}
       style={{ color: palette.fg }}
     >
-      {renderVisualSlot(leadingVisual, 'xs', 'pk-counter__visual')}
+      {renderVisualSlot(leadingVisual, 'xs', 'pk-auto-layout-flow pk-counter__visual')}
       <Text
         variant={size === 'xs' ? 'caption-2-regular' : 'body-4-strong'}
         tabular
@@ -211,11 +212,11 @@ export function CounterLabel({
         continuous={continuous}
         numberFormat={format}
         trend={trend}
-        className="pk-counter__value"
+        className="pk-auto-layout-flow pk-counter__value"
       >
         {content}
       </Text>
-      {renderVisualSlot(trailingVisual, 'xs', 'pk-counter__visual')}
+      {renderVisualSlot(trailingVisual, 'xs', 'pk-auto-layout-flow pk-counter__visual')}
     </SmoothSurface>
   );
 }
@@ -365,7 +366,13 @@ export function Token({
       data-selected={active ? 'true' : undefined}
       data-interactive={interactive ? 'true' : undefined}
       clipClassName="pk-token__inner"
-      className={cn('pk-token', `pk-token--${size}`, disabled && 'pk-token--disabled', className)}
+      className={cn(
+        'pk-auto-layout-flow',
+        'pk-token',
+        `pk-token--${size}`,
+        disabled && 'pk-token--disabled',
+        className,
+      )}
       style={{ color: palette.fg }}
     >
       {separateAction ? (
@@ -375,33 +382,50 @@ export function Token({
           disabled={actionTag === 'button' ? disabled : undefined}
           aria-disabled={disabled || undefined}
           onClick={!disabled ? onClick : undefined}
-          className="pk-token__action"
+          className="pk-auto-layout-flow pk-token__action"
         >
-          {renderVisualSlot(leadingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+          {renderVisualSlot(
+            leadingVisual,
+            size === 'xs' ? '2xs' : 'xs',
+            'pk-auto-layout-flow pk-token__visual',
+          )}
           <Text
             variant={size === 'lg' ? 'body-3-strong' : 'body-4-strong'}
             animate={animate}
-            className="pk-token__label"
+            className="pk-auto-layout-flow pk-token__label"
           >
             {labelContent}
           </Text>
-          {renderVisualSlot(trailingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+          {renderVisualSlot(
+            trailingVisual,
+            size === 'xs' ? '2xs' : 'xs',
+            'pk-auto-layout-flow pk-token__visual',
+          )}
         </Action>
       ) : (
         <>
-          {renderVisualSlot(leadingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+          {renderVisualSlot(
+            leadingVisual,
+            size === 'xs' ? '2xs' : 'xs',
+            'pk-auto-layout-flow pk-token__visual',
+          )}
           <Text
             variant={size === 'lg' ? 'body-3-strong' : 'body-4-strong'}
             animate={animate}
-            className="pk-token__label"
+            className="pk-auto-layout-flow pk-token__label"
           >
             {labelContent}
           </Text>
-          {renderVisualSlot(trailingVisual, size === 'xs' ? '2xs' : 'xs', 'pk-token__visual')}
+          {renderVisualSlot(
+            trailingVisual,
+            size === 'xs' ? '2xs' : 'xs',
+            'pk-auto-layout-flow pk-token__visual',
+          )}
         </>
       )}
       {onRemove && !hideRemoveButton && (
-        <button
+        <AutoLayoutFlow
+          as="button"
           type="button"
           disabled={disabled}
           aria-label={removeLabel ?? `Remove ${resolvedLabel}`}
@@ -412,7 +436,7 @@ export function Token({
           className="pk-token__remove"
         >
           <Icon icon={XIcon} size="2xs" />
-        </button>
+        </AutoLayoutFlow>
       )}
     </SmoothSurface>
   );
@@ -432,7 +456,11 @@ export function LiveBadge({
   className?: string;
 }) {
   return (
-    <span className={cn('pk-badge', className)} style={{ gap: 'var(--pk-space-1-5)' }}>
+    <AutoLayoutFlow
+      as="span"
+      className={cn('pk-badge', className)}
+      style={{ gap: 'var(--pk-space-1-5)' }}
+    >
       {leadingVisual !== undefined ? (
         renderVisualSlot(leadingVisual, 'xs')
       ) : (
@@ -442,7 +470,7 @@ export function LiveBadge({
         {label}
       </Text>
       {renderVisualSlot(trailingVisual, 'xs')}
-    </span>
+    </AutoLayoutFlow>
   );
 }
 
@@ -466,7 +494,7 @@ export function DeltaIndicator({
   className,
 }: DeltaIndicatorProps) {
   return (
-    <span className={cn('pk-delta', `pk-delta--${direction}`, className)}>
+    <AutoLayoutFlow as="span" className={cn('pk-delta', `pk-delta--${direction}`, className)}>
       {leadingVisual !== undefined ? (
         renderVisualSlot(leadingVisual, 'xs')
       ) : (
@@ -481,7 +509,7 @@ export function DeltaIndicator({
         </DynamicText>
       </Text>
       {renderVisualSlot(trailingVisual, 'xs')}
-    </span>
+    </AutoLayoutFlow>
   );
 }
 
@@ -501,12 +529,12 @@ export function StreakPills({
       background="var(--pk-color-grouped)"
       inline
       clipClassName="pk-streak__inner"
-      className={cn('pk-streak', className)}
+      className={cn('pk-auto-layout-flow', 'pk-streak', className)}
     >
       <Text variant="body-4-strong" color="secondary">
         {label}
       </Text>
-      <span className="pk-streak__list">
+      <AutoLayoutFlow as="span" className="pk-streak__list">
         {outcomes.map((dir, i) => (
           <SmoothSurface
             key={i}
@@ -515,13 +543,13 @@ export function StreakPills({
             inline
             background={dir === 'up' ? 'var(--pk-color-green-600)' : 'var(--pk-color-red-500)'}
             clipClassName="pk-streak__item-clip"
-            className="pk-streak__item"
+            className="pk-auto-layout-flow pk-streak__item"
             aria-label={dir === 'up' ? 'Up' : 'Down'}
           >
             <Icon icon={dir === 'up' ? ArrowUpIcon : ArrowDownIcon} size="xs" />
           </SmoothSurface>
         ))}
-      </span>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }

@@ -12,9 +12,9 @@
 }
 
 .pk-outcome-btn__inner {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--pk-space-1);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: baseline;
+  --pk-flow-gap: var(--pk-space-1);
   font-variant-numeric: tabular-nums;
 }
 

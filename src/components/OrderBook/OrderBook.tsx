@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { cn } from '../../utils/cn';
 import { formatCurrency } from '../../utils/odds';
 import { DataTable, type DataColumn } from '../DataTable/DataTable';
@@ -68,14 +69,14 @@ export function OrderBook({
       {
         id: 'spread',
         content: (
-          <div className="pk-orderbook__spread">
+          <AutoLayoutFlow className="pk-orderbook__spread">
             <Text variant="caption-1-regular" color="tertiary" tabular>
               <DynamicText>Last: {lastPrice}¢</DynamicText>
             </Text>
             <Text variant="caption-1-regular" color="tertiary" tabular>
               <DynamicText>Spread: {spreadCents !== null ? `${spreadCents}¢` : '—'}</DynamicText>
             </Text>
-          </div>
+          </AutoLayoutFlow>
         ),
       },
       ...bookRows(bids, 'bid', side),

@@ -1,16 +1,16 @@
 .pk-banner__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   padding-inline: var(--pk-space-4);
   padding-block: var(--pk-space-3);
 }
 
 .pk-banner__lead {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--pk-space-2-5);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: flex-start;
+  --pk-flow-gap: var(--pk-space-2-5);
   min-inline-size: var(--pk-space-0);
 }
 
@@ -20,9 +20,9 @@
   inset-block-end: var(--pk-space-4);
   inset-inline-end: var(--pk-space-4);
   z-index: var(--pk-z-toast);
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-2);
   max-inline-size: min(calc(100vw - var(--pk-space-8)), var(--pk-toast-width));
   pointer-events: none;
 }
@@ -35,10 +35,10 @@
 }
 
 .pk-toast__inner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: flex-start;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   padding: var(--pk-space-3-5);
 }
 
@@ -64,12 +64,12 @@
 
 /* Empty State */
 .pk-empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
   text-align: center;
-  gap: var(--pk-space-3);
+  --pk-flow-gap: var(--pk-space-3);
   padding: var(--pk-space-8);
 }
 

@@ -1,6 +1,6 @@
 .pk-countdown-capsule {
   position: relative;
-  display: inline-flex;
+  --pk-flow-display: inline-flex;
   flex: none;
   vertical-align: middle;
   border-radius: var(--pk-radius-max);
@@ -50,8 +50,9 @@
 .pk-countdown-capsule__label {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  --pk-flow-display: grid;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-items: center;
   white-space: nowrap;
 }
 .pk-live-metrics {
@@ -64,15 +65,15 @@
   color: var(--pk-reference-secondary);
 }
 .pk-live-metrics__row {
-  display: flex;
-  align-items: center;
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
   font-family: var(--pk-font-reference);
   min-block-size: var(--pk-live-metrics-height);
 }
 .pk-live-metrics__metric {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-0-5);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-0-5);
   white-space: nowrap;
 }
 .pk-live-metrics__current {
@@ -96,9 +97,9 @@
 }
 .pk-live-metrics__caption,
 .pk-live-metrics__delta {
-  display: flex;
-  align-items: center;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-gap: var(--pk-space-1-5);
 }
 .pk-live-metrics__caption {
   block-size: var(--pk-space-4);
@@ -117,7 +118,7 @@
   color: var(--pk-reference-tertiary);
 }
 .pk-live-metrics__delta {
-  gap: var(--pk-space-0-5);
+  --pk-flow-gap: var(--pk-space-0-5);
 }
 .pk-live-metrics__percent {
   margin-inline-start: var(--pk-space-1);
@@ -133,8 +134,8 @@
   transform: rotate(180deg);
 }
 .pk-live-metrics__value {
-  display: flex;
-  align-items: center;
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
   block-size: var(--pk-space-6);
   font-family: var(--pk-font-reference-condensed);
   font-size: var(--pk-text-heading-3-size);

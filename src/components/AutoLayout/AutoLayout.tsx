@@ -16,6 +16,7 @@ import {
   tracks,
   type LayoutStyle,
 } from './layerStyles';
+import { AutoLayoutFlow } from './Flow';
 import { useLayoutFrame } from './useLayoutFrame';
 import { useLayoutMotion } from './useLayoutMotion';
 import type {
@@ -122,10 +123,10 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
     '--pk-al-scroll-align':
       horizontal && alignTextBaseline ? 'baseline' : `safe ${horizontal ? alignY : alignX}`,
     '--pk-al-line-align': automaticLines ? 'space-between' : horizontal ? alignY : alignX,
-    justifyItems: grid ? alignX : undefined,
-    alignItems: grid ? alignY : undefined,
-    gridTemplateColumns: grid ? tracks(columns) : undefined,
-    gridTemplateRows: grid && rows !== 'auto' ? tracks(rows) : undefined,
+    '--pk-flow-justify-items': grid ? alignX : undefined,
+    '--pk-flow-align-items': grid ? alignY : undefined,
+    '--pk-flow-grid-columns': grid ? tracks(columns) : undefined,
+    '--pk-flow-grid-rows': grid && rows !== 'auto' ? tracks(rows) : undefined,
     ...style,
   };
   const element = useRef<HTMLElement>(null);
@@ -157,7 +158,8 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
   useLayoutMotion(element, Tag);
 
   return (
-    <Tag
+    <AutoLayoutFlow
+      as={Tag}
       {...rest}
       {...data}
       ref={ref}
@@ -175,7 +177,7 @@ const Frame = forwardRef<HTMLElement, RuntimeFrameProps>(function AutoLayout(pro
       style={frameStyle}
     >
       {children}
-    </Tag>
+    </AutoLayoutFlow>
   );
 });
 

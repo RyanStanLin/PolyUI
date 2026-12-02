@@ -60,10 +60,10 @@
 }
 .pk-hero-heading__content {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: var(--pk-space-2-5);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-align-items: start;
+  --pk-flow-gap: var(--pk-space-2-5);
   padding-block: var(--pk-space-10) var(--pk-space-12);
 }
 .pk-hero-heading__title {
@@ -76,12 +76,12 @@
   font-feature-settings: var(--pk-condensed-features);
 }
 .pk-hero-heading__words {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--pk-hero-word-gap);
+  --pk-flow-display: flex;
+  --pk-flow-wrap: wrap;
+  --pk-flow-column-gap: var(--pk-hero-word-gap);
 }
 .pk-hero-heading__word {
-  display: inline-flex;
+  --pk-flow-display: inline-flex;
 }
 .pk-hero-heading__eyebrow,
 .pk-hero-heading__description {

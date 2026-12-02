@@ -1,15 +1,15 @@
 /* UnderlineTabs (with Spring Glide Indicator) & SegmentedControl */
 
 .pk-tabs-root {
-  display: flex;
-  flex-direction: column;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
   inline-size: 100%;
 }
 
 .pk-tabs-list-wrap {
   position: relative;
-  display: flex;
-  align-items: stretch;
+  --pk-flow-display: flex;
+  --pk-flow-align-items: stretch;
   border-block-end: var(--pk-border-width-default) solid var(--pk-color-border-light);
   overflow-x: auto;
   scrollbar-width: none;
@@ -21,18 +21,18 @@
 
 .pk-tabs-list {
   position: relative;
-  display: inline-flex;
-  align-items: stretch;
-  gap: var(--pk-space-5);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: stretch;
+  --pk-flow-gap: var(--pk-space-5);
   min-inline-size: max-content;
 }
 
 .pk-tab {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
+  --pk-flow-gap: var(--pk-space-1-5);
   min-block-size: var(--pk-tabs-height-sm);
   padding-inline: var(--pk-space-0-5);
   padding-block: var(--pk-space-2);
@@ -92,12 +92,12 @@
 
 /* Segmented Control (PolyKit p-3px track + borderless elevated thumb) */
 .pk-segmented {
-  display: inline-flex;
-  align-items: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
 }
 
 .pk-segmented--full {
-  display: flex;
+  --pk-flow-display: flex;
   inline-size: 100%;
 }
 
@@ -107,10 +107,10 @@
 
 .pk-segmented__track {
   position: relative;
-  display: flex;
-  align-items: center;
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
   inline-size: 100%;
-  gap: var(--pk-space-0-5);
+  --pk-flow-gap: var(--pk-space-0-5);
 }
 
 .pk-segmented .pk-segmented__thumb {
@@ -132,10 +132,10 @@
   position: relative;
   z-index: 1;
   flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pk-space-1-5);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
+  --pk-flow-gap: var(--pk-space-1-5);
   min-block-size: var(--pk-segmented-height-sm);
   padding-inline: var(--pk-space-2-5);
   border: var(--pk-border-width-0) solid transparent;

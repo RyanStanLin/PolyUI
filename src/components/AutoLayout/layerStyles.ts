@@ -9,7 +9,8 @@ import type {
   AutoLayoutVerticalAlignment,
 } from './types';
 
-export type LayoutStyle = CSSProperties & Record<`--pk-al-${string}`, string | number | undefined>;
+export type LayoutStyle = CSSProperties &
+  Record<`--pk-${'al' | 'flow'}-${string}`, string | number | undefined>;
 
 export const horizontalAlignment: Record<AutoLayoutHorizontalAlignment, string> = {
   leading: 'start',

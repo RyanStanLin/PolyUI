@@ -1,4 +1,5 @@
 import React, { useImperativeHandle, useRef } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useSelectionPulse } from '../../hooks/useSelectionPulse';
 import { cn } from '../../utils/cn';
 import { DynamicText } from '../DynamicContent/DynamicText';
@@ -45,18 +46,18 @@ export const CapsulePill = React.forwardRef<HTMLButtonElement, CapsulePillProps>
         aria-pressed={selected}
         data-selected={selected ? 'true' : 'false'}
         data-polykit-slot="capsule"
-        className={cn('pk-capsule-pill', className)}
+        className={cn('pk-auto-layout-flow', 'pk-capsule-pill', className)}
         clipClassName="pk-capsule-pill__inner"
         {...(rest as Record<string, unknown>)}
       >
         {renderVisualSlot(leadingVisual, 'xs')}
-        <span className="pk-capsule-pill__label">
+        <AutoLayoutFlow as="span" className="pk-capsule-pill__label">
           <DynamicText animate={animate}>{children}</DynamicText>
-        </span>
+        </AutoLayoutFlow>
         {count !== undefined && (
-          <span className="pk-capsule-pill__count">
+          <AutoLayoutFlow as="span" className="pk-capsule-pill__count">
             <DynamicText animate={animate}>{count}</DynamicText>
-          </span>
+          </AutoLayoutFlow>
         )}
         {renderVisualSlot(trailingVisual, 'xs')}
       </SmoothSurface>

@@ -1,0 +1,38 @@
+/* Shared layout engine for Figma frames and the library's CSS-driven component flows.
+   Defaults stay below component selectors and reset at each nested layout boundary. */
+@layer polyui-layout {
+  :where(.pk-auto-layout-flow) {
+    --pk-flow-display: initial;
+    --pk-flow-direction: initial;
+    --pk-flow-wrap: initial;
+    --pk-flow-align-items: initial;
+    --pk-flow-align-content: initial;
+    --pk-flow-justify-items: initial;
+    --pk-flow-justify-content: initial;
+    --pk-flow-gap: initial;
+    --pk-flow-row-gap: initial;
+    --pk-flow-column-gap: initial;
+    --pk-flow-grid-columns: initial;
+    --pk-flow-grid-rows: initial;
+    --pk-flow-grid-areas: initial;
+    --pk-flow-grid-auto-flow: initial;
+    --pk-flow-grid-auto-columns: initial;
+    --pk-flow-grid-auto-rows: initial;
+
+    display: var(--pk-flow-display, revert-layer);
+    flex-direction: var(--pk-flow-direction, initial);
+    flex-wrap: var(--pk-flow-wrap, initial);
+    align-items: var(--pk-flow-align-items, initial);
+    align-content: var(--pk-flow-align-content, initial);
+    justify-items: var(--pk-flow-justify-items, initial);
+    justify-content: var(--pk-flow-justify-content, initial);
+    row-gap: var(--pk-flow-row-gap, var(--pk-flow-gap, initial));
+    column-gap: var(--pk-flow-column-gap, var(--pk-flow-gap, initial));
+    grid-template-columns: var(--pk-flow-grid-columns, initial);
+    grid-template-rows: var(--pk-flow-grid-rows, initial);
+    grid-template-areas: var(--pk-flow-grid-areas, initial);
+    grid-auto-flow: var(--pk-flow-grid-auto-flow, initial);
+    grid-auto-columns: var(--pk-flow-grid-auto-columns, initial);
+    grid-auto-rows: var(--pk-flow-grid-auto-rows, initial);
+  }
+}

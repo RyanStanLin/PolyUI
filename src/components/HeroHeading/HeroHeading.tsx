@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { cn } from '../../utils/cn';
 import { sampleEdgeColor } from './edgeColor';
 import './HeroHeading.css';
@@ -45,17 +46,17 @@ function AnimatedHeading({ title }: { title: string }) {
   const words = title.trim().split(/\s+/u);
   let letterIndex = 0;
   return (
-    <span className="pk-hero-heading__words" aria-hidden="true">
+    <AutoLayoutFlow as="span" className="pk-hero-heading__words" aria-hidden="true">
       {words.map((word, index) => (
-        <span key={index} className="pk-hero-heading__word">
+        <AutoLayoutFlow as="span" key={index} className="pk-hero-heading__word">
           {Array.from(word, (letter, index) => (
             <span key={index} style={{ animationDelay: `${60 + letterIndex++ * 12.4}ms` }}>
               {letter}
             </span>
           ))}
-        </span>
+        </AutoLayoutFlow>
       ))}
-    </span>
+    </AutoLayoutFlow>
   );
 }
 
@@ -178,13 +179,13 @@ export function HeroHeading({
           )}
         </div>
       </div>
-      <div className="pk-hero-heading__content pk-hero-heading__masked">
+      <AutoLayoutFlow className="pk-hero-heading__content pk-hero-heading__masked">
         {eyebrow && <div className="pk-hero-heading__eyebrow">{eyebrow}</div>}
         <Heading className="pk-hero-heading__title" aria-label={showWords ? title : undefined}>
           {showWords ? <AnimatedHeading title={title} /> : title}
         </Heading>
         {description && <div className="pk-hero-heading__description">{description}</div>}
-      </div>
+      </AutoLayoutFlow>
     </section>
   );
 }

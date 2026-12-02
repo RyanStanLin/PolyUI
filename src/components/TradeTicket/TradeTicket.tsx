@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import {
   BookIcon,
   InfoIcon,
@@ -132,7 +133,11 @@ export function TradeTicket({
   const ctaTeamColor = side === 'yes' ? yesTeamColor : noTeamColor;
 
   return (
-    <aside className={cn('pk-ticket-rail', className)} aria-label="Trade ticket">
+    <AutoLayoutFlow
+      as="aside"
+      className={cn('pk-ticket-rail', className)}
+      aria-label="Trade ticket"
+    >
       {showTradeChatToggle && (
         <SegmentedControl
           size="md"
@@ -159,9 +164,9 @@ export function TradeTicket({
         background="var(--pk-color-elevated)"
         shadow="minimal-soft"
       >
-        <div className="pk-ticket__body">
-          <div className="pk-ticket__header">
-            <div className="pk-ticket__tabs" role="tablist" aria-label="Ticket views">
+        <AutoLayoutFlow className="pk-ticket__body">
+          <AutoLayoutFlow className="pk-ticket__header">
+            <AutoLayoutFlow className="pk-ticket__tabs" role="tablist" aria-label="Ticket views">
               <button
                 type="button"
                 role="tab"
@@ -182,7 +187,7 @@ export function TradeTicket({
                   <Text variant="body-3-strong">Positions</Text>
                 </button>
               )}
-            </div>
+            </AutoLayoutFlow>
 
             <Select
               variant="inline"
@@ -194,7 +199,7 @@ export function TradeTicket({
                 { value: 'limit', label: 'Limit' },
               ]}
             />
-          </div>
+          </AutoLayoutFlow>
 
           {activeTab === 'positions' ? (
             <div style={{ paddingBlock: 'var(--pk-space-6)', textAlign: 'center' }}>
@@ -204,8 +209,8 @@ export function TradeTicket({
             </div>
           ) : (
             <>
-              <div className="pk-ticket__context">
-                <div className="pk-ticket__context-meta">
+              <AutoLayoutFlow className="pk-ticket__context">
+                <AutoLayoutFlow className="pk-ticket__context-meta">
                   <Avatar
                     src={thumbnailSrc}
                     alt={eventTitle}
@@ -213,7 +218,7 @@ export function TradeTicket({
                     bgColor={thumbnailBg}
                     size="lg"
                   />
-                  <div style={{ display: 'flex', flexDirection: 'column', minInlineSize: 0 }}>
+                  <AutoLayoutFlow display="flex" direction="vertical" style={{ minInlineSize: 0 }}>
                     <Text variant="caption-1-regular" color="tertiary" truncate>
                       {eventTitle}
                     </Text>
@@ -236,8 +241,8 @@ export function TradeTicket({
                         outcomeLabel
                       )}
                     </Text>
-                  </div>
-                </div>
+                  </AutoLayoutFlow>
+                </AutoLayoutFlow>
 
                 {variant === 'multi-outcome' && (
                   <SegmentedControl
@@ -250,10 +255,10 @@ export function TradeTicket({
                     ]}
                   />
                 )}
-              </div>
+              </AutoLayoutFlow>
 
               {variant === 'binary-split' && (
-                <div className="pk-ticket__split-outcomes">
+                <AutoLayoutFlow className="pk-ticket__split-outcomes">
                   <OutcomeButton
                     label={yesLabel}
                     priceCents={yesPriceCents}
@@ -276,19 +281,19 @@ export function TradeTicket({
                     widthMode="full"
                     onClick={() => setSide('no')}
                   />
-                </div>
+                </AutoLayoutFlow>
               )}
 
               {orderMode === 'market' ? (
                 <>
-                  <div className="pk-ticket__row">
+                  <AutoLayoutFlow className="pk-ticket__row">
                     <Text variant="body-3-strong" color="primary">
                       Amount
                     </Text>
                     <CurrencyInput value={amountUsd} onChange={setAmountUsd} />
-                  </div>
+                  </AutoLayoutFlow>
 
-                  <div className="pk-ticket__chips">
+                  <AutoLayoutFlow className="pk-ticket__chips">
                     {[5, 10, 25].map((delta) => (
                       <QuickPresetChip
                         key={delta}
@@ -296,10 +301,10 @@ export function TradeTicket({
                         onClick={() => setAmountUsd((prev) => prev + delta)}
                       />
                     ))}
-                  </div>
+                  </AutoLayoutFlow>
 
                   {amountUsd > 0 && (
-                    <div className="pk-ticket__row">
+                    <AutoLayoutFlow className="pk-ticket__row">
                       <div className="pk-ticket__estimate-box">
                         <Text as="div" variant="body-3-strong" color="primary">
                           To win
@@ -309,58 +314,59 @@ export function TradeTicket({
                           placement="top"
                           ariaLabel="Trade estimate"
                           trigger={({ onClick, ...aria }) => (
-                            <button
+                            <AutoLayoutFlow
+                              as="button"
                               type="button"
                               {...aria}
                               onClick={onClick}
                               className="pk-ticket__dotted-btn"
                             >
                               <Text variant="body-4-regular">Odds {activePriceCents}%</Text>
-                            </button>
+                            </AutoLayoutFlow>
                           )}
                           content={
-                            <div className="pk-ticket__estimate-inner">
-                              <div className="pk-ticket__estimate-row">
+                            <AutoLayoutFlow className="pk-ticket__estimate-inner">
+                              <AutoLayoutFlow className="pk-ticket__estimate-row">
                                 <Text variant="body-4-regular" color="tertiary">
                                   Odds
                                 </Text>
                                 <Text variant="body-4-strong" tabular>
                                   {activePriceCents}%
                                 </Text>
-                              </div>
-                              <div className="pk-ticket__estimate-row">
+                              </AutoLayoutFlow>
+                              <AutoLayoutFlow className="pk-ticket__estimate-row">
                                 <Text variant="body-4-regular" color="tertiary">
                                   Contracts
                                 </Text>
                                 <Text variant="body-4-strong" tabular>
                                   {marketContracts.toFixed(2)}
                                 </Text>
-                              </div>
-                              <div className="pk-ticket__estimate-row">
+                              </AutoLayoutFlow>
+                              <AutoLayoutFlow className="pk-ticket__estimate-row">
                                 <Text variant="body-4-regular" color="tertiary">
                                   Est. fees
                                 </Text>
                                 <Text variant="body-4-strong" tabular>
                                   {formatCurrency(marketEstFees)}
                                 </Text>
-                              </div>
-                              <div className="pk-ticket__estimate-row">
+                              </AutoLayoutFlow>
+                              <AutoLayoutFlow className="pk-ticket__estimate-row">
                                 <Text variant="body-4-regular" color="tertiary">
                                   Est. cost
                                 </Text>
                                 <Text variant="body-4-strong" tabular>
                                   {formatCurrency(amountUsd)}
                                 </Text>
-                              </div>
-                              <div className="pk-ticket__estimate-row">
+                              </AutoLayoutFlow>
+                              <AutoLayoutFlow className="pk-ticket__estimate-row">
                                 <Text variant="body-4-regular" color="tertiary">
                                   Payout
                                 </Text>
                                 <Text variant="body-4-strong" color="green" tabular>
                                   {formatCurrency(marketToWin)}
                                 </Text>
-                              </div>
-                            </div>
+                              </AutoLayoutFlow>
+                            </AutoLayoutFlow>
                           }
                         />
                       </div>
@@ -368,20 +374,20 @@ export function TradeTicket({
                       <Text variant="heading-1-condensed" color="green" tabular>
                         {formatCurrency(marketToWin)}
                       </Text>
-                    </div>
+                    </AutoLayoutFlow>
                   )}
                 </>
               ) : (
                 <>
-                  <div className="pk-ticket__row">
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <AutoLayoutFlow className="pk-ticket__row">
+                    <AutoLayoutFlow display="flex" direction="vertical">
                       <Text variant="body-3-strong" color="primary">
                         Limit price
                       </Text>
                       <Text variant="caption-1-regular" color="tertiary" tabular>
                         Bid {bidCents.toFixed(1)}¢ · Ask {askCents.toFixed(1)}¢
                       </Text>
-                    </div>
+                    </AutoLayoutFlow>
                     <StepperInput
                       value={limitPrice}
                       onChange={setLimitPrice}
@@ -390,9 +396,9 @@ export function TradeTicket({
                       suffix="¢"
                       ariaLabel="Limit price in cents"
                     />
-                  </div>
+                  </AutoLayoutFlow>
 
-                  <div className="pk-ticket__row">
+                  <AutoLayoutFlow className="pk-ticket__row">
                     <Text variant="body-3-strong" color="primary">
                       Shares
                     </Text>
@@ -403,9 +409,9 @@ export function TradeTicket({
                       max={100000}
                       ariaLabel="Share quantity"
                     />
-                  </div>
+                  </AutoLayoutFlow>
 
-                  <div className="pk-ticket__chips">
+                  <AutoLayoutFlow className="pk-ticket__chips">
                     {[-100, -10, 10, 100].map((delta) => (
                       <QuickPresetChip
                         key={delta}
@@ -414,9 +420,9 @@ export function TradeTicket({
                         onClick={() => setShares((prev) => Math.max(0, prev + delta))}
                       />
                     ))}
-                  </div>
+                  </AutoLayoutFlow>
 
-                  <div className="pk-ticket__row">
+                  <AutoLayoutFlow className="pk-ticket__row">
                     <Text variant="body-4-regular" color="tertiary">
                       Expires
                     </Text>
@@ -431,47 +437,46 @@ export function TradeTicket({
                         { value: 'eod', label: '12am PT' },
                       ]}
                     />
-                  </div>
+                  </AutoLayoutFlow>
 
                   {shares > 0 && (
-                    <div
+                    <AutoLayoutFlow
+                      display="flex"
                       aria-live="polite"
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 'var(--pk-space-1-5)',
-                      }}
+                      as="div"
+                      direction="vertical"
+                      gap="var(--pk-space-1-5)"
                     >
-                      <div className="pk-ticket__row">
+                      <AutoLayoutFlow className="pk-ticket__row">
                         <Text variant="body-4-regular" color="tertiary">
                           Matched shares <Icon icon={InfoIcon} size="xs" />
                         </Text>
                         <Text variant="body-4-strong" tabular>
                           {shares}
                         </Text>
-                      </div>
-                      <div className="pk-ticket__row">
+                      </AutoLayoutFlow>
+                      <AutoLayoutFlow className="pk-ticket__row">
                         <Text variant="body-4-regular" color="tertiary">
                           Cost <Icon icon={InfoIcon} size="xs" />
                         </Text>
                         <Text variant="body-4-strong" tabular>
                           {formatCurrency(limitCost)}
                         </Text>
-                      </div>
-                      <div className="pk-ticket__row">
+                      </AutoLayoutFlow>
+                      <AutoLayoutFlow className="pk-ticket__row">
                         <Text variant="body-3-strong" color="primary">
                           To win
                         </Text>
                         <Text variant="heading-3-strong" color="green" tabular>
                           {formatCurrency(shares)}
                         </Text>
-                      </div>
-                    </div>
+                      </AutoLayoutFlow>
+                    </AutoLayoutFlow>
                   )}
                 </>
               )}
 
-              <div className="pk-ticket__cta-row">
+              <AutoLayoutFlow className="pk-ticket__cta-row">
                 {showOrderBookButton && (
                   <IconButton
                     icon={BookIcon}
@@ -501,12 +506,12 @@ export function TradeTicket({
                 >
                   {ctaLabel}
                 </Button>
-              </div>
+              </AutoLayoutFlow>
             </>
           )}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
-    </aside>
+    </AutoLayoutFlow>
   );
 }
 
@@ -559,21 +564,21 @@ export function ChatPanel({
       background="var(--pk-color-elevated)"
       shadow="minimal-soft"
       aria-label="Live market chat"
-      className={cn('pk-ticket-rail', className)}
+      className={cn('pk-auto-layout-flow', 'pk-ticket-rail', className)}
     >
-      <div className="pk-chat-card__body">
-        <div className="pk-chat-card__header">
+      <AutoLayoutFlow className="pk-chat-card__body">
+        <AutoLayoutFlow className="pk-chat-card__header">
           <Text as="h2" variant="body-3-strong" color="primary" tabular>
             {activeCountLabel}
           </Text>
           <Button variant="grouped" size="md" pill onClick={onOpenFullChat}>
             Open chat
           </Button>
-        </div>
+        </AutoLayoutFlow>
 
-        <div className="pk-chat-card__feed">
+        <AutoLayoutFlow className="pk-chat-card__feed">
           {messages.map((msg) => (
-            <div key={msg.id} className="pk-chat-msg">
+            <AutoLayoutFlow key={msg.id} className="pk-chat-msg">
               <Avatar
                 alt={msg.user}
                 fallback={msg.avatarFallback}
@@ -582,8 +587,8 @@ export function ChatPanel({
                 size="sm"
                 shape="circle"
               />
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--pk-space-0-5)' }}>
-                <div className="pk-chat-msg__head">
+              <AutoLayoutFlow display="flex" direction="vertical" gap="var(--pk-space-0-5)">
+                <AutoLayoutFlow className="pk-chat-msg__head">
                   <Text variant="body-4-strong" color="primary">
                     {msg.user}
                   </Text>
@@ -592,14 +597,14 @@ export function ChatPanel({
                       {msg.badgeText}
                     </Badge>
                   )}
-                </div>
+                </AutoLayoutFlow>
                 <Text variant="body-4-regular" color="secondary" wrap="pretty">
                   {msg.text}
                 </Text>
-              </div>
-            </div>
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
           ))}
-        </div>
+        </AutoLayoutFlow>
 
         {typingLabel && (
           <Text variant="caption-1-regular" color="tertiary">
@@ -607,7 +612,7 @@ export function ChatPanel({
           </Text>
         )}
 
-        <form onSubmit={handleSubmit} className="pk-chat-card__compose">
+        <AutoLayoutFlow as="form" onSubmit={handleSubmit} className="pk-chat-card__compose">
           <IconButton icon={PlusIcon} variant="ghost" size="sm" aria-label="Attach position" />
           <TextInput
             size="sm"
@@ -633,8 +638,8 @@ export function ChatPanel({
               )
             }
           />
-        </form>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }

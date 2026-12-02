@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { useActiveIndicator } from '../../hooks/useActiveIndicator';
 import { useSelectionPulse } from '../../hooks/useSelectionPulse';
 import { cn } from '../../utils/cn';
@@ -36,13 +37,13 @@ export function CapsuleFilterBar({
   useSelectionPulse(chromeRef, value);
 
   return (
-    <div
+    <AutoLayoutFlow
       className={cn('pk-capsule-bar', className)}
       role="group"
       aria-label={ariaLabel}
       data-capsule-travel=""
     >
-      <div ref={barRef} className="pk-capsule-bar__viewport">
+      <AutoLayoutFlow ref={barRef} className="pk-capsule-bar__viewport">
         {geom.w > 0 && (
           <div
             aria-hidden="true"
@@ -68,7 +69,8 @@ export function CapsuleFilterBar({
         {options.map((opt) => {
           const selected = opt.id === value;
           return (
-            <button
+            <AutoLayoutFlow
+              as="button"
               key={opt.id}
               ref={(el) => {
                 itemRefs.current[opt.id] = el;
@@ -81,22 +83,22 @@ export function CapsuleFilterBar({
               className={cn('pk-capsule-pill', 'pk-capsule-pill--in-bar')}
               onClick={() => onChange(opt.id)}
             >
-              <span className="pk-capsule-pill__inner">
+              <AutoLayoutFlow as="span" className="pk-capsule-pill__inner">
                 {renderVisualSlot(opt.leadingVisual, 'xs')}
-                <span className="pk-capsule-pill__label">
+                <AutoLayoutFlow as="span" className="pk-capsule-pill__label">
                   <DynamicText>{opt.label}</DynamicText>
-                </span>
+                </AutoLayoutFlow>
                 {opt.count !== undefined && (
-                  <span className="pk-capsule-pill__count">
+                  <AutoLayoutFlow as="span" className="pk-capsule-pill__count">
                     <DynamicText>{opt.count}</DynamicText>
-                  </span>
+                  </AutoLayoutFlow>
                 )}
                 {renderVisualSlot(opt.trailingVisual, 'xs')}
-              </span>
-            </button>
+              </AutoLayoutFlow>
+            </AutoLayoutFlow>
           );
         })}
-      </div>
-    </div>
+      </AutoLayoutFlow>
+    </AutoLayoutFlow>
   );
 }

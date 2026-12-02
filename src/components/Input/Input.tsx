@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import { AutoLayoutFlow } from '../AutoLayout/Flow';
 import { AlertIcon, DashIcon, PlusIcon, SearchIcon, XIcon } from '@primer/octicons-react';
 import { cn } from '../../utils/cn';
 import { CounterLabel } from '../Badge/Badge';
@@ -38,9 +39,9 @@ export function FormField({
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={cn('pk-field', className)}>
+    <AutoLayoutFlow className={cn('pk-field', className)}>
       {label && (
-        <label htmlFor={id} className="pk-field__label">
+        <AutoLayoutFlow as="label" htmlFor={id} className="pk-field__label">
           <Text variant="body-3-strong" color="primary">
             {label}
           </Text>
@@ -49,7 +50,7 @@ export function FormField({
               *
             </span>
           )}
-        </label>
+        </AutoLayoutFlow>
       )}
       {hint && (
         <Text id={hintId} variant="caption-1-regular" className="pk-field__hint">
@@ -62,12 +63,12 @@ export function FormField({
         'aria-invalid': error ? true : undefined,
       })}
       {error && (
-        <div id={errorId} className="pk-field__error" role="alert">
+        <AutoLayoutFlow id={errorId} className="pk-field__error" role="alert">
           <Icon icon={AlertIcon} size="xs" />
           <Text variant="caption-1-regular">{error}</Text>
-        </div>
+        </AutoLayoutFlow>
       )}
-    </div>
+    </AutoLayoutFlow>
   );
 }
 
@@ -141,7 +142,7 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(func
       background={disabled ? 'var(--pk-color-grouped)' : 'var(--pk-color-surface)'}
       className={cn('pk-input-shell', resolvedInvalid && 'pk-input-shell--invalid', className)}
     >
-      <div className={cn('pk-input-row', `pk-input-row--${size}`)}>
+      <AutoLayoutFlow className={cn('pk-input-row', `pk-input-row--${size}`)}>
         {renderVisualSlot(resolvedLeading, 'md', 'pk-input__visual', {
           color: 'var(--pk-color-content-tertiary)',
         })}
@@ -166,7 +167,7 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(func
           color: 'var(--pk-color-content-tertiary)',
         })}
         {resolvedTrailingAction}
-      </div>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 });
@@ -239,7 +240,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         background="var(--pk-color-grouped-light)"
         className={cn('pk-input-shell', className)}
       >
-        <div className="pk-input-row pk-input-row--sm">
+        <AutoLayoutFlow className="pk-input-row pk-input-row--sm">
           {leadingVisual !== undefined ? (
             renderVisualSlot(leadingVisual, 'md', 'pk-input__visual', {
               color: 'var(--pk-color-content-tertiary)',
@@ -264,7 +265,8 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             {...rest}
           />
           {value && !disabled && !readOnly ? (
-            <button
+            <AutoLayoutFlow
+              as="button"
               type="button"
               className="pk-search-clear"
               aria-label="Clear search"
@@ -275,17 +277,17 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
               }}
             >
               <Icon icon={XIcon} size="2xs" />
-            </button>
+            </AutoLayoutFlow>
           ) : (
             !value &&
             shortcutHint && (
-              <kbd className="pk-search-keycap" aria-hidden="true">
+              <AutoLayoutFlow as="kbd" className="pk-search-keycap" aria-hidden="true">
                 {shortcutHint}
-              </kbd>
+              </AutoLayoutFlow>
             )
           )}
           {trailingAction}
-        </div>
+        </AutoLayoutFlow>
       </SmoothSurface>
     );
   },
@@ -335,8 +337,9 @@ export function StepperInput({
       background="var(--pk-color-grouped-light)"
       className={cn('pk-stepper', className)}
     >
-      <div className="pk-stepper__inner">
-        <button
+      <AutoLayoutFlow className="pk-stepper__inner">
+        <AutoLayoutFlow
+          as="button"
           type="button"
           className="pk-stepper__btn"
           aria-label={decrementLabel}
@@ -344,10 +347,10 @@ export function StepperInput({
           onClick={() => commit(value - step)}
         >
           <Icon icon={DashIcon} size="md" />
-        </button>
+        </AutoLayoutFlow>
 
-        <span className="pk-stepper__value-wrap">
-          <span className="pk-stepper__number">
+        <AutoLayoutFlow as="span" className="pk-stepper__value-wrap">
+          <AutoLayoutFlow as="span" className="pk-stepper__number">
             <input
               type="text"
               inputMode="decimal"
@@ -386,11 +389,12 @@ export function StepperInput({
                 format={{ useGrouping: false, maximumFractionDigits: 2 }}
               />
             </span>
-          </span>
+          </AutoLayoutFlow>
           {suffix && value > 0 && <span className="pk-stepper__affix">{suffix}</span>}
-        </span>
+        </AutoLayoutFlow>
 
-        <button
+        <AutoLayoutFlow
+          as="button"
           type="button"
           className="pk-stepper__btn"
           aria-label={incrementLabel}
@@ -398,8 +402,8 @@ export function StepperInput({
           onClick={() => commit(value + step)}
         >
           <Icon icon={PlusIcon} size="md" />
-        </button>
-      </div>
+        </AutoLayoutFlow>
+      </AutoLayoutFlow>
     </SmoothSurface>
   );
 }

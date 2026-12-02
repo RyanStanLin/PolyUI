@@ -108,9 +108,9 @@
 }
 
 .pk-dialog__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-4);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-4);
   padding: var(--pk-space-5);
   max-block-size: var(--pk-modal-max-height);
   overflow-y: auto;
@@ -118,10 +118,10 @@
 }
 
 .pk-dialog__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
 }
 
 /* Side Drawer */
@@ -218,11 +218,11 @@
 }
 
 .pk-drawer__inner {
-  display: flex;
-  flex-direction: column;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
   block-size: 100%;
   padding: var(--pk-space-4);
-  gap: var(--pk-space-4);
+  --pk-flow-gap: var(--pk-space-4);
   overflow-y: auto;
   box-sizing: border-box;
 }
@@ -257,14 +257,14 @@
 
 .pk-popover-panel__inner {
   padding: var(--pk-space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-2);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-2);
 }
 
 .pk-tooltip-wrap {
   position: relative;
-  display: inline-flex;
+  --pk-flow-display: inline-flex;
 }
 
 .pk-tooltip {
@@ -299,19 +299,19 @@
 }
 
 .pk-search-popover__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-3);
   padding: var(--pk-space-3);
   max-block-size: var(--pk-popover-max-height);
   overflow-y: auto;
 }
 
 .pk-search-popover__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: space-between;
+  --pk-flow-gap: var(--pk-space-3);
   min-block-size: var(--pk-search-row-height);
   padding-inline: var(--pk-space-2-5);
   border: var(--pk-border-width-0);
@@ -331,43 +331,43 @@
 
 /* Auth Modal & Combo Modal */
 .pk-auth-modal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-align-items: center;
   text-align: center;
-  gap: var(--pk-space-4);
+  --pk-flow-gap: var(--pk-space-4);
 }
 
 .pk-auth-modal__actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-2-5);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-2-5);
   inline-size: 100%;
 }
 
 .pk-combo-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--pk-space-4);
-  align-items: start;
+  --pk-flow-display: grid;
+  --pk-flow-grid-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  --pk-flow-gap: var(--pk-space-4);
+  --pk-flow-align-items: start;
 }
 
 .pk-combo-legs {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-3);
 }
 
 .pk-combo-slip {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pk-space-3);
+  --pk-flow-display: flex;
+  --pk-flow-direction: column;
+  --pk-flow-gap: var(--pk-space-3);
   padding: var(--pk-space-4);
 }
 
 @media (max-width: 48rem) {
   .pk-combo-layout {
-    grid-template-columns: 1fr;
+    --pk-flow-grid-columns: 1fr;
   }
 }
 

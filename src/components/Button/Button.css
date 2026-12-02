@@ -10,9 +10,9 @@
   --pk-btn-gap: var(--pk-space-2);
 
   position: relative;
-  display: inline-flex;
-  align-items: stretch;
-  justify-content: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: stretch;
+  --pk-flow-justify-content: center;
   block-size: var(--pk-btn-height);
   min-block-size: var(--pk-btn-height);
   padding: var(--pk-space-0);
@@ -217,10 +217,10 @@
 
 .pk-btn__face {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pk-btn-gap);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
+  --pk-flow-gap: var(--pk-btn-gap);
   inline-size: 100%;
   block-size: 100%;
   padding-inline: var(--pk-btn-px);
@@ -228,11 +228,11 @@
 }
 
 .pk-btn--align-start .pk-btn__face {
-  justify-content: flex-start;
+  --pk-flow-justify-content: flex-start;
 }
 
 .pk-btn--align-between .pk-btn__face {
-  justify-content: space-between;
+  --pk-flow-justify-content: space-between;
 }
 
 .pk-btn--icon-only .pk-btn__face {
@@ -240,16 +240,16 @@
 }
 
 .pk-btn__visual {
-  display: inline-flex;
-  align-items: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
   flex-shrink: 0;
 }
 
 .pk-btn__trailing-action {
   position: relative;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
   margin-inline-start: auto;
   flex-shrink: 0;
 }
@@ -296,10 +296,10 @@
 .pk-btn__label {
   position: relative;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pk-btn-gap);
+  --pk-flow-display: inline-flex;
+  --pk-flow-align-items: center;
+  --pk-flow-justify-content: center;
+  --pk-flow-gap: var(--pk-btn-gap);
   white-space: nowrap;
 }
 
