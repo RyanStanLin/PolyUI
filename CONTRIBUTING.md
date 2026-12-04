@@ -30,14 +30,9 @@
 
 ## 发布
 
-当前工作只建立本地构建与维护流程，不会自动发布 npm 或部署网站。
+GitHub Actions 为每次推入 `main` 的新增提交分别运行 `pnpm check`。检查通过后，各提交会生成独立的 GitHub Release 和可安装的 `.tgz`。分支和 PR 的质量检查及浏览器回归由 Library checks 工作流运行。
 
-发布前：
-
-1. 明确包名、归属、授权协议与发布目标，更新版本和 CHANGELOG。
-2. 运行 `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test:browser`。
-3. 运行 `pnpm pack`，在消费项目安装生成的 tgz，确认 styles.css 导入和应用交互。
-4. 检查 API diff。破坏性变化必须提供迁移步骤；补充 optional prop 与新增导出也要写变更记录。
-5. 经项目所有者授权发布后，为实际发布提交建立版本 tag。
-
-CI 分为库质量与浏览器两个任务；仅在校验通过后考虑发布，不添加默认发布凭据或隐含发布动作。
+- Git tag 使用 `vYYYYMMDD+N`。日期按 `Asia/Taipei` 的 Git 提交时间计算。Build number 从 1 开始，按进入 `main` 的提交顺序递增，一次 push 中的多个提交也分别编号。
+- 安装包沿用 `package.json` 的基础版本并追加 `-build.YYYYMMDD.N`，例如 `0.1.0-build.20261204.1`。打包时设置版本，源码中的版本号由维护者管理。
+- 保持 `main` 历史可快进。临时失败可在 Actions 中重跑原先的工作流，版本号保持一致。校验失败的提交可通过后续修复提交发布新版本。
+- 变更公共 API 时审查 API diff，更新 CHANGELOG，并为破坏性变更提供迁移步骤。

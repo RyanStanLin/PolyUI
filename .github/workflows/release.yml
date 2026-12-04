@@ -1,0 +1,125 @@
+name: Commit releases
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      builds: ${{ steps.builds.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Version each new commit
+        id: builds
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          # The last commit before automated releases started.
+          RELEASE_BASE: 8bc5a14c2feb2e535b2778c53a4baa7cf79141ab
+          TZ: Asia/Taipei
+        run: |
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            BEFORE="$RELEASE_BASE"
+          fi
+          git merge-base --is-ancestor "$BEFORE" "$GITHUB_SHA"
+          number=$(git rev-list --count "$BEFORE" "^$RELEASE_BASE")
+          commits=$(git rev-list --reverse --topo-order "$GITHUB_SHA" "^$BEFORE")
+          while IFS= read -r commit; do
+            [[ -n "$commit" ]] || continue
+            number=$((number + 1))
+            date=$(git show -s --format=%cd --date=format-local:%Y%m%d "$commit")
+            jq -nc --arg commit "$commit" --arg date "$date" --arg number "$number" \
+              '{commit: $commit, tag: "v\($date)+\($number)", version: "\($date).\($number)"}'
+          done <<< "$commits" > "$RUNNER_TEMP/builds.jsonl"
+          echo "builds=$(jq -cs '{include: .}' "$RUNNER_TEMP/builds.jsonl")" >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: plan
+    if: ${{ needs.plan.outputs.builds != '{"include":[]}' }}
+    name: Package ${{ matrix.tag }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Pack the versioned library
+        shell: bash
+        env:
+          BUILD_VERSION: ${{ matrix.version }}
+        run: |
+          base_version=$(node -p "require('./package.json').version")
+          npm --no-git-tag-version --ignore-scripts version "${base_version%%[-+]*}-build.$BUILD_VERSION"
+          mkdir -p release
+          npm pack --ignore-scripts --pack-destination release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polyui-${{ matrix.commit }}
+          path: release/*.tgz
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: [plan, package]
+    # Other commits in the push can still ship when one package fails its checks.
+    if: ${{ !cancelled() && (needs.package.result == 'success' || needs.package.result == 'failure') }}
+    name: Publish ${{ matrix.tag }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.builds) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: polyui-${{ matrix.commit }}
+          path: release
+      - name: Publish the package on GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ matrix.tag }}
+          COMMIT: ${{ matrix.commit }}
+        run: |
+          package=$(find release -maxdepth 1 -type f -name '*.tgz')
+          test -f "$package"
+
+          if ! target=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha' 2>/dev/null); then
+            target=$(gh api --method POST "repos/$GH_REPO/git/refs" \
+              -f "ref=refs/tags/$TAG" -f "sha=$COMMIT" --jq '.object.sha')
+          fi
+          if [[ "$target" != "$COMMIT" ]]; then
+            echo "Tag $TAG points to $target, expected $COMMIT" >&2
+            exit 1
+          fi
+
+          if draft=$(gh release view "$TAG" --json isDraft --jq '.isDraft' 2>/dev/null); then
+            if [[ "$draft" == true ]]; then
+              gh release upload "$TAG" "$package" --clobber
+              gh release edit "$TAG" --draft=false
+            else
+              gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx -- "${package##*/}"
+            fi
+          else
+            gh release create "$TAG" "$package" --verify-tag --title "$TAG" \
+              --notes "Built from commit $COMMIT. Download the .tgz asset to install PolyUI."
+          fi

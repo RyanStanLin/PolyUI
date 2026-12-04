@@ -15,7 +15,13 @@ Storybook 默认位于 `http://localhost:6006`，包含组件示例、交互 pla
 
 ## 接入应用
 
-项目尚未在本次工作中发布到包注册表。可以先构建并生成本地安装包：
+有仓库访问权限的用户可从 [GitHub Releases](https://github.com/RyanStanLin/PolyUI/releases) 下载指定版本的 `.tgz`，然后在消费项目中安装。
+
+```sh
+pnpm add ./polyui-*.tgz
+```
+
+也可以从当前源码生成本地安装包。
 
 ```sh
 pnpm build
