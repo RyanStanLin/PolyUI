@@ -328,3 +328,16 @@
     border: var(--pk-border-width-default) solid ButtonText;
   }
 }
+
+@media (pointer: coarse) {
+  .pk-check-label,
+  .pk-switch-label {
+    min-inline-size: var(--pk-control-touch);
+    touch-action: manipulation;
+  }
+
+  .pk-slider__input {
+    block-size: var(--pk-control-touch);
+    touch-action: pan-y;
+  }
+}

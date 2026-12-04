@@ -270,12 +270,21 @@
 .pk-tooltip {
   position: absolute;
   inset-block-end: calc(100% + var(--pk-space-1-5));
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  left: 50%;
+  transform: translateX(calc(-50% + var(--pk-tooltip-offset, 0px)));
   z-index: var(--pk-z-popup);
-  max-inline-size: var(--pk-tooltip-max-width);
-  white-space: nowrap;
+  inline-size: max-content;
+  max-inline-size: min(
+    var(--pk-tooltip-max-width),
+    var(--pk-tooltip-available-width, calc(100vw - var(--pk-space-4)))
+  );
+  overflow-wrap: anywhere;
   pointer-events: none;
+}
+
+.pk-tooltip[data-below] {
+  inset-block-start: calc(100% + var(--pk-space-1-5));
+  inset-block-end: auto;
 }
 
 .pk-tooltip__inner {
@@ -392,5 +401,30 @@
     animation: none;
     transition: opacity var(--pk-duration-fast) var(--pk-ease-spring-settle);
     transform: none;
+  }
+}
+
+@media (width < 40rem) {
+  .pk-search-popover {
+    inline-size: min(100%, var(--pk-popover-search-width));
+  }
+
+  .pk-dialog {
+    max-inline-size: calc(
+      100dvw - max(var(--pk-space-3), env(safe-area-inset-left)) -
+        max(var(--pk-space-3), env(safe-area-inset-right))
+    );
+  }
+
+  .pk-dialog__body,
+  .pk-drawer__inner {
+    overscroll-behavior-y: contain;
+  }
+
+  .pk-drawer {
+    padding-block-start: max(var(--pk-space-3), env(safe-area-inset-top));
+    padding-block-end: max(var(--pk-space-3), env(safe-area-inset-bottom));
+    padding-inline-end: max(var(--pk-space-3), env(safe-area-inset-right));
+    padding-inline-start: max(var(--pk-space-3), env(safe-area-inset-left));
   }
 }

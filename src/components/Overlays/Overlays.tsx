@@ -8,6 +8,7 @@ import {
   TrashIcon,
   XIcon,
 } from '@primer/octicons-react';
+import { useIsomorphicLayoutEffect as useIsoLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { cn } from '../../utils/cn';
 import { formatCurrency, formatMultiplier } from '../../utils/odds';
 import { Avatar } from '../Avatar/Avatar';
@@ -298,19 +299,102 @@ export interface TooltipProps {
   className?: string;
 }
 
+function useTooltipPosition(
+  visible: boolean,
+  trigger: React.RefObject<HTMLSpanElement | null>,
+  tip: React.RefObject<HTMLElement | null>,
+) {
+  useIsoLayoutEffect(() => {
+    const anchor = trigger.current;
+    const panel = tip.current;
+    if (!visible || !anchor || !panel) return;
+    const viewport = window.visualViewport;
+    function update() {
+      if (!anchor || !panel) return;
+      const bounds = anchor.getBoundingClientRect();
+      const inset = 8;
+      const viewportLeft = viewport?.offsetLeft ?? 0;
+      const viewportWidth = viewport?.width ?? window.innerWidth;
+      const availableWidth = Math.max(0, viewportWidth - inset * 2);
+      panel.style.setProperty('--pk-tooltip-available-width', `${availableWidth}px`);
+      const width = panel.offsetWidth;
+      const centered = bounds.left + (bounds.width - width) / 2;
+      const left = Math.max(
+        viewportLeft + inset,
+        Math.min(centered, viewportLeft + viewportWidth - inset - width),
+      );
+      panel.style.setProperty('--pk-tooltip-offset', `${left - centered}px`);
+      panel.toggleAttribute(
+        'data-below',
+        bounds.top - panel.offsetHeight < (viewport?.offsetTop ?? 0) + inset,
+      );
+    }
+    update();
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+    observer?.observe(panel);
+    window.addEventListener('resize', update);
+    window.addEventListener('scroll', update, true);
+    viewport?.addEventListener('resize', update);
+    viewport?.addEventListener('scroll', update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', update, true);
+      viewport?.removeEventListener('resize', update);
+      viewport?.removeEventListener('scroll', update);
+    };
+  }, [visible, trigger, tip]);
+}
+
 export function Tooltip({ content, children, className }: TooltipProps) {
   const [visible, setVisible] = useState(false);
+  const triggerRef = useRef<HTMLSpanElement>(null);
+  const tipRef = useRef<HTMLElement>(null);
+  const touch = useRef(false);
   const tipId = useId();
   const childProps = children.props as React.DOMAttributes<Element> & React.AriaAttributes;
+
+  useEffect(() => {
+    if (!visible || !touch.current) return;
+    function dismiss(event: PointerEvent) {
+      if (!triggerRef.current?.contains(event.target as Node)) {
+        touch.current = false;
+        setVisible(false);
+      }
+    }
+    document.addEventListener('pointerdown', dismiss, true);
+    return () => document.removeEventListener('pointerdown', dismiss, true);
+  }, [visible]);
+
+  useTooltipPosition(visible, triggerRef, tipRef);
 
   return (
     <AutoLayoutFlow
       as="span"
+      ref={triggerRef}
       className={cn('pk-tooltip-wrap', className)}
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
-      onFocus={() => setVisible(true)}
-      onBlur={() => setVisible(false)}
+      onPointerDownCapture={(event) => {
+        touch.current = event.pointerType === 'touch';
+      }}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse' || (event.pointerType === 'pen' && !event.buttons)) {
+          touch.current = false;
+          setVisible(true);
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== 'touch') setVisible(false);
+      }}
+      onFocus={() => {
+        if (!touch.current) setVisible(true);
+      }}
+      onBlur={() => {
+        touch.current = false;
+        setVisible(false);
+      }}
+      onClick={(event) => {
+        if (touch.current && event.detail > 0) setVisible((current) => !current);
+      }}
     >
       {React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         'aria-describedby':
@@ -323,6 +407,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       })}
       {visible && (
         <SmoothSurface
+          ref={tipRef}
           id={tipId}
           role="tooltip"
           radius="xs"

@@ -334,3 +334,16 @@
     border: var(--pk-border-width-default) solid ButtonText;
   }
 }
+
+@media (pointer: coarse) {
+  .pk-btn {
+    block-size: max(var(--pk-btn-height), var(--pk-control-touch));
+    min-block-size: var(--pk-control-touch);
+    min-inline-size: var(--pk-control-touch);
+    touch-action: manipulation;
+  }
+
+  .pk-btn:hover:not(:active) .pk-btn__hover-wash {
+    background: transparent;
+  }
+}

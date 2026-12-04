@@ -152,3 +152,15 @@
     transition: none;
   }
 }
+
+@media (pointer: coarse) {
+  .pk-capsule-pill,
+  .pk-capsule-pill .pk-capsule-pill__inner {
+    block-size: var(--pk-control-touch);
+    min-inline-size: var(--pk-control-touch);
+  }
+
+  .pk-capsule-pill {
+    touch-action: manipulation;
+  }
+}

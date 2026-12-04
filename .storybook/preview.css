@@ -78,3 +78,15 @@
     --pk-flow-grid-columns: 1fr;
   }
 }
+
+@media (width < 40rem) {
+  .pk-sb-stage:not([data-layout='fullscreen']) {
+    padding: var(--pk-space-3);
+  }
+
+  .pk-story-fixed-preview {
+    min-inline-size: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+}

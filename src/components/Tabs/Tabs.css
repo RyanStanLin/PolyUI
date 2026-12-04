@@ -202,3 +202,27 @@
     display: none;
   }
 }
+
+@media (pointer: coarse) {
+  .pk-tab,
+  .pk-segmented .pk-segmented__item {
+    min-block-size: var(--pk-control-touch);
+    min-inline-size: var(--pk-control-touch);
+    touch-action: manipulation;
+  }
+}
+
+@media (pointer: coarse) and (width < 30rem) {
+  .pk-segmented {
+    max-inline-size: 100%;
+  }
+
+  .pk-segmented .pk-segmented__clip {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pk-segmented .pk-segmented__item {
+    padding-inline: var(--pk-space-2);
+  }
+}

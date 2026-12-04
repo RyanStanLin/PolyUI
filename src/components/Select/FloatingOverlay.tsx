@@ -45,6 +45,8 @@ interface ComputedPos {
   top: number;
   left: number;
   minWidth?: number;
+  maxWidth?: number;
+  maxHeight?: number;
   actualPlacement: FloatingPlacement;
   originX: 'left' | 'center' | 'right';
 }
@@ -128,17 +130,20 @@ export function AnchoredOverlay({
     );
 
     const aRect = anchor.getBoundingClientRect();
-    const pRect = panel?.getBoundingClientRect();
-    const vw = window.innerWidth || 1280;
-    const vh = window.innerHeight || 800;
-
-    let minWidth: number | undefined;
-    if (widthMode === 'trigger' && aRect.width > 0) {
-      minWidth = aRect.width;
-    }
-
-    const panelW = Math.max(pRect?.width || 0, minWidth || 0, 180);
-    const panelH = pRect?.height || 180;
+    const viewport = window.visualViewport;
+    const viewportLeft = viewport?.offsetLeft ?? 0;
+    const viewportTop = viewport?.offsetTop ?? 0;
+    const viewportWidth = viewport?.width ?? window.innerWidth;
+    const viewportHeight = viewport?.height ?? window.innerHeight;
+    const leftEdge = viewportLeft + VIEWPORT_GUTTER;
+    const rightEdge = viewportLeft + viewportWidth - VIEWPORT_GUTTER;
+    const topEdge = viewportTop + VIEWPORT_GUTTER;
+    const bottomEdge = viewportTop + viewportHeight - VIEWPORT_GUTTER;
+    const maxWidth = Math.max(0, rightEdge - leftEdge);
+    const minWidth = widthMode === 'trigger' ? Math.min(aRect.width, maxWidth) : undefined;
+    const panelW = Math.min(maxWidth, Math.max(panel?.offsetWidth || 0, minWidth || 0, 180));
+    const content = panel?.querySelector<HTMLElement>('.pk-floating-panel__content');
+    const panelH = Math.max(panel?.offsetHeight ?? 0, content?.scrollHeight ?? 0) || 180;
 
     // Resolve horizontal position with viewport clamping
     let left = aRect.left;
@@ -147,7 +152,7 @@ export function AnchoredOverlay({
     if (align === 'end') {
       left = aRect.right - panelW;
       originX = 'right';
-      if (left < VIEWPORT_GUTTER && aRect.left + panelW <= vw - VIEWPORT_GUTTER) {
+      if (left < leftEdge && aRect.left + panelW <= rightEdge) {
         left = aRect.left;
         originX = 'left';
       }
@@ -157,17 +162,17 @@ export function AnchoredOverlay({
     } else {
       left = aRect.left;
       originX = 'left';
-      if (left + panelW > vw - VIEWPORT_GUTTER && aRect.right - panelW >= VIEWPORT_GUTTER) {
+      if (left + panelW > rightEdge && aRect.right - panelW >= leftEdge) {
         left = aRect.right - panelW;
         originX = 'right';
       }
     }
 
-    left = Math.max(VIEWPORT_GUTTER, Math.min(left, vw - panelW - VIEWPORT_GUTTER));
+    left = Math.max(leftEdge, Math.min(left, rightEdge - panelW));
 
     // Resolve vertical placement with automatic collision flip
-    const spaceBelow = vh - aRect.bottom - ANCHOR_OFFSET - VIEWPORT_GUTTER;
-    const spaceAbove = aRect.top - ANCHOR_OFFSET - VIEWPORT_GUTTER;
+    const spaceBelow = bottomEdge - aRect.bottom - ANCHOR_OFFSET;
+    const spaceAbove = aRect.top - ANCHOR_OFFSET - topEdge;
     let actualPlacement: FloatingPlacement = placement;
 
     if (placement === 'bottom' && spaceBelow < panelH && spaceAbove > spaceBelow) {
@@ -176,21 +181,33 @@ export function AnchoredOverlay({
       actualPlacement = 'bottom';
     }
 
-    const top =
-      actualPlacement === 'top'
-        ? Math.max(VIEWPORT_GUTTER, aRect.top - ANCHOR_OFFSET - panelH)
-        : Math.min(
-            Math.max(VIEWPORT_GUTTER, vh - panelH - VIEWPORT_GUTTER),
-            aRect.bottom + ANCHOR_OFFSET,
-          );
+    const available = actualPlacement === 'top' ? spaceAbove : spaceBelow;
+    const maxHeight = Math.max(0, Math.min(bottomEdge - topEdge, available));
+    const height = Math.min(panelH, maxHeight);
+    const anchorTop =
+      actualPlacement === 'top' ? aRect.top - ANCHOR_OFFSET - height : aRect.bottom + ANCHOR_OFFSET;
+    const top = Math.max(topEdge, Math.min(bottomEdge - height, anchorTop));
 
-    setPos({
+    const next: ComputedPos = {
       top: Math.round(top),
       left: Math.round(left),
       minWidth: minWidth ? Math.round(minWidth) : undefined,
+      maxWidth: Math.floor(maxWidth),
+      maxHeight: Math.floor(maxHeight),
       actualPlacement,
       originX,
-    });
+    };
+    setPos((previous) =>
+      previous.top === next.top &&
+      previous.left === next.left &&
+      previous.minWidth === next.minWidth &&
+      previous.maxWidth === next.maxWidth &&
+      previous.maxHeight === next.maxHeight &&
+      previous.actualPlacement === next.actualPlacement &&
+      previous.originX === next.originX
+        ? previous
+        : next,
+    );
   }, [anchorRef, align, placement, widthMode]);
 
   useIsoLayoutEffect(() => {
@@ -206,11 +223,16 @@ export function AnchoredOverlay({
     if (ro && panelRef.current) ro.observe(panelRef.current);
     window.addEventListener('resize', computePosition);
     window.addEventListener('scroll', computePosition, true);
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize', computePosition);
+    viewport?.addEventListener('scroll', computePosition);
     return () => {
       if (raf) cancelAnimationFrame(raf);
       ro?.disconnect();
       window.removeEventListener('resize', computePosition);
       window.removeEventListener('scroll', computePosition, true);
+      viewport?.removeEventListener('resize', computePosition);
+      viewport?.removeEventListener('scroll', computePosition);
     };
   }, [rendered, computePosition]);
 
@@ -275,6 +297,10 @@ export function AnchoredOverlay({
           top: `${pos.top}px`,
           left: `${pos.left}px`,
           minWidth: pos.minWidth ? `${pos.minWidth}px` : undefined,
+          ['--pk-floating-viewport-width' as string]:
+            pos.maxWidth === undefined ? undefined : `${pos.maxWidth}px`,
+          ['--pk-floating-available-height' as string]:
+            pos.maxHeight === undefined ? undefined : `${pos.maxHeight}px`,
           transformOrigin,
         }}
       >
@@ -284,7 +310,7 @@ export function AnchoredOverlay({
           borderColor="var(--pk-color-border-light)"
           background="var(--pk-color-elevated)"
           shadow="strong"
-          clipClassName={contentClassName}
+          clipClassName={cn('pk-floating-panel__content', contentClassName)}
         >
           {children}
         </SmoothSurface>

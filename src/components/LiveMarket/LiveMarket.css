@@ -153,8 +153,21 @@
   color: var(--pk-reference-secondary);
 }
 @media (width < 48rem) {
-  .pk-live-metrics__percent {
-    display: none;
+  .pk-live-metrics {
+    max-inline-size: 100%;
+  }
+
+  .pk-live-metrics__row {
+    --pk-flow-align-items: start;
+  }
+
+  .pk-live-metrics__caption {
+    display: contents;
+  }
+
+  .pk-live-metrics__delta {
+    order: 1;
+    --pk-flow-wrap: wrap;
   }
 }
 @media (width >= 48rem) {

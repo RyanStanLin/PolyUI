@@ -161,6 +161,43 @@ export function Navbar({
     scope.addEventListener('mousedown', keepFocusUntilClick);
     return () => scope.removeEventListener('mousedown', keepFocusUntilClick);
   }, []);
+  const trackingSearch = Boolean(searchPopover) && !searchDismissed;
+  useEffect(() => {
+    const scope = searchRef.current;
+    if (!scope || !trackingSearch) return;
+    const owner = scope.ownerDocument;
+    const view = owner.defaultView;
+    const viewport = view?.visualViewport;
+    const dismissOnOutsidePress = (event: PointerEvent) => {
+      const active = owner.activeElement;
+      if (
+        event.target instanceof Node &&
+        !scope.contains(event.target) &&
+        active instanceof HTMLElement &&
+        scope.contains(active)
+      ) {
+        active.blur();
+      }
+    };
+    const updateSearchHeight = () => {
+      if (!viewport) return;
+      const remaining = viewport.offsetTop + viewport.height - scope.getBoundingClientRect().bottom;
+      scope.style.setProperty('--pk-navbar-search-height', `${Math.max(0, remaining)}px`);
+    };
+    updateSearchHeight();
+    owner.addEventListener('pointerdown', dismissOnOutsidePress, true);
+    view?.addEventListener('resize', updateSearchHeight);
+    view?.addEventListener('scroll', updateSearchHeight, { passive: true });
+    viewport?.addEventListener('resize', updateSearchHeight);
+    viewport?.addEventListener('scroll', updateSearchHeight);
+    return () => {
+      owner.removeEventListener('pointerdown', dismissOnOutsidePress, true);
+      view?.removeEventListener('resize', updateSearchHeight);
+      view?.removeEventListener('scroll', updateSearchHeight);
+      viewport?.removeEventListener('resize', updateSearchHeight);
+      viewport?.removeEventListener('scroll', updateSearchHeight);
+    };
+  }, [trackingSearch]);
   const dismissSearch = () => {
     setSearchDismissed(true);
     onSearchBlur?.();

@@ -301,3 +301,23 @@
   text-decoration: none;
   cursor: inherit;
 }
+
+@media (pointer: coarse) {
+  .pk-token:is(button, a) .pk-token__inner,
+  .pk-token .pk-token__inner:has(.pk-token__remove) {
+    block-size: auto;
+    min-block-size: var(--pk-control-touch);
+  }
+
+  .pk-token:is(button, a),
+  .pk-token__action,
+  .pk-token__remove {
+    touch-action: manipulation;
+    min-inline-size: var(--pk-control-touch);
+  }
+
+  .pk-token__action,
+  .pk-token__remove {
+    min-block-size: var(--pk-control-touch);
+  }
+}

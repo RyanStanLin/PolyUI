@@ -102,22 +102,25 @@
 .pk-floating-panel {
   position: fixed;
   z-index: var(--pk-z-popup);
-  min-inline-size: var(--pk-popover-min-width);
+  --pk-floating-min-width: var(--pk-popover-min-width);
+  --pk-floating-width-cap: 100vw;
+  min-inline-size: min(var(--pk-floating-min-width), var(--pk-floating-viewport-width, 100vw));
+  max-inline-size: min(var(--pk-floating-width-cap), var(--pk-floating-viewport-width, 100vw));
   max-block-size: var(--pk-popover-max-height);
   animation: pk-menu-enter var(--pk-duration-fast) var(--pk-ease-spring) both;
 }
 
 .pk-floating-panel--menu {
-  min-inline-size: var(--pk-popover-menu-width);
+  --pk-floating-min-width: var(--pk-popover-menu-width);
 }
 
 .pk-floating-panel--medium {
-  min-inline-size: var(--pk-popover-menu-width);
-  max-inline-size: var(--pk-popover-search-width);
+  --pk-floating-min-width: var(--pk-popover-menu-width);
+  --pk-floating-width-cap: var(--pk-popover-search-width);
 }
 
 .pk-floating-panel--large {
-  min-inline-size: var(--pk-popover-search-width);
+  --pk-floating-min-width: var(--pk-popover-search-width);
 }
 
 .pk-floating-panel[data-closing='true'] {
@@ -311,4 +314,28 @@
   inset-block-start: 0;
   inset-inline: 0;
   pointer-events: none;
+}
+
+.pk-floating-panel .pk-floating-panel__content {
+  max-block-size: min(
+    var(--pk-popover-max-height),
+    var(--pk-floating-available-height, var(--pk-popover-max-height))
+  );
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+@media (pointer: coarse) {
+  .pk-select-inline-trigger,
+  .pk-select-box-trigger .pk-select-box-trigger__inner,
+  .pk-menu-item .pk-menu-item__clip {
+    min-block-size: var(--pk-control-touch);
+    min-inline-size: var(--pk-control-touch);
+  }
+
+  .pk-select-inline-trigger,
+  .pk-select-box-trigger,
+  .pk-menu-item {
+    touch-action: manipulation;
+  }
 }

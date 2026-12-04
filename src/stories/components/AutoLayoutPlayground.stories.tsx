@@ -38,6 +38,13 @@ interface PlaygroundArgs {
 
 const meta = {
   title: 'Playgrounds & Docs/AutoLayout',
+  decorators: [
+    (Story) => (
+      <AutoLayoutFlow display="block" className="pk-story-fixed-preview">
+        <Story />
+      </AutoLayoutFlow>
+    ),
+  ],
   tags: ['autodocs'],
   args: {
     direction: 'horizontal',

@@ -63,6 +63,6 @@
   .pk-tpl-main--three-col,
   .pk-tpl-main--two-col,
   .pk-tpl-main--event {
-    --pk-flow-grid-columns: 1fr;
+    --pk-flow-grid-columns: minmax(0, 1fr);
   }
 }
